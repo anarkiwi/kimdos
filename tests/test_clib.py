@@ -7,8 +7,8 @@ from pathlib import Path
 import pytest
 
 from kimdos import clib
-from kimdos.iec import JIFFY_AVR_EARLY, JIFFY_AVR_LATE, Drive
-from kimdos.sim import MONITOR, Kim
+from kimulator.iec import JIFFY_AVR_EARLY, JIFFY_AVR_LATE, Drive
+from kimulator.sim import MONITOR, Kim
 
 ORG = 0x2000
 DATA = bytes((i * 7 + 3) & 0xFF for i in range(600))

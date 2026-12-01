@@ -1,1 +1,1 @@
-"""KIM-1 DOS test oracle: serial bus drive model and KIM-1 machine simulator."""
+"""KIM-1 DOS: assembly and C libraries, shell, and tools for the serial bus."""

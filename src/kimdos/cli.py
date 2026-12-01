@@ -6,8 +6,8 @@ from pathlib import Path
 
 from . import bench
 from .build import build
-from .iec import Drive
-from .sim import INPUT, Kim
+from kimulator.iec import Drive
+from kimulator.sim import INPUT, Kim
 
 
 def hexaddr(text):

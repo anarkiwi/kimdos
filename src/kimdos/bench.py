@@ -2,8 +2,8 @@
 
 from tqdm import tqdm
 
-from .iec import JIFFY_AVR_EARLY, JIFFY_AVR_LATE, JIFFY_LPC, Drive
-from .sim import RETURN, Kim
+from kimulator.iec import JIFFY_AVR_EARLY, JIFFY_AVR_LATE, JIFFY_LPC, Drive
+from kimulator.sim import RETURN, Kim
 
 TIMINGS = {"lpc": JIFFY_LPC, "avr-early": JIFFY_AVR_EARLY, "avr-late": JIFFY_AVR_LATE}
 BUF = 0x4000
