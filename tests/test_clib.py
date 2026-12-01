@@ -5,10 +5,9 @@ import re
 from pathlib import Path
 
 import pytest
-
-from kimdos import clib
 from kimulator.iec import JIFFY_AVR_EARLY, JIFFY_AVR_LATE, Drive
 from kimulator.sim import MONITOR, Kim
+from kimdos import clib
 
 ORG = 0x2000
 DATA = bytes((i * 7 + 3) & 0xFF for i in range(600))

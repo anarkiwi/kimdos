@@ -1,9 +1,8 @@
 """Throughput and JiffyDOS timing margins of the 6502 library, simulated."""
 
-from tqdm import tqdm
-
 from kimulator.iec import JIFFY_AVR_EARLY, JIFFY_AVR_LATE, JIFFY_LPC, Drive
 from kimulator.sim import RETURN, Kim
+from tqdm import tqdm
 
 TIMINGS = {"lpc": JIFFY_LPC, "avr-early": JIFFY_AVR_EARLY, "avr-late": JIFFY_AVR_LATE}
 BUF = 0x4000

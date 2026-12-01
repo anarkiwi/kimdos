@@ -4,10 +4,11 @@ import argparse
 import sys
 from pathlib import Path
 
-from . import bench
-from .build import build
 from kimulator.iec import Drive
 from kimulator.sim import INPUT, Kim
+
+from . import bench
+from .build import build
 
 
 def hexaddr(text):
