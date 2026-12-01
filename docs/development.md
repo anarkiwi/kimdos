@@ -26,15 +26,15 @@ pylint src/kimdos tests tools
 | `src/kimdos/c/kim1/` | llvm-mos KIM-1 platform: `link.ld`, `crt.s` |
 | `src/kimdos/c/test/kdtest.c` | C library exerciser run by `tests/test_clib.py` |
 | `src/kimdos/c/Dockerfile` | pins the llvm-mos toolchain image |
-| `src/kimdos/` | build helper, simulator, board driver, CLI; `clib.py` locates the packaged C library |
+| `src/kimdos/` | build helper, board driver, CLI; `clib.py` locates the packaged C library |
 | `src/kimdos/images/` | `make images`: the shell at $0400, $2000 and $C000, packaged in the wheel (`kimdos.build.packaged`) |
 | `tools/check_dist.py` | checks a built sdist and wheel carry the C library and images |
 
 ## The simulator
 
-`kimdos.sim.Kim` runs the image on jennings with the monitor's `GETCH`,
+The simulator and drive model live in [kimulator](https://github.com/anarkiwi/kimulator), which kimdos uses as its test oracle. `kimulator.sim.Kim` runs the image on jennings with the monitor's `GETCH`,
 `OUTCH` and `START` trapped, and a 6530 at $1700 wired to the bus as the
-adapter is. `kimdos.iec.Drive` is an independent model of a drive written from
+adapter is. `kimulator.iec.Drive` is an independent model of a drive written from
 the bus protocol: files, directory, status channel, DOS commands, and the
 sd2iec behaviour the C library relies on: `,S,W`/`,P,W`/`,A` open suffixes on
 any channel, `@0:` replace, and the `P` (position) command on open files.
@@ -49,7 +49,7 @@ takes `JIFFY_AVR_EARLY` or `JIFFY_AVR_LATE` for the AVR build at either end
 of its polling phase, or `None` for a drive without it. In Jiffy transfers
 it also checks that the host reads and drives the bus at least `margin` us
 (default 2) away from its own edges and sample points, and it ignores ATN
-where sd2iec does. `kimdos.host.HostBitbang` is a scripted host for the
+where sd2iec does. `kimulator.host.HostBitbang` is a scripted host for the
 model, standard or Jiffy (`jiffy=True`), with the 6502 library's schedules.
 
 Traps clobber X and Y, as the real monitor may, so code that relies on them

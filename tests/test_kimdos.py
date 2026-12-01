@@ -3,10 +3,9 @@
 import random
 
 import pytest
-
+from kimulator.iec import JIFFY_AVR_EARLY, JIFFY_AVR_LATE, Drive
+from kimulator.sim import MONITOR, RETURN, Kim
 from kimdos.build import ROOT, _make, packaged
-from kimdos.iec import JIFFY_AVR_EARLY, JIFFY_AVR_LATE, Drive
-from kimdos.sim import MONITOR, RETURN, Kim
 
 PRG = b"\x00\x03" + bytes(range(256)) * 3
 TIMINGS = [
