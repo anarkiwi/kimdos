@@ -39,6 +39,8 @@ POWER_NETS = ("VBUS", "VIN_SW", "+5V", "GND")
 THICKNESS = 1.6
 # Sheets carry schematizer's copies of the library symbols, which KiCad flags.
 ERC_IGNORE = ("lib_symbol_mismatch",)
+# DRC checks raised to errors.
+DRC_ERRORS = ("silk_overlap", "silk_over_copper")
 
 # Silkscreen variables; make passes the commit for GITREV when plotting.
 TEXT_VARIABLES = {"GITREV": "dev"}
@@ -91,7 +93,7 @@ PLACE = {
     "J4": (22.86, 27.3, 270),
     "J3": (0.5, 84.0, 0),
     "J2": (24.0, 92.0, 90),
-    "J7": (59.0, 92.0, 90),
+    "J7": (63.0, 92.0, 90),
     "U1": (34.0, 65.0, 0),
     "C2": (45.0, 61.6, 0),
     "R2": (47.0, 65.0, 0),
@@ -130,7 +132,7 @@ RAILS = (
     ("+5V", 2.5, ("B.Cu", "F.Cu"), ((95.96, 10.5), (95.96, 39.0))),
 )
 
-ORDER_BOX = (67.0, 88.0, 82.0, 92.0)
+ORDER_BOX = (70.5, 88.0, 82.0, 92.0)
 RAIL_VIAS = ("+5V", ((57.5, 10.5), (75.0, 10.5), (95.96, 10.5), (95.96, 24.75)))
 
 # Reference designators placed by hand, board coordinates.
@@ -139,7 +141,7 @@ REF_AT = {
     "J5": (3.5, 8.6),
     "D2": (57.27, 7.4),
     "C1": (43.0, 1.6),
-    "J7": (61.54, 89.6),
+    "J7": (65.54, 89.6),
     "J3": (6.0, 64.6),
 }
 # Board silkscreen: text, x, y, size, layer, rotation.
@@ -153,8 +155,8 @@ TEXTS = (
     ("22", 93.42, 94.6, 1.0, "F.SilkS", 0),
     ("Z", 95.96, 94.6, 1.0, "F.SilkS", 0),
     ("PAL-II APPLICATION", 90.4, 65.67, 1.0, "F.SilkS", 90),
-    ("PA1>CTS", 82.0, 45.9, 1.0, "F.SilkS", 0),
-    ("PA0>DSR", 82.0, 70.8, 1.0, "F.SilkS", 0),
+    ("PA1>CTS", 81.7, 45.9, 1.0, "F.SilkS", 0),
+    ("PA0>DSR", 81.7, 70.8, 1.0, "F.SilkS", 0),
     ("TTY", 83.5, 84.3, 1.0, "F.SilkS", 0),
     ("RST>IEC", 61.27, 86.6, 1.0, "F.SilkS", 0),
     ("USB-B 5V", 4.6, 23.6, 1.0, "F.SilkS", 0),
@@ -165,8 +167,8 @@ TEXTS = (
     ("1", 15.5, 84.0, 1.0, "F.SilkS", 0),
     ("uIEC/SD", 39.24, 89.6, 1.0, "F.SilkS", 0),
     ("1 GND", 24.6, 94.6, 1.0, "F.SilkS", 0),
-    ("G TX RX", 61.54, 94.6, 1.0, "F.SilkS", 0),
-    ("order no.", 74.5, 86.9, 1.0, "F.SilkS", 0),
+    ("G TX RX", 65.54, 94.6, 1.0, "F.SilkS", 0),
+    ("order no.", 76.25, 94.6, 1.0, "F.SilkS", 0),
 )
 # Board silkscreen outlines: (x0, y0, x1, y1); the module, and the box
 # PCBWay prints its order number in.
@@ -207,8 +209,25 @@ MODELS = {
 MODEL_DIR = "kimdos.3dshapes"
 # Stitching via grid pitch and keep-out from other copper, mm.
 STITCH = 5.08
-# Module and uIEC/SD envelopes drawn on F.Fab: label, x0, y0, x1, y1.
-ENVELOPES = (("uIEC/SD 3.2 stands here", 22.0, 90.5, 56.5, 93.5),)
+# The uIEC/SD 3.2 standing in J2, pin 1 at J2 pin 1: its board's reach past
+# pin 1 and past pin 13 along the row, and its thickness across it.
+UIEC_PAST_PIN1, UIEC_PAST_PIN13, UIEC_THICK = 2.0, 2.7, 2.0
+UIEC_PINS = 13
+
+
+def uiec_envelope():
+    """The uIEC's footprint on the board (x0, y0, x1, y1), J2 along x."""
+    x, y, _ = PLACE["J2"]
+    return (
+        x - UIEC_PAST_PIN1,
+        y - UIEC_THICK / 2,
+        x + ROW * (UIEC_PINS - 1) + UIEC_PAST_PIN13,
+        y + UIEC_THICK / 2,
+    )
+
+
+# Plug-in module envelopes drawn on F.Fab: label, x0, y0, x1, y1.
+ENVELOPES = (("uIEC/SD 3.2 stands here", *uiec_envelope()),)
 
 
 def xy(x, y):
@@ -471,7 +490,8 @@ def envelopes(board):
     """Outlines of the plug-in modules on F.Fab."""
     for label, *rect in ENVELOPES:
         box(board, pcbnew.F_Fab, rect)
-        text(board, label, (rect[0] + rect[2]) / 2, rect[1] + 1.5, 1.0, "F.Fab", 0)
+        x, y = (rect[0] + rect[2]) / 2, (rect[1] + rect[3]) / 2
+        text(board, label, x, y, 1.0, "F.Fab", 0)
 
 
 def text(  # pylint: disable=too-many-arguments,too-many-positional-arguments
@@ -639,6 +659,9 @@ def project(path, fresh=None):
     if fresh is not None:
         data["net_settings"] = fresh["net_settings"]
         data["board"]["design_settings"] = fresh["board"]["design_settings"]
+    drc = data.setdefault("board", {}).setdefault("design_settings", {})
+    for rule in DRC_ERRORS:
+        drc.setdefault("rule_severities", {})[rule] = "error"
     path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
 
 
@@ -687,6 +710,53 @@ def misplaced(board):
     return out
 
 
+def _owner(item):
+    parent = item.GetParentFootprint()
+    return parent.GetReference() if parent else ""
+
+
+def _label(item):
+    shown = item.GetText() if hasattr(item, "GetText") else item.GetClass()
+    number = item.GetNumber() if hasattr(item, "GetNumber") else ""
+    return f"{_owner(item) or 'board'} {shown}{number}".strip()
+
+
+def silk_items(board):
+    """Front silkscreen texts shown, and the other front silkscreen shapes."""
+    words, shapes = [], []
+    items = list(board.GetDrawings())
+    for fp in board.GetFootprints():
+        items += [f for f in fp.GetFields() if f.IsVisible()]
+        items += list(fp.GraphicalItems())
+    for item in items:
+        if item.GetLayer() != pcbnew.F_SilkS:
+            continue
+        is_text = item.GetClass() in ("PCB_TEXT", "PCB_FIELD")
+        (words if is_text else shapes).append(item)
+    return words, shapes
+
+
+def silk_overlaps(board):
+    """Front silkscreen texts whose boxes meet another text's box, a pad, or
+    a silkscreen shape not of their own footprint: (text, other) labels."""
+    words, shapes = silk_items(board)
+    out = []
+    for n, item in enumerate(words):
+        rect = pcbnew.SHAPE_RECT(item.GetBoundingBox())
+        for other in words[n + 1 :]:
+            if rect.Collide(pcbnew.SHAPE_RECT(other.GetBoundingBox()), 0):
+                out.append((_label(item), _label(other)))
+        for pad in board.GetPads():
+            if pad.GetEffectiveShape(pcbnew.F_Cu).Collide(rect, 0):
+                out.append((_label(item), _label(pad)))
+        for shape in shapes:
+            if _owner(item) and _owner(shape) == _owner(item):
+                continue
+            if shape.GetEffectiveShape(pcbnew.F_SilkS).Collide(rect, 0):
+                out.append((_label(item), _label(shape)))
+    return out
+
+
 def main(argv=None):  # pylint: disable=too-many-return-statements
     """Board commands: build, dsn, ses, finish, verify."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -705,7 +775,7 @@ def main(argv=None):  # pylint: disable=too-many-return-statements
     p.add_argument("out", type=Path)
     p = sub.add_parser("finish", help="fill zones")
     p.add_argument("board", type=Path)
-    p = sub.add_parser("verify", help="placement matches this file")
+    p = sub.add_parser("verify", help="placement matches this file, silk clear")
     p.add_argument("board", type=Path)
     p = sub.add_parser("models", help="write the visual 3D models")
     p.add_argument("directory", type=Path)
@@ -732,7 +802,10 @@ def main(argv=None):  # pylint: disable=too-many-return-statements
     bad = misplaced(board)
     for ref in bad:
         print(f"{ref}: not at its place in pcb.py")
-    return 1 if bad else 0
+    overlaps = silk_overlaps(board)
+    for a, b in overlaps:
+        print(f"silkscreen: {a} overlaps {b}")
+    return 1 if bad or overlaps else 0
 
 
 if __name__ == "__main__":

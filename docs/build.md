@@ -5,8 +5,8 @@ How to order, assemble, bring up and use the PAL-II adapter
 CI `adapter` artifact or `make` in `hw/` ([adapter.md](adapter.md#building)):
 `hw/build/pcb/kimdos-adapter-gerbers.zip`.
 
-Only the uIEC/SD's facing ([Check at assembly](#check-at-assembly)) needs
-checking before ordering; the rest is chosen or confirmed at assembly.
+Nothing needs checking before ordering; the mating dimensions are
+confirmed at assembly ([Check at assembly](#check-at-assembly)).
 
 ## PCBWay order
 
@@ -29,7 +29,7 @@ drill files and the Gerber job file. Leave every other option at its default.
 | Surface finish | HASL with lead, or lead free |
 | Via process | tenting vias |
 | Finished copper | 1 oz |
-| Product No. | "Specify a location": the box marked "order no." at the bottom right |
+| Product No. | "Specify a location": the box above "order no." at the bottom right |
 | Remarks | none. The holes are all round, so there are no slots. |
 
 The silkscreen reads `rev 1` followed by the short commit hash of the build
@@ -85,10 +85,9 @@ the top side.
 
 ## uIEC/SD preparation
 
-- Solder the 1x13 male header to the uIEC/SD 3.2 on its single row of pads.
-  Put the pins on the side that leaves the SD slot and LEDs visible once the
-  board stands in J2. The facing is still to be confirmed against a real
-  uIEC (see [pcb.md](pcb.md#to-check-on-hardware)).
+- The uIEC/SD 3.2 has male pins and stands vertically in J2. Stood with
+  pin 1 to the left, its SD card goes in from above and its PWR/ACT LEDs
+  face up, so either facing works ([pcb.md](pcb.md#uiecsd-32-header)).
 - J2 pin 1 is marked "1 GND" on the silkscreen. Match the uIEC's own pin 1
   marking to it.
 - Load the sd2iec firmware the uIEC ships with. KIMDOS needs nothing else.
@@ -253,14 +252,13 @@ dimensions set the standoffs and the board gap, not the copper.
 `tools/mate.py` prints each mating parameter as "datasheet" or "to measure",
 and `hw/build/pcb/mate.txt` lists them.
 
-| Check | Parameter | What it changes | Before ordering |
-| --- | --- | --- | --- |
-| uIEC/SD 3.2 in J2: which side its SD slot and LEDs face | J2 | whether the card is reachable past nearby parts, so possibly J2's placement | yes |
-| Socket lower row centre height above the PAL-II (h_PAL), the header's above the adapter (h_adapter), and the PAL-II's own standoff length | standoff | standoff length = PAL-II standoff + h_PAL - h_adapter, so the header goes in straight | no: pick the standoff length |
-| Application socket face from the numbered row's pad centres | `socket_face` | the board gap; the adapter's edge projects 0.48 mm past the header body, under the socket face | no |
-| Socket depth, and minimum insertion for contact | `socket_depth`, `contact_min` | confirms the 5.84 mm posts seat and make contact | no |
-| E-6, E-7 and E-22 on the Expansion connector | lead | the flying lead's lengths | no |
-| Current at A-A with the uIEC | budget | confirms the 0.8 A design budget | no |
+| Check | Parameter | What it changes |
+| --- | --- | --- |
+| Socket lower row centre height above the PAL-II (h_PAL), the header's above the adapter (h_adapter), and the PAL-II's own standoff length | standoff | standoff length = PAL-II standoff + h_PAL - h_adapter, so the header goes in straight: pick the standoff length |
+| Application socket face from the numbered row's pad centres | `socket_face` | the board gap; the adapter's edge projects 0.48 mm past the header body, under the socket face |
+| Socket depth, and minimum insertion for contact | `socket_depth`, `contact_min` | confirms the 5.84 mm posts seat and make contact |
+| E-6, E-7 and E-22 on the Expansion connector | lead | the flying lead's lengths |
+| Current at A-A with the uIEC | budget | confirms the 0.8 A design budget |
 
 ## Revisions
 

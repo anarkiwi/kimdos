@@ -41,6 +41,7 @@ class Footprint(NamedTuple):
     attrs: tuple
     pads: tuple
     fab: tuple
+    yard: tuple
 
 
 def rotate(x, y, degrees):
@@ -54,6 +55,19 @@ def _at(node):
     return float(at[1]), float(at[2]), float(at[3]) if len(at) > 3 else 0.0
 
 
+def _points(node, prefix, layer):
+    """Start and end points of node's line, rectangle and polygon graphics
+    (prefix "fp" or "gr") on layer."""
+    out = []
+    for kind in ("line", "rect", "poly"):
+        for g in kinet.find(node, f"{prefix}_{kind}"):
+            if kinet.value(g, "layer") == layer:
+                for key in ("start", "end"):
+                    for e in kinet.find(g, key):
+                        out.append((float(e[1]), float(e[2])))
+    return out
+
+
 def _footprint(node):  # pylint: disable=too-many-locals
     props = {p[1]: p[2] for p in kinet.find(node, "property") if len(p) > 2}
     x, y, rot = _at(node)
@@ -65,13 +79,7 @@ def _footprint(node):  # pylint: disable=too-many-locals
         pads.append(
             Pad(pad[1], x + dx, y + dy, net[0][2] if net else "", pad[2]),
         )
-    fab = []
-    for kind in ("fp_line", "fp_rect", "fp_poly"):
-        for g in kinet.find(node, kind):
-            if kinet.value(g, "layer") == "F.Fab":
-                for key in ("start", "end"):
-                    for e in kinet.find(g, key):
-                        fab.append((float(e[1]), float(e[2])))
+    fab, yard = _points(node, "fp", "F.Fab"), _points(node, "fp", "F.CrtYd")
     attrs = tuple(kinet.find(node, "attr")[0][1:]) if kinet.find(node, "attr") else ()
     return Footprint(
         props.get("Reference", ""),
@@ -83,6 +91,7 @@ def _footprint(node):  # pylint: disable=too-many-locals
         attrs,
         tuple(pads),
         tuple(fab),
+        tuple(yard),
     )
 
 
@@ -132,11 +141,20 @@ class Board:
 
     def fab_box(self, ref):
         """F.Fab extent of ref in board coordinates (x0, y0, x1, y1)."""
+        return self._extent(ref, "fab")
+
+    def yard_box(self, ref):
+        """Courtyard extent of ref in board coordinates (x0, y0, x1, y1)."""
+        return self._extent(ref, "yard")
+
+    def _extent(self, ref, kind):
         fp = self.footprints[ref]
-        pts = [rotate(x, y, fp.rot) for x, y in fp.fab]
-        xs = [fp.x + x for x, _ in pts]
-        ys = [fp.y + y for _, y in pts]
-        return min(xs), min(ys), max(xs), max(ys)
+        pts = [rotate(x, y, fp.rot) for x, y in getattr(fp, kind)]
+        return _box([(fp.x + x, fp.y + y) for x, y in pts])
+
+    def layer_box(self, layer):
+        """Extent of the board's own lines on layer (x0, y0, x1, y1)."""
+        return _box(_points(self.root, "gr", layer))
 
     def net_circuit(self, net):
         """The net's tracks as a netsim circuit of resistors.
@@ -180,6 +198,12 @@ class Board:
     def track_length(self):
         """Total length of track segments, mm."""
         return sum(math.dist(a, b) for a, b, _, _ in self.segments)
+
+
+def _box(pts):
+    xs = [x for x, _ in pts]
+    ys = [y for _, y in pts]
+    return min(xs), min(ys), max(xs), max(ys)
 
 
 def read(path):

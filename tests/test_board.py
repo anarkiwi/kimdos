@@ -27,6 +27,16 @@ IEC_TO_CLIFF = {1: 6, 2: 4, 3: 2, 4: 5, 5: 7, 6: 8}
 # Adafruit CP2102N Friend, Eagle top view (y up): column x, pin 1 y, pin step.
 FRIEND = {"control": (2.54, 22.86, -2.54), "modem": (15.24, 5.08, 2.54)}
 FRIEND_USB_Y = 27.94
+# The uIEC/SD 3.2 standing in J2 with its pin 1 at J2 pin 1, measured on the
+# module: value in mm, what it is.
+UIEC = {
+    "past_pin1": (2.0, "its board past pin 1 along the row"),
+    "past_pin13": (2.7, "its board past pin 13 along the row"),
+    "thickness": (2.0, "its footprint across the row"),
+}
+UIEC_PINS = 13
+# J7's courtyard from the uIEC along the row, at least.
+J7_CLEARANCE = 2.0
 
 
 @lru_cache(maxsize=1)
@@ -201,3 +211,48 @@ def test_mated_drawing(tmp_path, capsys):
     printed = capsys.readouterr().out
     assert f"gap: {mate.summary(board())['gap']}" in printed and "vias:" in printed
     assert "socket_face: -12.57 mm (to measure)" in printed
+
+
+def uiec_row():
+    """J2 pin 1 and the unit vector along the row to pin 13."""
+    first, last = board().pad("J2", 1), board().pad("J2", UIEC_PINS)
+    length = math.dist((first.x, first.y), (last.x, last.y))
+    assert length == pytest.approx(2.54 * (UIEC_PINS - 1))
+    return (first.x, first.y), (
+        (last.x - first.x) / length,
+        (last.y - first.y) / length,
+    )
+
+
+def uiec_extent():
+    """The uIEC's reach along J2's row from pin 1, (start, end)."""
+    return -UIEC["past_pin1"][0], 2.54 * (UIEC_PINS - 1) + UIEC["past_pin13"][0]
+
+
+def clearance_along_row(box):
+    """How far box (x0, y0, x1, y1) starts past the uIEC's end along the row."""
+    origin, (ux, uy) = uiec_row()
+    corners = [(x, y) for x in box[::2] for y in box[1::2]]
+    near = min((x - origin[0]) * ux + (y - origin[1]) * uy for x, y in corners)
+    return near - uiec_extent()[1]
+
+
+def test_debug_header_clears_the_uiec():
+    yard = board().yard_box("J7")
+    assert clearance_along_row(yard) >= J7_CLEARANCE
+    back = 4.0
+    _, (ux, uy) = uiec_row()
+    moved = (yard[0] - back * ux, yard[1] - back * uy)
+    moved += (yard[2] - back * ux, yard[3] - back * uy)
+    assert clearance_along_row(moved) < J7_CLEARANCE
+
+
+def test_uiec_drawn_on_fab():
+    """The F.Fab outline is the uIEC's footprint: its reach along the row
+    and its thickness centred across it."""
+    (x0, y0), (ux, uy) = uiec_row()
+    assert (ux, uy) == pytest.approx((1, 0))
+    start, end = uiec_extent()
+    half = UIEC["thickness"][0] / 2
+    want = (x0 + start, y0 - half, x0 + end, y0 + half)
+    assert board().layer_box("F.Fab") == pytest.approx(want, abs=0.01)

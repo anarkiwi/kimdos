@@ -59,7 +59,8 @@ Gerbers.
 5. A board from the committed netlist, which fails if any footprint does
    not load, and the 3D models it writes match the committed ones.
 6. `pcb.py verify`: every footprint of the committed board is where
-   `PLACE` puts it.
+   `PLACE` puts it, and no front silkscreen text's box meets another text,
+   a pad, or another footprint's silkscreen.
 7. `kicad-cli pcb drc --schematic-parity --severity-all --exit-code-violations`
    on the committed board.
 8. The renders, plots, mated drawing and Gerbers.
@@ -149,7 +150,7 @@ an error. Capacitors integrate by backward Euler for the RC checks.
 | `test_power_entry_is_usb_vbus_through_switch_and_polyfuse` | J5 VBUS through SW1 and F1 to +5V, GND and shell on GND, D+ and D- unconnected, no protection parts |
 | `test_supply_drop_at_full_load`, `test_supply_drop_fails_with_a_smaller_polyfuse` | 5.0 V at J5, 0.8 A load at A-A: A-A at least 4.85 V through the USB contacts, SW1, F1, the routed copper and the header contacts; MF-RHT200 fails it |
 | `test_bom_matches_netlist`, `test_digikey_order_covers_the_bom`, `test_through_hole_only`, `test_board_rules` | every part in the BOM with its value and footprint; the DigiKey bulk-add file orders at least the BOM; every footprint and pad through-hole, the only board-only footprints mounting holes; rules at least PCBWay's limits, 2 copper layers, 1.6 mm |
-| `tests/test_board.py` | the routed board's connectivity equals the netlist; header rows land on PAL-II rows with the numbered column further from each board's edge; insertion and gap derived from the labelled mating parameters; the supply path's copper resistance; TO-92 pads E-B-C with emitters where the circuit needs them; the outline clear of the PAL-II and its Expansion socket; J6 top right; the module headers as on the Friend with USB-C at the edge; the DIN-6 pads against Cliff's drawing and IEC pin 1 on the viewer's right |
+| `tests/test_board.py` | the routed board's connectivity equals the netlist; header rows land on PAL-II rows with the numbered column further from each board's edge; insertion and gap derived from the labelled mating parameters; the supply path's copper resistance; TO-92 pads E-B-C with emitters where the circuit needs them; the outline clear of the PAL-II and its Expansion socket; J6 top right; the module headers as on the Friend with USB-C at the edge; the DIN-6 pads against Cliff's drawing and IEC pin 1 on the viewer's right; J7's courtyard 2 mm or more past the uIEC along J2's row, from the uIEC's labelled dimensions, and its footprint on F.Fab |
 
 ## BOM
 

@@ -64,7 +64,12 @@ RS and ST keys: the PAL-II has no power-on reset. A-T drives both inputs of a
 
 ## uIEC/SD 3.2 header
 
-A 1x13 2.54 mm female header; the uIEC stands vertically in it.
+A 1x13 2.54 mm vertical female socket, J2. The uIEC/SD 3.2 has male pins
+and stands vertically in it, its pin 1 at J2 pin 1. Its board reaches about
+2.0 mm past pin 1 and 2.7 mm past pin 13 along the row, and is about 38 mm
+tall with the SD slot and the PWR/ACT LEDs on its top edge. Stood in J2 with
+pin 1 to the left, the SD card goes in from above and the LEDs face up, so
+either facing works.
 
 | Pin | Signal | Board |
 | --- | --- | --- |
@@ -324,16 +329,19 @@ seat.
   stages south of the module, the TXD stage by the TTY rows of the header.
 - **Bottom:** the 7406 in a DIP-14 socket with its 100 nF beside it, the
   four 1K pull-ups, the RST-to-IEC jumper and Schottky, and the uIEC/SD
-  header J2 along the bottom edge with its debug header J7. The uIEC stands
-  vertically in J2; its envelope is on F.Fab and nothing tall is above it.
+  header J2 along the bottom edge with its debug header J7, whose courtyard
+  is 2 mm or more past the uIEC's board along the row
+  (`test_debug_header_clears_the_uiec`). The uIEC stands vertically in J2;
+  its 35 x 2 mm footprint is on F.Fab and nothing tall is above it.
 - **Jumpers:** JP1 (TTY), JP2 (PA0>DSR), JP3 (PA1>CTS) beside the header
   rows they join, labelled with their function.
 - **Silkscreen:** all text 1.0 mm or taller. Connector names, header row
   ends 1/A and 22/Z, PAL-II APPLICATION, jumper functions, NMI RST GND and
-  E-6 E-7 E-22 at J6, "1 GND" at J2 pin 1 (the uIEC's facing is still
-  open, so no arrow), the DIN pin 1, USB-B 5V and POWER, the module
-  outline, board name, "rev 1" and the build's commit, and a box for
-  PCBWay's order number.
+  E-6 E-7 E-22 at J6, "1 GND" at J2 pin 1 (the uIEC fits either facing,
+  so no arrow), the DIN pin 1, USB-B 5V and POWER, the module outline,
+  board name, "rev 1" and the build's commit, and a box for PCBWay's order
+  number, labelled "order no." below it. No text's box meets another
+  text, a pad, or another footprint's silkscreen (`pcb.py verify`).
 
 ### Routing
 
@@ -345,7 +353,7 @@ stitching vias where both pours are solid and refills. Before routing,
 4.0 mm on both layers along the top and 2.5 mm down to A-A); `finish` splits
 a rail where a routed track ends on it. Other power tracks (VBUS, VIN_SW,
 +5V, GND) are 1.0 mm, signals 0.25 mm, both with 0.2 mm clearance. The
-result: 412 track segments, 2793 mm of track and 82 vias including
+result: 424 track segments, 2788 mm of track and 94 vias including
 stitching. Tracks to the header's letter column pass between the
 numbered pads; there is no other way in.
 
@@ -370,7 +378,10 @@ placements.
 
 `kicad-cli pcb drc --schematic-parity --severity-all`: 0 violations, 0
 unconnected, 0 parity issues, with `lib_footprint_mismatch` at its default
-severity: the footprints are the library's own. J1's and J5's silkscreen
+severity: the footprints are the library's own. `silk_overlap` and
+`silk_over_copper` are errors (`DRC_ERRORS` in `hw/pcb.py`). KiCad compares
+the glyphs, so a letter sitting in the gap of another text passes it;
+`pcb.py verify` compares the texts' boxes as well. J1's and J5's silkscreen
 runs to the board edge with their bodies; `hw/kicad/kimdos-adapter.kicad_dru`
 relaxes silk-to-edge clearance for those two footprints only, rather than a
 global exclusion.
@@ -384,11 +395,8 @@ bytes through A-T/A-U and the PAL-II echo with kimulator's bit-level TTY.
 ## To check on hardware
 
 [build.md](build.md#check-at-assembly) lists what to check at assembly
-and what each check changes; only the uIEC's facing comes before ordering.
-Also:
+and what each check changes; none of it comes before ordering. Also:
 
-- The uIEC/SD 3.2 in J2: which way it faces, that the SD slot is reachable
-  and its LEDs visible over the board.
 - The USB-B opening and the toggle against the board edge.
 - Amphenol 61729-0010BLF's layout against the footprint, before using it in
   place of the UJ2-BH-1-TH.
