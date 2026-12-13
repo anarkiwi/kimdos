@@ -31,3 +31,6 @@ at link time, and nothing in zero page. On a PAL-II, any 8K block switched to
 RAM by `SW5` works; the $0400-$13FF K1-K4 RAM does too if a program does not
 need it.
 
+
+A board carrying the adapter, a uIEC/SD and a serial module for the PAL-II is
+scoped in [pcb.md](pcb.md).
