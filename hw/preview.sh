@@ -8,3 +8,4 @@ PYTHONPATH=../tools python3 pcb.py build kicad/kimdos-adapter.net build/kimdos-a
 kicad-cli pcb export pdf --mode-single -l F.Fab,F.CrtYd,F.SilkS,Edge.Cuts,F.Cu -o build/layout/preview.pdf build/layout/kimdos-adapter.kicad_pcb
 kicad-cli pcb drc --format json -o build/layout/drc.json build/layout/kimdos-adapter.kicad_pcb >/dev/null
 python3 drcsummary.py build/layout/drc.json
+PYTHONPATH=../tools python3 pcb.py verify build/layout/kimdos-adapter.kicad_pcb || echo "verify: failed"

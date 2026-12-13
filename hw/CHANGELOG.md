@@ -18,3 +18,4 @@ First fabricated revision.
 | Flying lead | J6 1x3: NMI, RST, GND to E-6, E-7, E-22 |
 | Silkscreen | text 1.0 mm or taller, commit hash after rev, PCBWay order number box, J2 pin 1 label |
 | Fabrication | Gerber X2, Excellon PTH/NPTH and job file, no drill maps |
+| uIEC clearance | J7 4 mm further from J2, its courtyard 2 mm or more past the uIEC's board; the uIEC's 35 x 2 mm footprint on F.Fab; "order no." below its box, clear of D7's K; silkscreen overlaps are DRC errors |
