@@ -1,5 +1,7 @@
 # Adapter PCB (scope)
 
+The schematic, BOM, board rules and checks are in [adapter.md](adapter.md).
+
 A through-hole board for the PAL-II that carries the IEC adapter described in
 [hardware.md](hardware.md), a uIEC/SD 3.2, a USB serial module for the TTY,
 5 V power, and serial-controlled reset of the PAL-II and the drive. It plugs
@@ -97,7 +99,7 @@ with DATA low until KIMDOS releases ATN, then idles.
 | IEC driver | 7406 (DIP-14), 1K pull-ups on ATN, CLK, DATA, RESET; 100 nF |
 | Serial | [Adafruit CP2102N Friend](https://www.adafruit.com/product/5335) on two 1x8 female headers |
 | Module interface | 2N3906/2N3904 pairs, 2N3904 one-hot decode with RC filter, BAT85 Schottkys |
-| Power | 5.5/2.1 mm barrel jack, slide switch, 2.5 A polyfuse, 1N5822 across the input (reverse polarity), 470 uF, power LED |
+| Power | 5.5/2.1 mm barrel jack, latching push switch (1 A), 1.0 A hold polyfuse, 1N5822 across the input (reverse polarity), 470 uF, power LED |
 | Jumpers | TTY mode, PA0/PA1 status, RST to IEC RESET |
 | Flying lead | 1x2 header to a 2-way 2.54 mm housing on E-6/E-7 |
 
@@ -139,7 +141,8 @@ interface.
 | Module output to an open-collector line | 2N3906, emitter on the module's 3.3 V, base through a resistor from the pin with a base-emitter resistor holding it off against the pin's weak pull-up; its collector drives a 2N3904 that pulls the line low. Pin low asserts; pin high, or the module unpowered, releases. |
 | PAL-II TTY PTR (A-U) to RXD | BAT85, cathode on A-U; RXD pulled up to the module's 3.3 V. |
 | TXD to PAL-II TTY KYBD (A-T) | A 2N3906/2N3904 pair as above pulls A-T low on a space; A-T has a 4K7 pull-up to 5 V, so it idles at mark when the module is unpowered. |
-| 5 V lines to DCD, DSR, CTS, RI | BAT85, cathode on the line; the input pulled up to the module's 3.3 V. |
+| 5 V lines to DSR, CTS, RI | BAT85, cathode on the line; the input pulled up to the module's 3.3 V. |
+| Board 5 V to DCD | 2N3904, base from 5 V through a 10K/10K divider, collector on DCD pulled up to the module's 3.3 V. |
 
 ## Serial control
 
@@ -163,35 +166,80 @@ of software that sets DTR and RTS in two steps; control software sets both
 in one `TIOCMSET`. With the jumper fitted, PAL-II RST also drives IEC RESET,
 through a Schottky so a drive reset does not reset the PAL-II.
 
-| Module input | Source |
-| --- | --- |
-| DCD | board +5 V present |
-| DSR | PA0 (jumper) |
-| CTS | PA1 (jumper) |
-| RI | ATN |
+| Module input | Pin low when | Modem bit set when |
+| --- | --- | --- |
+| DCD | board 5 V present | board 5 V present |
+| DSR | PA0 low (jumper) | PA0 low |
+| CTS | PA1 low (jumper) | PA1 low |
+| RI | ATN asserted | ATN asserted |
+
+The modem inputs are active low at the pin, so a status bit reads set when
+its line is low.
+
+The decode is a 2N3904 with its base through 10K from RTS and its emitter on
+DTR; its collector pulls the filter node, 4K7 into 4.7 uF to the module's
+3.3 V, which drives a 2N3906/2N3904 stage with a 10K/4K7 base divider so it
+turns on below about 1.3 V. In the evaluator ([adapter.md](adapter.md)) IEC
+RESET asserts about 31 ms after DTR alone is asserted and releases about
+10 ms after it is not, and one-hot states up to 20 ms do nothing; control
+software holds DTR alone for at least 100 ms. The capacitor goes to 3.3 V,
+not ground, so the node follows the module's supply when USB is plugged in
+and the drive is not reset then.
+
+## Component values
+
+| Part | Value | Reason |
+| --- | --- | --- |
+| ATN, CLK, DATA, RESET pull-ups | 1K | as the existing adapter; 5 mA into a 7406 output (40 mA rated) |
+| A-T pull-up | 4K7 | mark with the module unplugged; 1 mA plus two LS inputs into the 2N3904 |
+| 2N3906 base / base-emitter | 10K / 10K | pin low gives about 0.2 mA base current and sinks 0.33 mA; floating pin holds it off |
+| 2N3904 base / base-emitter | 4K7 / 10K | about 0.5 mA base current; with hFE 40 it sinks 20 mA against at most 6.5 mA (IEC RESET 1K and PAL-II RES 3K3 with the jumper) |
+| Decode base, filter | 10K; 4K7, 4.7 uF, 10K/4K7 divider | as above |
+| Module input pull-ups | 10K to 3.3 V | 0.33 mA through a BAT85 into an LS output or a 6532 pin |
+| LED resistor | 1K | about 3 mA |
+| Polyfuse | 1.0 A hold, 1.8 A trip, 30 V | the PAL-II runs from a USB serial adapter's 5 V by its manual, so under 0.5 A; the uIEC and this board add about 0.2 A |
+| Bulk capacitor | 470 uF 16 V | as scoped |
+
+## Decisions
+
+- **Power switch.** KiCad's stock footprints have no slide switch rated
+  above 0.5 A, so the switch is a latching push switch rated 1 A at 30 V
+  (CW Industries GPTS203211B).
+- **Polyfuse.** 1.0 A hold instead of 2.5 A, from the load above. No
+  polyfuse trips before the PAL-II's 6.2 V zener (1N4735A, 1 W, about
+  160 mA at 6.2 V) fails, so the board relies on a regulated 5 V supply; the
+  fuse covers shorts and a reversed supply through the 1N5822.
+- **DCD.** A Schottky from the 5 V rail let the module's 3.3 V back-feed a
+  switched-off board through DCD's own pull-up and leave DCD between
+  levels, so DCD comes from an NPN, which also makes it read set while the
+  board is on. DSR, CTS and RI still back-feed a switched-off PAL-II through
+  their 10K pull-ups, under 1 mA at about 1 V.
+- **Barrel jack.** Same Sky PJ-063AH (2.1 mm mating pin, 8 A); the PJ-102AH
+  is 2.0 mm.
+- **7406.** KiCad has no 7406 symbol; the 74LS06 symbol has the same
+  pinout. The three spare gates have their inputs grounded.
+- **uIEC debug.** Header pins 11 and 12 go to a 1x3 header with GND.
+- **DIN-6 socket.** Cliff FM6726 (screened, 240 degree, right angle); its
+  footprint is in `hw/kicad/kimdos.pretty`, from Cliff's drawing, with the
+  screen tabs on GND. Pin 1 is top right looking into the socket, 2 to 5
+  clockwise, 6 in the centre.
+- **PA6 and PA7.** Made outputs and written low, they would fight the 1K
+  pull-ups and leave CLK or DATA between levels; KIMDOS never does.
 
 ## Verification against kimulator
 
-1. KiCad schematic; `kicad-cli sch export netlist` in a Docker CI stage.
-2. A netlist evaluator: nets, pull-ups, open-collector gates, transistors and
-   diodes as switches.
-3. Connector check: every A pin in the netlist against the table above and
-   the PAL-II netlist extracted from its schematic.
-4. Port check: every PA output and direction value through the netlist,
-   against `kimulator.sim.Port.host_mask()` and its PA6/PA7 reads.
-5. The kimdos tests with a `Port` whose wiring comes from the netlist; each
-   test requires `drive.errors` empty.
-6. The serial path with `kimulator.tty.Board`: bytes through A-T/A-U and the
-   PAL-II echo.
-7. Control: every DTR, RTS, IO2, IO3 state, and the module unpowered,
-   against the table above; then the shell and drive after a PAL-II reset,
-   an NMI and a drive reset.
+The connector, port wiring, kimdos shell, control table and TTY level checks
+are in `tests/test_adapter.py` ([adapter.md](adapter.md)). Not yet covered:
+bytes through A-T/A-U and the PAL-II echo with kimulator's bit-level TTY.
 
 ## To check on hardware
 
 - `gpioinfo` on a CP2102N Friend lists GPIO2 and GPIO3 as usable, i.e.
   Adafruit's configuration leaves them as GPIO with reset latch 1 (their
   guide describes them as GPIO).
-- Total current of the PAL-II and the uIEC against the jack, the supply and
-  the polyfuse hold current; the polyfuse trips before the PAL-II's 6.2 V
-  zener (D1, 1N4735A) fails under an overvoltage.
+- Total current of the PAL-II and the uIEC against the 1.0 A polyfuse hold
+  current and the 1 A switch.
+- The DIN-6 footprint and pin numbering against a Cliff FM6726, and against
+  a 1541 cable, before ordering boards.
+- The CP2102N Friend's TXD, RTS and DTR are push-pull (the evaluator assumes
+  so; the decode needs RTS to source base current).

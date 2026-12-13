@@ -1,0 +1,3 @@
+skidl==3.0.0
+schematizer==0.3.0
+kinet2pcb==1.1.4
