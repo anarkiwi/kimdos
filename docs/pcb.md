@@ -12,10 +12,27 @@ References: [PAL-II User Manual](http://pal2.aibs.ws/assets/PAL-II_User_Manual.p
 
 ## PAL-II connections
 
-The PAL-II Application (A) and Expansion (E) connectors are 2x22 2.54 mm
-female right-angle headers on its left edge, E above A, numbered row upper,
-lettered row lower. The board mates A with a 2x22 male right-angle header and
-lies flat beside the PAL-II.
+The PAL-II Application (A, J2) and Expansion (E, J1) connectors are 2x22
+2.54 mm female right-angle headers ("2x22 P2.54mm Horizontal connector" in
+its BOM) on its left edge, E above A. The board mates A with a 2x22 male
+right-angle header and lies flat beside the PAL-II.
+
+Geometry from the PAL-II's KiCad interactive BOM
+([pal2.aibs.ws/ibom](http://pal2.aibs.ws/ibom)), in its board coordinates,
+mm, y down:
+
+| | |
+| --- | --- |
+| Board outline | x 86.30-254.27, y 22.20-240.60 (167.97 x 218.40) |
+| J2 (A) pads | pins 1-22 at x 94.995, letters A-Z at x 92.455; row n at y 175.00 + 2.54 n |
+| J1 (E) pads | the same columns; row n at y 34.37 + 2.54 n |
+| Socket bodies | from x 81.92, overhanging the board edge by 4.38 |
+
+A-1 and A-A share the first row. The numbered column is the one further
+from the board edge, which the right-angle socket brings out as its upper
+row. E-6/E-7 are at y 47.07/49.61, 125.39 above A-1, which sets the flying
+lead length. The adapter header is the mirror image: numbered row in the
+column further from its own edge.
 
 | Pin | Signal | Use |
 | --- | --- | --- |
@@ -76,7 +93,7 @@ with DATA low until KIMDOS releases ATN, then idles.
 | Block | Parts |
 | --- | --- |
 | IEC driver | 7406 (DIP-14), 1K pull-ups on ATN, CLK, DATA, RESET; 100 nF |
-| Serial | [Adafruit CP2102N Friend](https://www.adafruit.com/product/5335) on 0.1" female headers |
+| Serial | [Adafruit CP2102N Friend](https://www.adafruit.com/product/5335) on two 1x8 female headers |
 | Module interface | 2N3906/2N3904 pairs, 2N3904 one-hot decode with RC filter, BAT85 Schottkys |
 | Power | 5.5/2.1 mm barrel jack, slide switch, 2.5 A polyfuse, 1N5822 across the input (reverse polarity), 470 uF, power LED |
 | Jumpers | TTY mode, PA0/PA1 status, RST to IEC RESET |
@@ -93,15 +110,31 @@ uIEC.
 
 ## Serial module interface
 
-The CP2102N has 3.3 V I/O. With USB unplugged its I/O pins may not exceed
-about 2.5 V, while the board and PAL-II stay powered, so no 5 V signal
-connects to the module directly and nothing it drives may act when it is
-unpowered. The module's 5 V pin (USB, about 100 mA) is not connected to the
-board's 5 V; its 3.3 V pin powers the module side of the interface.
+From Adafruit's Eagle design
+([Adafruit-CP2102N-Friend-PCB](https://github.com/adafruit/Adafruit-CP2102N-Friend-PCB)):
+a CP2102N in QFN24 with VDD and VIO both on its 3.3 V regulator, fed from
+USB VBUS. GPIO0 and GPIO1 drive the red and green LEDs; GPIO2 and GPIO3 go
+only to the control header. The module is 17.78 x 27.94 mm with the two 1x8
+headers 12.70 mm apart on the 2.54 mm grid; the FTDI 1x6 header along one
+end is not used.
+
+| Header | Pin 1-8 |
+| --- | --- |
+| Modem (JP2) | CTS, RTS, RXD, TXD, DSR, DTR, DCD, RI |
+| Control (JP4) | VBUS, 3.3V, GND, RST, GPIO3, GPIO2, #SUSPEND, SUSPEND |
+
+From the CP2102N data sheet: the GPIOs default to open-drain inputs with
+latch 1 and a 10-30 uA pull-up, and float high during a device reset; the
+absolute maximum on any I/O pin is 5.8 V only while VIO is above 3.3 V, and
+VIO + 2.5 V otherwise. With USB unplugged VIO is 0 V while the board and
+PAL-II stay powered, so no 5 V signal connects to the module directly and
+nothing it drives may act when it is unpowered. The module's VBUS pin is not
+connected to the board's 5 V; its 3.3 V pin powers the module side of the
+interface.
 
 | Direction | Circuit |
 | --- | --- |
-| Module output to an open-collector line | 2N3906, emitter on the module's 3.3 V, base from the pin; its collector drives a 2N3904 that pulls the line low. Pin low asserts; pin high, or the module unpowered, releases. |
+| Module output to an open-collector line | 2N3906, emitter on the module's 3.3 V, base through a resistor from the pin with a base-emitter resistor holding it off against the pin's weak pull-up; its collector drives a 2N3904 that pulls the line low. Pin low asserts; pin high, or the module unpowered, releases. |
 | PAL-II TTY PTR (A-U) to RXD | BAT85, cathode on A-U; RXD pulled up to the module's 3.3 V. |
 | TXD to PAL-II TTY KYBD (A-T) | A 2N3906/2N3904 pair as above pulls A-T low on a space; A-T has a 4K7 pull-up to 5 V, so it idles at mark when the module is unpowered. |
 | 5 V lines to DCD, DSR, CTS, RI | BAT85, cathode on the line; the input pulled up to the module's 3.3 V. |
@@ -154,10 +187,9 @@ through a Schottky so a drive reset does not reset the PAL-II.
 
 ## To check on hardware
 
-- Position and height of the A header against a 1:1 print, the row order of
-  the mating header, and the reach of the flying lead to E-6/E-7.
-- `gpioinfo` on the CP2102N Friend lists IO2 and IO3 as usable (not
-  alternate-function), and they are open-drain with reset latch 1.
+- `gpioinfo` on a CP2102N Friend lists GPIO2 and GPIO3 as usable, i.e.
+  Adafruit's configuration leaves them as GPIO with reset latch 1 (their
+  guide describes them as GPIO).
 - Total current of the PAL-II and the uIEC against the jack, the supply and
   the polyfuse hold current; the polyfuse trips before the PAL-II's 6.2 V
   zener (D1, 1N4735A) fails under an overvoltage.
