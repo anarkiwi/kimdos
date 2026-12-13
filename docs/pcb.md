@@ -47,7 +47,7 @@ A 1x13 2.54 mm female header; the uIEC stands vertically in it.
 | 5 | CLK | CLK |
 | 6 | DATA | DATA |
 | 7 | ATN | ATN |
-| 8-10 | SW0-SW2 | push buttons to GND (disk change) |
+| 8-10 | SW0-SW2 | n/c |
 | 11, 12 | TXD, RXD | debug header |
 | 13 | reserved | n/c |
 
@@ -59,7 +59,7 @@ A DIN-6 socket on the same bus takes a cabled drive (1541, other SD2IEC).
 | --- | --- |
 | IEC driver | 7406 (DIP-14), 1K pull-ups on ATN, CLK, DATA, RESET; 100 nF |
 | Serial | [Adafruit CP2102N Friend](https://www.adafruit.com/product/5335) on 0.1" female headers |
-| Control outputs | SN7407N open-collector buffers, 2x 2N3904 one-hot decode, BAT85 |
+| Control outputs | SN7407N open-collector buffers, 2x 2N3904 one-hot decode with RC filter, BAT85 |
 | Drive power | 5 V SIL reed relay, form B (normally closed), flyback 1N4148 |
 | Power | 5.5/2.1 mm barrel jack, slide switch, 2.5 A polyfuse, 1N5822 across the input (reverse polarity), 470 uF, power LED |
 | Jumpers | TTY mode, PA0/PA1 status, RST to IEC RESET |
@@ -90,7 +90,9 @@ target released.
 
 IO2 and IO3 are CP2102N GPIOs, set independently of the port's open state.
 The DTR/RTS pair is decoded as on ESP32 auto-reset circuits, so a port open
-or close, which moves both lines together, does nothing. IEC RESET has its
+or close, which moves both lines together, does nothing. An RC filter on each
+decoded output ignores the brief one-hot states of software that sets DTR
+and RTS in two steps; control software sets both in one `TIOCMSET`. IEC RESET has its
 own 7407 gate; with the jumper fitted, PAL-II RST also drives it, through the
 Schottky so a drive reset does not reset the PAL-II.
 
@@ -119,8 +121,36 @@ Schottky so a drive reset does not reset the PAL-II.
 
 ## To check before layout
 
-- CP2102N GPIO access through the Linux `cp210x` driver (gpiochip).
-- uIEC SW0-SW2 functions in sd2iec for this board.
-- Position and height of the PAL-II A header against a 1:1 print, and the
-  row order of the mating header.
-- PAL-II RST and NMI driven by the 556 discharge outputs (schematic sheet 1).
+On the PAL-II:
+
+- RST and NMI are pulled up and driven by the 556 discharge outputs: E-7 and
+  E-6 idle at 5 V, and grounding either through 100 ohms resets or stops the
+  board cleanly.
+- Position and height of the A header against a 1:1 print, the row order of
+  the mating header, and the reach of the flying lead to E-6/E-7.
+- Monitor autobaud and the shell over the CP2102N at the baud rates used.
+
+On the serial module:
+
+- CP2102N GPIO through the Linux `cp210x` driver (`gpiodetect`, toggling IO2
+  and IO3), IO2 and IO3 configured as GPIO, and their level at power-up and
+  USB enumeration is high (released).
+- RXD tolerates the PAL-II TTY output (1K pull-up to 5 V), or a series
+  resistor is needed.
+- DTR and RTS move together on open and close (`cp210x` sets both in one
+  request) and stay one-hot long enough to pass the RC filter when set
+  deliberately.
+
+On the uIEC/SD:
+
+- Its response to IEC RESET low: threshold, minimum pulse, and time to
+  answer the bus afterwards.
+- With its power cut, it releases ATN, CLK and DATA and does not load them,
+  so a drive on the DIN socket still works.
+- It boots with ATN held low by the 7406 after a PAL-II reset.
+
+Power:
+
+- Total current of the PAL-II, the uIEC and the relay coil, against the jack,
+  the supply and the polyfuse hold current; the polyfuse trips before the
+  PAL-II's 6.2 V zener fails under an overvoltage.
