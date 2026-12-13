@@ -5,7 +5,8 @@ How to order, assemble, bring up and use the PAL-II adapter
 CI `adapter` artifact or `make` in `hw/` ([adapter.md](adapter.md#building)):
 `hw/build/pcb/kimdos-adapter-gerbers.zip`.
 
-Before ordering, read [Measure before ordering](#measure-before-ordering).
+Only the uIEC/SD's facing ([Check at assembly](#check-at-assembly)) needs
+checking before ordering; the rest is chosen or confirmed at assembly.
 
 ## PCBWay order
 
@@ -243,21 +244,23 @@ check with `gpioinfo` (bring-up step 4). If they are not:
 - **Edge-triggered NMI.** NMI is edge triggered. A loose flying lead can
   bounce and give a spurious NMI. Seat the housings fully.
 
-## Measure before ordering
+## Check at assembly
 
-`tools/mate.py` prints each mating parameter as "datasheet" or "to
-measure", and `hw/build/pcb/mate.txt` lists them.
+The connector fixes the pitch, rows and pin mapping from the PAL-II's own
+layout. The PAL-II BOM gives J1/J2 only as "2x22 P2.54mm Horizontal
+connector", so the socket's body depends on the kit's supplier. Its
+dimensions set the standoffs and the board gap, not the copper.
+`tools/mate.py` prints each mating parameter as "datasheet" or "to measure",
+and `hw/build/pcb/mate.txt` lists them.
 
-| Measure on a PAL-II | Parameter | What it changes |
-| --- | --- | --- |
-| Application socket face from the numbered row's pad centres | `socket_face` | the board gap and where the adapter sits; the adapter's edge projects 0.48 mm past the header body, so it must clear the socket below its face |
-| Socket depth: how far a pin enters before it bottoms | `socket_depth` | insertion; if it is under 5.84 mm, the header body stands off the socket face by the difference |
-| Minimum insertion for contact | `contact_min` | whether the posts make contact at all |
-| Socket lower row centre height above the PAL-II's top surface (h_PAL), and the header's lower row centre height above the adapter (h_adapter, on the parts) | standoff | standoff length = PAL-II standoff length + h_PAL - h_adapter, so the header goes in straight |
-| The PAL-II's own standoff length | standoff | as above |
-| E-6, E-7 and E-22 on the Expansion connector | lead | the lead lengths |
-| uIEC/SD 3.2 in J2 | J2 | which side the header goes on |
-| Current at A-A with the uIEC | budget | must stay at or under 0.8 A |
+| Check | Parameter | What it changes | Before ordering |
+| --- | --- | --- | --- |
+| uIEC/SD 3.2 in J2: which side its SD slot and LEDs face | J2 | whether the card is reachable past nearby parts, so possibly J2's placement | yes |
+| Socket lower row centre height above the PAL-II (h_PAL), the header's above the adapter (h_adapter), and the PAL-II's own standoff length | standoff | standoff length = PAL-II standoff + h_PAL - h_adapter, so the header goes in straight | no: pick the standoff length |
+| Application socket face from the numbered row's pad centres | `socket_face` | the board gap; the adapter's edge projects 0.48 mm past the header body, under the socket face | no |
+| Socket depth, and minimum insertion for contact | `socket_depth`, `contact_min` | confirms the 5.84 mm posts seat and make contact | no |
+| E-6, E-7 and E-22 on the Expansion connector | lead | the flying lead's lengths | no |
+| Current at A-A with the uIEC | budget | confirms the 0.8 A design budget | no |
 
 ## Revisions
 
