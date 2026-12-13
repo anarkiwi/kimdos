@@ -11,6 +11,62 @@ permissions:
   contents: read
 
 jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: tag
+        env:
+          RELEASE_TAG: ${{ github.event_name == 'release' && github.ref_name || '' }}
+        run: |
+          version=$(python3 -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')
+          echo "tag=${RELEASE_TAG:-v$version}" >> "$GITHUB_OUTPUT"
+
+  hw:
+    needs: version
+    uses: ./.github/workflows/hw.yml
+    with:
+      gitrev: ${{ needs.version.outputs.tag }}
+
+  adapter:
+    needs: [version, hw]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: adapter
+          path: adapter/
+      - name: collect
+        env:
+          TAG: ${{ needs.version.outputs.tag }}
+        run: |
+          mkdir dist
+          pcb=adapter/build/pcb
+          to="dist/kimdos-adapter-$TAG"
+          for f in gerbers.zip top.png bottom.png 3d.png mated.svg \
+            front.pdf back.pdf edge.pdf fab.pdf assembly.pdf; do
+            cp "$pcb/kimdos-adapter-$f" "$to-$f"
+          done
+          cp adapter/build/kimdos-adapter.pdf "$to-schematic.pdf"
+          cp "$pcb/drc.rpt" "$to-drc.rpt"
+          cp adapter/bom-digikey.csv "$to-bom-digikey.csv"
+          cp adapter/bom-digikey-alternates.csv "$to-bom-digikey-alternates.csv"
+          ls -l dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: adapter-release
+          path: dist/
+      - name: attach to release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.version.outputs.tag }}
+        run: gh release upload "$TAG" dist/* --clobber --repo "$GITHUB_REPOSITORY"
+
   images:
     needs: build
     runs-on: ubuntu-latest

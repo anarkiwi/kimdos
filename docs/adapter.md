@@ -44,9 +44,9 @@ drawing (PDF), the mated drawing (`kimdos-adapter-mated.svg`, with its
 numbers in `mate.txt`) and `kimdos-adapter-gerbers.zip` (Gerber X2 layers,
 Excellon PTH and NPTH drills and the Gerber job file, for PCBWay; no drill
 maps). `make layout`, `make session` and `make pcb` overwrite the board
-file. `GITREV` (default `dev`; CI passes the short commit) fills
-`${GITREV}` after "rev 1" on the silkscreen in the renders, plots and
-Gerbers.
+file. `GITREV` (default `dev`; CI passes the short commit, a release its
+tag) fills `${GITREV}` after "rev 1" on the silkscreen in the renders, plots
+and Gerbers, and the silkscreen and DRC checks see it.
 
 `make` (the CI `hw` job) runs:
 
@@ -65,8 +65,11 @@ Gerbers.
    on the committed board.
 8. The renders, plots, mated drawing and Gerbers.
 
-The CI job uploads the PDF, SVGs, ERC report, BOM and `pcb/` as the
-`adapter` artifact.
+The CI job (`.github/workflows/hw.yml`) uploads the PDF, SVGs, ERC report,
+BOMs and `pcb/` as the `adapter` artifact. The release workflow runs the same
+job with the tag as `GITREV` and attaches the order files and drawings to the
+release as `kimdos-adapter-<tag>-*`; a DRC failure fails the release
+workflow and nothing is attached.
 
 ## Rendering
 

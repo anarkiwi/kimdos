@@ -1,0 +1,44 @@
+name: hw
+
+# The adapter board, built in the hw Docker image (hw/Makefile): ERC, checks,
+# DRC and the fabrication outputs, uploaded as the `adapter` artifact.
+on:
+  workflow_call:
+    inputs:
+      gitrev:
+        description: silkscreen revision; the short commit if empty
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  hw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/build-push-action@v7
+        with:
+          context: hw
+          tags: kimdos-hw
+          load: true
+          cache-from: type=gha,scope=hw
+          cache-to: type=gha,mode=max,scope=hw
+      - name: ERC, render, check and DRC the adapter
+        env:
+          GITREV: ${{ inputs.gitrev }}
+        run: docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/work" kimdos-hw make GITREV="${GITREV:-$(git rev-parse --short HEAD)}"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: adapter
+          path: |
+            hw/build/kimdos-adapter.pdf
+            hw/build/svg/
+            hw/build/erc.rpt
+            hw/build/pcb/
+            hw/bom.csv
+            hw/bom-digikey.csv
+            hw/bom-digikey-alternates.csv

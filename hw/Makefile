@@ -13,7 +13,8 @@ SKIDL_FILES = adapter.erc adapter.log adapter_sklib.py
 LAYOUT = $(OUT)/layout
 FAB = $(OUT)/pcb
 GERBER_LAYERS = F.Cu,B.Cu,F.Mask,B.Mask,F.SilkS,B.SilkS,Edge.Cuts
-# The commit printed after "rev" on the silkscreen; CI passes it.
+# Printed after "rev" on the silkscreen: CI passes the short commit, a
+# release its tag.
 GITREV ?= dev
 REV = -D GITREV=$(GITREV)
 SVG = kicad-cli pcb export svg $(REV) --mode-single --page-size-mode 2 --exclude-drawing-sheet
@@ -79,8 +80,8 @@ check:
 # The committed layout: placement as pcb.py has it, DRC clean with schematic parity.
 board:
 	mkdir -p $(FAB)
-	$(PCB) verify $(BOARD)
-	kicad-cli pcb drc --schematic-parity --severity-all --exit-code-violations \
+	$(PCB) verify $(REV) $(BOARD)
+	kicad-cli pcb drc $(REV) --schematic-parity --severity-all --exit-code-violations \
 		-o $(FAB)/drc.rpt $(BOARD)
 
 # Renders, layer plots, the mated drawing and the PCBWay package.

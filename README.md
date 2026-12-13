@@ -36,7 +36,9 @@ Each release has the shell at $0400, $2000 and $C000 (`kimdos-<org>.ptp`,
 about 3.9K of RAM there, 5K with remote mode, which the $0400 image leaves
 out. Loaded with `kimtape load --handoff`, the shell runs at the loader's
 38400 baud. The package ships the llvm-mos C library:
-`python -m kimdos.clib` prints its directory.
+`python -m kimdos.clib` prints its directory. The adapter board's Gerbers,
+BOMs and drawings are release assets too (`kimdos-adapter-<tag>-*`,
+[docs/build.md](docs/build.md)).
 
 To build, with cc65: `make ORG=2000` writes `build/kimdos-2000.{bin,ptp,lbl,map}`
 and `build/kimdos.lib`; `make clib` builds `build/c/libkimdos.a` with llvm-mos

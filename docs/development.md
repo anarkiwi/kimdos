@@ -120,5 +120,9 @@ The workflow checks the tag matches the version, builds the images into the
 package, checks the sdist and wheel with `tools/check_dist.py`, publishes
 them to PyPI, and attaches to the release the shell images
 (`kimdos-{2000,0400,C000}.{bin,ptp,lbl}`), `libkimdos.a`, `kimdos.h` and a
-source tarball of the C library. Run from `workflow_dispatch` it is a dry run:
-it builds everything and uploads it as workflow artifacts only.
+source tarball of the C library. It also builds the adapter with the tag on
+the silkscreen and attaches its Gerber zip, renders, plots, mated drawing,
+schematic, DigiKey BOMs and DRC report as `kimdos-adapter-<tag>-*`
+([adapter.md](adapter.md#building)). Run from `workflow_dispatch` it is a dry
+run: it builds everything, with `v<version>` as the tag, and uploads it as
+workflow artifacts only (`adapter-release` for the adapter assets).
