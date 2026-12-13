@@ -1,16 +1,20 @@
 # Ordering and building the adapter
 
 How to order, assemble, bring up and use the PAL-II adapter
-([pcb.md](pcb.md), [adapter.md](adapter.md)). The fabrication files are the
-CI `adapter` artifact or `make` in `hw/` ([adapter.md](adapter.md#building)):
-`hw/build/pcb/kimdos-adapter-gerbers.zip`.
+([pcb.md](pcb.md), [adapter.md](adapter.md)). The order files are assets of
+each [GitHub release](https://github.com/anarkiwi/kimdos/releases), named for
+its tag: `kimdos-adapter-<tag>-gerbers.zip`, `-bom-digikey.csv` and
+`-bom-digikey-alternates.csv`, with the renders, plots, schematic and DRC
+report. Between releases, the same files are in the CI `adapter` artifact,
+or `make` in `hw/` writes them ([adapter.md](adapter.md#building)):
+`hw/build/pcb/kimdos-adapter-gerbers.zip` and the CSVs in `hw/`.
 
 Nothing needs checking before ordering; the mating dimensions are
 confirmed at assembly ([Check at assembly](#check-at-assembly)).
 
 ## PCBWay order
 
-Upload `kimdos-adapter-gerbers.zip`: Gerber X2 layers, Excellon PTH and NPTH
+Upload the Gerber zip: Gerber X2 layers, Excellon PTH and NPTH
 drill files and the Gerber job file. Leave every other option at its default.
 
 | Option | Value |
@@ -32,15 +36,15 @@ drill files and the Gerber job file. Leave every other option at its default.
 | Product No. | "Specify a location": the box above "order no." at the bottom right |
 | Remarks | none. The holes are all round, so there are no slots. |
 
-The silkscreen reads `rev 1` followed by the short commit hash of the build
-that made the Gerbers ([hw/CHANGELOG.md](../hw/CHANGELOG.md)).
+The silkscreen reads `rev 1` followed by the release tag, or for CI and
+local builds the short commit hash ([hw/CHANGELOG.md](../hw/CHANGELOG.md)).
 
 ## DigiKey order
 
-`hw/bom-digikey.csv` is in DigiKey's bulk-add format (Digi-Key Part
+`bom-digikey.csv` is in DigiKey's bulk-add format (Digi-Key Part
 Number, Quantity, Customer Reference). Paste it into a cart's "Upload a
 List". The quantities include spares: 5 of each resistor and transistor, and
-2 of each capacitor and LED. `hw/bom-digikey-alternates.csv` holds the
+2 of each capacitor and LED. `bom-digikey-alternates.csv` holds the
 alternates, to add only if a primary part is out of stock. `hw/bom.csv` has
 the full BOM with descriptions.
 

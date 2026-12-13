@@ -25,6 +25,7 @@ kimdos = "kimdos.cli:main"
 
 [project.optional-dependencies]
 dev = [
+    "actionlint-py",
     "black",
     "numpy",
     "pylint",
@@ -33,6 +34,7 @@ dev = [
     "pytest",
     "pytest-cov",
     "pytest-xdist",
+    "shellcheck-py",
 ]
 
 [tool.setuptools.packages.find]

@@ -721,6 +721,20 @@ def _label(item):
     return f"{_owner(item) or 'board'} {shown}{number}".strip()
 
 
+def define_vars(board, pairs):
+    """Set board text variables from KEY=VALUE pairs, so text boxes measure
+    the text as plotted."""
+    props = board.GetProperties()
+    for pair in pairs:
+        key, _, value = pair.partition("=")
+        props[key] = value
+    board.SetProperties(props)
+    for item in board.GetDrawings():
+        if item.GetClass() == "PCB_TEXT":
+            item.ClearBoundingBoxCache()
+            item.ClearRenderCache()
+
+
 def silk_items(board):
     """Front silkscreen texts shown, and the other front silkscreen shapes."""
     words, shapes = [], []
@@ -777,6 +791,14 @@ def main(argv=None):  # pylint: disable=too-many-return-statements
     p.add_argument("board", type=Path)
     p = sub.add_parser("verify", help="placement matches this file, silk clear")
     p.add_argument("board", type=Path)
+    p.add_argument(
+        "-D",
+        "--define-var",
+        action="append",
+        default=[],
+        metavar="KEY=VALUE",
+        help="text variable for the silkscreen, as kicad-cli takes it",
+    )
     p = sub.add_parser("models", help="write the visual 3D models")
     p.add_argument("directory", type=Path)
     args = parser.parse_args(argv)
@@ -799,6 +821,7 @@ def main(argv=None):  # pylint: disable=too-many-return-statements
         finish(board)
         save(board, args.board)
         return 0
+    define_vars(board, args.define_var)
     bad = misplaced(board)
     for ref in bad:
         print(f"{ref}: not at its place in pcb.py")
