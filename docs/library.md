@@ -4,12 +4,14 @@
 include `asm/include/kimdos.inc` for the symbols:
 
 ```sh
-ca65 -I asm/include -o myprog.o myprog.s
+ca65 -I asm/include -I $(python -m kimtape.fastlink) -o myprog.o myprog.s
 ld65 -C myprog.cfg -o myprog.bin myprog.o build/kimdos.lib
 ```
 
 ld65 pulls in only the modules a program references: `iec.o` (bus), `dos.o`
-(files, needs `iec.o`) and `con.o` (TTY output through the KIM-1 monitor).
+(files, needs `iec.o`), `con.o` (the TTY, through kimtape's fastlink,
+`fastlink.o`) and `flbuf.o` (fastlink's 256 byte buffer, if the program does
+not define `fl_buf` itself).
 
 The library uses no zero page. It needs `CODE`, `DATA` and `BSS` segments;
 `DATA` holds the device number and three small self-modified access
@@ -102,8 +104,10 @@ itself. With JiffyDOS, a listener that has gone away shows as `ST_WTO`, not
 
 ## Console
 
-`con.o` wraps the monitor's `OUTCH` and `GETCH` so that X and Y survive.
-`con_putc`, `con_getc`, `con_crlf`, `con_puts` (X/Y = zero-terminated
+`con.o` goes through [fastlink](https://github.com/anarkiwi/kimtape/blob/main/docs/fastlink.md):
+the monitor's `OUTCH` and `GETCH` until the program calls `fl_init` (taking
+kimtape's loader's handoff) or `fl_select`, then 9600-38400 baud. X and Y
+survive every call. `con_putc`, `con_getc`, `con_crlf`, `con_puts` (X/Y = zero-terminated
 string), `con_pet` (PETSCII to ASCII), `con_phex`, `con_phex16` (X high, A
 low), `con_pdec` (X high, A low).
 

@@ -83,7 +83,7 @@ jobs:
         with:
           python-version: "3.13"
       - run: sudo apt-get install -y cc65
-      - run: pip install build twine "kimtape>=0.1.1"
+      - run: pip install build twine "kimtape>=0.3.0"
       - run: make images
       - run: python -m build
       - run: twine check --strict dist/*

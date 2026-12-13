@@ -1,8 +1,13 @@
-"""Throughput and JiffyDOS timing margins of the 6502 library, simulated."""
+"""Throughput and JiffyDOS timing margins of the 6502 library, and remote
+mode's throughput over the fast link, simulated."""
 
+from kimtape import fastlink
 from kimulator.iec import JIFFY_AVR_EARLY, JIFFY_AVR_LATE, JIFFY_LPC, Drive
+from kimulator.link import SimLink, attach
 from kimulator.sim import RETURN, Kim
 from tqdm import tqdm
+
+from .remote import Remote
 
 TIMINGS = {"lpc": JIFFY_LPC, "avr-early": JIFFY_AVR_EARLY, "avr-late": JIFFY_AVR_LATE}
 BUF = 0x4000
@@ -94,3 +99,44 @@ def report(image, latencies=(0, 1, 2)):
         for t, lat in tqdm(cases, desc="margins")
     ]
     return rows, margins
+
+
+def remote_rig(  # pylint: disable=too-many-arguments,too-many-positional-arguments
+    image, rate, files=None, jiffy=True, present=True, entry="rentry", **link
+):
+    """(kim, link, Remote) for remote mode on a simulated board with a drive,
+    started at entry with the loader's handoff at rate; link: SimLink options."""
+    tty = attach(rate, fastlink.stop_bits(rate))
+    drive = Drive(
+        files={} if files is None else files,
+        jiffy=JIFFY_LPC if jiffy else None,
+        present=present,
+    )
+    kim = Kim(image.binary, image.org, drives=drive, tty=tty)
+    for addr, value in fastlink.handoff(rate).items():
+        kim.write(addr, bytes([value]))
+    kim.mpu.pc = image[entry]
+    sim = SimLink(kim, **link)
+    return kim, sim, Remote(sim, progress=False)
+
+
+def remote_throughput(image, rate, size=2976, jiffy=True):
+    """(put, get) bytes a second of simulated time through remote mode."""
+    data = bytes(i * 13 & 0xFF for i in range(size))
+    _, link, remote = remote_rig(image, rate, jiffy=jiffy)
+    remote.connect()
+    began = link.now
+    remote.put("F", data)
+    put = size / (link.now - began)
+    began = link.now
+    assert remote.get("F") == data
+    return put, size / (link.now - began)
+
+
+def remote_report(image, rates=fastlink.RATES):
+    """Rows (rate, JiffyDOS, put B/s, get B/s), with a progress bar."""
+    cases = [(rate, jiffy) for rate in rates for jiffy in (False, True)]
+    return [
+        (rate, jiffy, *remote_throughput(image, rate, jiffy=jiffy))
+        for rate, jiffy in tqdm(cases, desc="remote")
+    ]

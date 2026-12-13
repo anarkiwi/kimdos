@@ -33,7 +33,7 @@
 .global dos_end                 ; 2 bytes: end address, exclusive
 .global dos_errbuf              ; status text, zero terminated
 
-; console helpers over the KIM-1 monitor's TTY routines (con.s)
+; console helpers over the TTY, through fastlink (con.s)
 .global con_putc                ; A preserved, X/Y preserved
 .global con_getc                ; -> A, 7-bit; X/Y preserved
 .global con_crlf

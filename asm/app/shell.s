@@ -1,12 +1,22 @@
-; KIMDOS resident image: TTY shell, keypad entries and a jump table onto the
-; library for programs that are not linked against it.
+; KIMDOS resident image: TTY shell, keypad entries, remote mode and a jump
+; table onto the library for programs that are not linked against it.
+; Assemble with -D REMOTE=0 to leave remote mode out.
 
         .setcpu "6502"
         .include "kimdos.inc"
+        .include "fastlink.inc"
+
+.ifndef REMOTE
+REMOTE = 1
+.endif
+.if REMOTE
+        .import remote
+.endif
 
 LINEMAX = 72
+line    = fl_buf + 1            ; fl_getc uses fl_buf and fl_buf+255
 
-        .segment "CODE"
+        .segment "JUMPS"
 
         jmp shell               ; +0  interactive shell (TTY)
         jmp kload               ; +3  keypad load, name = hex of KIM_ID
@@ -37,6 +47,11 @@ LINEMAX = 72
         .addr dos_end           ; +75
         .addr dos_errbuf        ; +77
         .addr iec_jiffy         ; +79
+        jmp rentry              ; +81 remote mode, then the monitor
+        .res 12                 ; +84 room for more entries; fastlink's timed
+                                ; loops then sit clear of page boundaries
+
+        .segment "CODE"
 
 ; ----------------------------------------------------------- keypad entry
 
@@ -106,6 +121,7 @@ hexasc: and #$0F
 ; ------------------------------------------------------------------ shell
 
 shell:  cld
+        jsr fl_init
         ldx #<hello
         ldy #>hello
         jsr con_puts
@@ -160,9 +176,14 @@ dispatch:
         pha
         rts
 
+.if REMOTE
+cmdch:  .byte "$@LVS#JQ?R"
+.define CMDS c_dir-1, c_dos-1, c_load-1, c_verify-1, c_save-1, c_dev-1, c_jiffy-1, KIM_START-1, c_help-1, c_remote-1
+.else
 cmdch:  .byte "$@LVS#JQ?"
-NCMDS = * - cmdch
 .define CMDS c_dir-1, c_dos-1, c_load-1, c_verify-1, c_save-1, c_dev-1, c_jiffy-1, KIM_START-1, c_help-1
+.endif
+NCMDS = * - cmdch
 cmdlo:  .lobytes CMDS
 cmdhi:  .hibytes CMDS
 
@@ -337,6 +358,68 @@ c_jiffy:
         jmp con_pdec
 jserr:  jmp syntax
 
+.if REMOTE
+; R[rate]: remote mode, at rate (9600, 19200 or 38400) or the link's own.
+c_remote:
+        jsr skipsp
+        beq rgo
+        lda #0
+        sta num
+        sta num+1
+rdig:   lda line,x
+        beq rmatch
+        jsr decval
+        bcs rserr
+        pha                     ; num = num * 10 + digit
+        lda num
+        ldy num+1
+        asl num
+        rol num+1
+        asl num
+        rol num+1
+        clc
+        adc num
+        sta num
+        tya
+        adc num+1
+        sta num+1
+        asl num
+        rol num+1
+        pla
+        clc
+        adc num
+        sta num
+        bcc :+
+        inc num+1
+:       inx
+        bne rdig
+rmatch: ldy #NRATES - 1
+:       lda num
+        cmp ratelo,y
+        bne :+
+        lda num+1
+        cmp ratehi,y
+        beq rsel
+:       dey
+        bpl :--
+rserr:  jmp syntax
+rsel:   lda ratecd,y
+        jsr fl_select
+rgo:    jmp remote
+.define RATES 9600, 19200, 38400
+ratelo: .lobytes RATES
+ratehi: .hibytes RATES
+ratecd: .byte FL_9600, FL_19200, FL_38400
+NRATES = * - ratecd
+
+rentry: cld
+        jsr fl_init
+        jsr remote
+        jmp KIM_START
+.else
+rentry  = KIM_START
+.endif
+
 c_help: ldx #<m_help
         ldy #>m_help
         jmp con_puts
@@ -469,6 +552,9 @@ m_help: .byte "$[PAT]       DIRECTORY", $0D, $0A
         .byte "S F,BEG,END  SAVE", $0D, $0A
         .byte "#[DEV]       DEVICE", $0D, $0A
         .byte "J[0|1]       JIFFYDOS OFF/ON", $0D, $0A
+.if REMOTE
+        .byte "R[RATE]      REMOTE MODE", $0D, $0A
+.endif
         .byte "Q            MONITOR", 0
 
         .segment "DATA"
@@ -478,4 +564,3 @@ knm:    .byte "@0:00"
 verify: .res 1
 num:    .res 2
 tmp:    .res 2
-line:   .res LINEMAX + 1
