@@ -51,6 +51,7 @@ class Component(NamedTuple):
     footprint: str
     lib: str
     part: str
+    path: str = ""
 
 
 class Netlist:
@@ -79,11 +80,14 @@ def from_text(text):
         if ref.startswith("#"):
             continue
         src = find(comp, "libsource")[0]
+        sheet = find(comp, "sheetpath")
         comps[ref] = Component(
             value(comp, "value"),
             value(comp, "footprint", ""),
             value(src, "lib"),
             value(src, "part"),
+            (value(sheet[0], "tstamps", "/") if sheet else "/")
+            + value(comp, "tstamps", ""),
         )
     nets = {}
     for net in find(find(root, "nets")[0], "net"):

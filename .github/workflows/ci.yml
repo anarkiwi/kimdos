@@ -63,7 +63,7 @@ jobs:
           load: true
           cache-from: type=gha,scope=hw
           cache-to: type=gha,mode=max,scope=hw
-      - name: ERC, render and check the adapter schematic
+      - name: ERC, render, check and DRC the adapter
         run: docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/work" kimdos-hw make
       - uses: actions/upload-artifact@v7
         if: always()
@@ -73,6 +73,7 @@ jobs:
             hw/build/kimdos-adapter.pdf
             hw/build/svg/
             hw/build/erc.rpt
+            hw/build/pcb/
             hw/bom.csv
 
   package:
