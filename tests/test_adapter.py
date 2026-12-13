@@ -86,7 +86,12 @@ def test_connector_tty(pal):
     net = aw.netlist()
     on_t = {(r, p) for r, p in net.nets[ours("T")] if r != "J1"}
     assert any(r.startswith("Q") and p == "3" for r, p in on_t)
-    assert any(r.startswith("D") and p == "1" for r, p in net.nets[ours("U")])
+    ((res, pin),) = [(r, p) for r, p in net.nets[ours("U")] if r != "J1"]
+    assert net.components[res].part == "R"
+    base = net.net(res, "2" if pin == "1" else "1")
+    assert any(
+        net.components[r].part == "2N3904" and p == "2" for r, p in net.nets[base]
+    )
     assert ours("T") != ours("U")
 
 
@@ -117,6 +122,8 @@ def test_flying_lead_nets(pal):
         ref, pin = aw.LEAD[line]
         on = net.nets[net.net(ref, pin)]
         assert any(r.startswith("Q") and p == "3" for r, p in on), line
+    assert pal["components"]["J1"]["pins"]["22"]["net"] == "GND"
+    assert net.net(*aw.LEAD["GND"]) == "GND"
 
 
 def port_cases():
@@ -291,14 +298,85 @@ def modem_inputs(strict=True, **kw):
     )
 
 
-def test_modem_inputs():
-    jumpers = ("SW1", "JP1", "JP2", "JP3")
-    assert modem_inputs(closed=jumpers) == (0, 1, 1, 0)
-    assert modem_inputs(pal=aw.Pal(pins=0xFC), closed=jumpers) == (0, 0, 0, 0)
-    assert modem_inputs(pal=aw.Pal(pins=0xC7), closed=jumpers) == (0, 1, 1, 1)
-    assert modem_inputs(pal=aw.Pal(pins=0xC4), closed=jumpers) == (0, 0, 0, 1)
-    assert modem_inputs(pal=aw.Pal(pins=0xFC), closed=("SW1",)) == (0, 1, 1, 0)
+def modem_expected(pins, jumpers):
+    """Pin levels: DCD low with board power; DSR and CTS low while PA0 and
+    PA1 are high (jumpered); RI low while ATN is released (PA3 low)."""
+    dsr = 0 if "JP2" in jumpers and pins & 1 else 1
+    cts = 0 if "JP3" in jumpers and pins & 2 else 1
+    ri = 0 if not pins & 8 else 1
+    return (0, dsr, cts, ri)
+
+
+@pytest.mark.parametrize("pins", [0xFF, 0xFC, 0xC7, 0xC4, 0xC5, 0xF6])
+@pytest.mark.parametrize(
+    "jumpers", [("SW1", "JP1", "JP2", "JP3"), ("SW1",), ("SW1", "JP2")]
+)
+def test_modem_inputs(pins, jumpers):
+    got = modem_inputs(pal=aw.Pal(pins=pins), closed=jumpers)
+    assert got == modem_expected(pins, jumpers)
+
+
+def test_modem_dcd_without_board_power():
     assert modem_inputs(strict=False, closed=("JP1",))[0] == 1
+
+
+# Datasheet limits: SN7406 VOL 0.4 V at 16 mA; R6532 VOL 0.4 V at 1.6 mA,
+# VOH 2.4 V at 100 uA; SN74LS00 VOL 0.4 V at 4 mA, VOH 2.7 V; 2N3904
+# VCE(sat) 0.2 V at 10 mA, 1 mA base.
+VOL_MAX, VOH_MIN, VCE_SAT_MAX = 0.4, 2.4, 0.2
+CORNER_LINES = {"DSR": "PA0_JP", "CTS": "PA1_JP", "RI": "ATN", "RXD": "TTY_PTR"}
+
+
+@pytest.mark.parametrize("pin", sorted(CORNER_LINES))
+def test_modem_inputs_worst_case(pin):
+    """Each module input against its line held at VOL max and VOH min."""
+    jumpers = ("SW1", "JP1", "JP2", "JP3")
+    for volts in (VOL_MAX, VOH_MIN):
+        w = aw.World(closed=jumpers, models=netsim.saturating(VCE_SAT_MAX))
+        w.c.source(CORNER_LINES[pin], volts, 0.01)
+        v = w.c.solve(strict=False)
+        got = v[w.modem(pin)]
+        inverted = pin != "RXD"
+        want_low = (volts > 2.0) == inverted
+        if want_low:
+            assert got <= aw.CP_VIL - 0.2, (pin, volts, got)
+        else:
+            assert got >= aw.CP_VIH, (pin, volts, got)
+
+
+def test_power_entry_is_usb_vbus_through_switch_and_polyfuse():
+    net = aw.netlist()
+    usb = {name: net.net("J5", pin) for name, pin in aw.USB_B.items()}
+    assert usb["D-"] is None and usb["D+"] is None
+    assert usb["GND"] == usb["Shield"] == "GND"
+    path = aw.power_path()
+    assert [name for name, _, _ in path] == [usb["VBUS"], path[1][0], "+5V"]
+    (sw, _), (fuse, _) = path[0][2], path[1][2]
+    assert net.components[sw].part == "SW_SPDT"
+    assert net.components[fuse].part == "Polyfuse"
+    assert {r for r, _ in net.nets[usb["VBUS"]]} == {"J5", sw}
+    assert {r for r, _ in net.nets[path[1][0]]} == {sw, fuse}
+    for ref in net.components:
+        if net.components[ref].part in ("1N5822", "Q_PMOS", "TL431LP"):
+            pytest.fail(ref)
+
+
+def test_supply_drop_at_full_load():
+    """5.0 V USB supply, PAL-II and uIEC drawing 0.8 A: A-A at least 4.85 V."""
+    w = aw.World(load=0.8)
+    v = w.c.solve()
+    assert v["PAL_VCC"] >= 4.85, v["PAL_VCC"]
+    assert v["PAL_VCC"] < v["+5V"] < aw.V5
+    assert aw.track_ohms() < 0.02
+
+
+def test_supply_drop_fails_with_a_smaller_polyfuse(monkeypatch):
+    """The budget depends on the polyfuse: MF-RHT200's R1max breaks it."""
+    net = aw.netlist()
+    fuse = net.components["F1"]
+    monkeypatch.setitem(net.components, "F1", fuse._replace(value="MF-RHT200"))
+    w = aw.World(load=0.8)
+    assert w.c.solve()["PAL_VCC"] < 4.85
 
 
 def machine(image, files=None, **kw):
@@ -378,6 +456,37 @@ def test_bom_matches_netlist():
     for row in rows:
         assert row["Manufacturer"] and row["Manufacturer Part Number"], row
         assert row["DigiKey Part Number"] or "unverified" in row["Notes"].lower(), row
+
+
+def test_digikey_order_covers_the_bom():
+    """hw/bom-digikey.csv (DigiKey bulk add) orders every BOM line, at least
+    the BOM's quantity, with a customer reference DigiKey accepts."""
+    with BOM.open(newline="", encoding="utf-8") as f:
+        need = {}
+        for row in csv.DictReader(f):
+            dk = row["DigiKey Part Number"]
+            need[dk] = need.get(dk, 0) + int(row["Quantity"])
+    for name, full in (
+        ("bom-digikey.csv", True),
+        ("bom-digikey-alternates.csv", False),
+    ):
+        with (BOM.parent / name).open(newline="", encoding="utf-8") as f:
+            reader = csv.reader(f)
+            assert next(reader) == [
+                "Digi-Key Part Number",
+                "Quantity",
+                "Customer Reference",
+            ]
+            order = {}
+            for dk, qty, ref in reader:
+                assert dk.endswith("-ND") and dk not in order, dk
+                assert 0 < len(ref) <= 48 and int(qty) > 0, ref
+                order[dk] = int(qty)
+        if full:
+            for dk, qty in need.items():
+                assert order.get(dk, 0) >= qty, dk
+        else:
+            assert not set(order) & set(need)
 
 
 def test_through_hole_only():

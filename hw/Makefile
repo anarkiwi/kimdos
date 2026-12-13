@@ -13,11 +13,14 @@ SKIDL_FILES = adapter.erc adapter.log adapter_sklib.py
 LAYOUT = $(OUT)/layout
 FAB = $(OUT)/pcb
 GERBER_LAYERS = F.Cu,B.Cu,F.Mask,B.Mask,F.SilkS,B.SilkS,Edge.Cuts
-SVG = kicad-cli pcb export svg --mode-single --page-size-mode 2 --exclude-drawing-sheet
-PDF = kicad-cli pcb export pdf --mode-single
-RENDER = kicad-cli pcb render --quality high --width 2000 --height 2000 --background opaque
+# The commit printed after "rev" on the silkscreen; CI passes it.
+GITREV ?= dev
+REV = -D GITREV=$(GITREV)
+SVG = kicad-cli pcb export svg $(REV) --mode-single --page-size-mode 2 --exclude-drawing-sheet
+PDF = kicad-cli pcb export pdf $(REV) --mode-single
+RENDER = kicad-cli pcb render $(REV) --quality high --width 2000 --height 2000 --background opaque
 
-.PHONY: all design pcb layout erc render check board board-render clean
+.PHONY: all design pcb layout session erc render check board board-render clean
 all: erc render check board board-render
 
 # Regenerate the committed netlist and schematic from adapter.py.
@@ -38,6 +41,13 @@ layout: $(SCHNET)
 	$(PCB) dsn $(LAYOUT)/$(NAME).kicad_pcb $(LAYOUT)/$(NAME).dsn
 	java -jar $(FREEROUTING_JAR) -de $(LAYOUT)/$(NAME).dsn -do $(LAYOUT)/$(NAME).ses \
 		--router.max_threads=8 --gui.enabled=false
+	$(PCB) ses $(LAYOUT)/$(NAME).kicad_pcb $(LAYOUT)/$(NAME).ses $(BOARD)
+	$(PCB) finish $(BOARD)
+
+# The committed board rebuilt from the last session: placement and
+# silkscreen edits that keep the copper, without routing again.
+session: $(SCHNET)
+	$(PCB) build $(NET) $(SCHNET) $(LAYOUT)/$(NAME).kicad_pcb --libraries $(LIBS)
 	$(PCB) ses $(LAYOUT)/$(NAME).kicad_pcb $(LAYOUT)/$(NAME).ses $(BOARD)
 	$(PCB) finish $(BOARD)
 
@@ -90,10 +100,11 @@ board-render:
 	$(PDF) --include-border-title -l F.Fab,F.SilkS,Edge.Cuts \
 		-o $(FAB)/$(NAME)-assembly.pdf $(BOARD)
 	python3 ../tools/mate.py $(BOARD) $(FAB)/$(NAME)-mated.svg > $(FAB)/mate.txt
-	kicad-cli pcb export gerbers -l $(GERBER_LAYERS) -o $(FAB)/gerber/ $(BOARD)
+	rm -rf $(FAB)/gerber $(FAB)/$(NAME)-gerbers.zip
+	mkdir -p $(FAB)/gerber
+	kicad-cli pcb export gerbers $(REV) -l $(GERBER_LAYERS) -o $(FAB)/gerber/ $(BOARD)
 	kicad-cli pcb export drill --format excellon --excellon-units mm \
-		--excellon-separate-th --generate-map --map-format gerberx2 -o $(FAB)/gerber/ $(BOARD)
-	rm -f $(FAB)/$(NAME)-gerbers.zip
+		--excellon-separate-th -o $(FAB)/gerber/ $(BOARD)
 	cd $(FAB)/gerber && zip -q -X ../$(NAME)-gerbers.zip *
 
 clean:

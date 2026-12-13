@@ -5,43 +5,6 @@
     (tool "SKiDL (3.0.0)")
     (sheet
       (number 1)
-      (name "/serial1/")
-      (tstamps "/46e71de2-6b22-584c-af89-2a5b9e1152dc/")
-      (title_block
-        (title)
-        (company)
-        (rev)
-        (date)
-        (source "adapter.py")
-        (comment
-          (number "1")
-          (value ""))
-        (comment
-          (number "2")
-          (value ""))
-        (comment
-          (number "3")
-          (value ""))
-        (comment
-          (number "4")
-          (value ""))
-        (comment
-          (number "5")
-          (value ""))
-        (comment
-          (number "6")
-          (value ""))
-        (comment
-          (number "7")
-          (value ""))
-        (comment
-          (number "8")
-          (value ""))
-        (comment
-          (number "9")
-          (value ""))))
-    (sheet
-      (number 2)
       (name "/")
       (tstamps "/")
       (title_block
@@ -78,9 +41,46 @@
           (number "9")
           (value ""))))
     (sheet
+      (number 2)
+      (name "/serial1/")
+      (tstamps "/46e71de2-6b22-584c-af89-2a5b9e1152dc/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "adapter.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
       (number 3)
-      (name "/iec1/")
-      (tstamps "/b434cb40-6e50-51b7-a577-7dff49276cbf/")
+      (name "/power1/")
+      (tstamps "/1c71258b-4a63-53c3-96a6-ba5ec56f90dd/")
       (title_block
         (title)
         (company)
@@ -116,8 +116,8 @@
           (value ""))))
     (sheet
       (number 4)
-      (name "/power1/")
-      (tstamps "/1c71258b-4a63-53c3-96a6-ba5ec56f90dd/")
+      (name "/iec1/")
+      (tstamps "/b434cb40-6e50-51b7-a577-7dff49276cbf/")
       (title_block
         (title)
         (company)
@@ -238,54 +238,6 @@
       (component_classes)
       (tstamps "1e77939d-4c28-532c-adbe-cf922e5022be"))
     (comp
-      (ref "#FLG03")
-      (value "PWR_FLAG")
-      (description "Special symbol for telling ERC where power comes from")
-      (footprint None)
-      (fields
-        (field
-          (name "Description") "Special symbol for telling ERC where power comes from")
-        (field
-          (name "Footprint"))
-        (field
-          (name "Datasheet") "~")
-        (field
-          (name "SKiDL Tag") "#FLG03")
-        (field
-          (name "SKiDL Line") "adapter.py:67"))
-      (libsource
-        (lib "power")
-        (part "PWR_FLAG"))
-      (sheetpath
-        (names "/")
-        (tstamps "/"))
-      (component_classes)
-      (tstamps "b7e96b8b-3c2e-5819-90da-f84540bd3c4d"))
-    (comp
-      (ref "#FLG04")
-      (value "PWR_FLAG")
-      (description "Special symbol for telling ERC where power comes from")
-      (footprint None)
-      (fields
-        (field
-          (name "Description") "Special symbol for telling ERC where power comes from")
-        (field
-          (name "Footprint"))
-        (field
-          (name "Datasheet") "~")
-        (field
-          (name "SKiDL Tag") "#FLG04")
-        (field
-          (name "SKiDL Line") "adapter.py:67"))
-      (libsource
-        (lib "power")
-        (part "PWR_FLAG"))
-      (sheetpath
-        (names "/")
-        (tstamps "/"))
-      (component_classes)
-      (tstamps "b7e60fc1-2577-52db-90f8-5a29861a5633"))
-    (comp
       (ref "C1")
       (value "470uF 16V")
       (description "Polarized capacitor")
@@ -358,30 +310,6 @@
       (component_classes)
       (tstamps "71e8b30e-aee9-5e69-8533-37a7d4d20d09"))
     (comp
-      (ref "D1")
-      (value "1N5822")
-      (description "40V 3A Schottky Barrier Rectifier Diode, DO-201AD")
-      (footprint "Diode_THT:D_DO-201AD_P15.24mm_Horizontal")
-      (fields
-        (field
-          (name "Description") "40V 3A Schottky Barrier Rectifier Diode, DO-201AD")
-        (field
-          (name "Footprint") "Diode_THT:D_DO-201AD_P15.24mm_Horizontal")
-        (field
-          (name "Datasheet") "http://www.vishay.com/docs/88526/1n5820.pdf")
-        (field
-          (name "SKiDL Tag") "D1")
-        (field
-          (name "SKiDL Line") "adapter.py:67"))
-      (libsource
-        (lib "Diode")
-        (part "1N5822"))
-      (sheetpath
-        (names "/power1/")
-        (tstamps "/1c71258b-4a63-53c3-96a6-ba5ec56f90dd/"))
-      (component_classes)
-      (tstamps "7c0360ea-c931-51e8-ac4c-2b9b8a9f4995"))
-    (comp
       (ref "D2")
       (value "Green")
       (description "Light emitting diode")
@@ -405,78 +333,6 @@
         (tstamps "/1c71258b-4a63-53c3-96a6-ba5ec56f90dd/"))
       (component_classes)
       (tstamps "5a13ee40-db78-559f-aa50-46e1b2f20a88"))
-    (comp
-      (ref "D4")
-      (value "BAT85")
-      (description "30V 0.2A Schottky barrier single diode, DO-35")
-      (footprint "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal")
-      (fields
-        (field
-          (name "Description") "30V 0.2A Schottky barrier single diode, DO-35")
-        (field
-          (name "Footprint") "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal")
-        (field
-          (name "Datasheet") "https://assets.nexperia.com/documents/data-sheet/BAT85.pdf")
-        (field
-          (name "SKiDL Tag") "D4")
-        (field
-          (name "SKiDL Line") "adapter.py:67"))
-      (libsource
-        (lib "Diode")
-        (part "BAT85"))
-      (sheetpath
-        (names "/serial1/")
-        (tstamps "/46e71de2-6b22-584c-af89-2a5b9e1152dc/"))
-      (component_classes)
-      (tstamps "d514f974-e06f-559c-9de2-1358eeb4f4e3"))
-    (comp
-      (ref "D5")
-      (value "BAT85")
-      (description "30V 0.2A Schottky barrier single diode, DO-35")
-      (footprint "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal")
-      (fields
-        (field
-          (name "Description") "30V 0.2A Schottky barrier single diode, DO-35")
-        (field
-          (name "Footprint") "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal")
-        (field
-          (name "Datasheet") "https://assets.nexperia.com/documents/data-sheet/BAT85.pdf")
-        (field
-          (name "SKiDL Tag") "D5")
-        (field
-          (name "SKiDL Line") "adapter.py:67"))
-      (libsource
-        (lib "Diode")
-        (part "BAT85"))
-      (sheetpath
-        (names "/serial1/")
-        (tstamps "/46e71de2-6b22-584c-af89-2a5b9e1152dc/"))
-      (component_classes)
-      (tstamps "540c1758-5a9c-586d-a954-4c3fe69801f3"))
-    (comp
-      (ref "D6")
-      (value "BAT85")
-      (description "30V 0.2A Schottky barrier single diode, DO-35")
-      (footprint "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal")
-      (fields
-        (field
-          (name "Description") "30V 0.2A Schottky barrier single diode, DO-35")
-        (field
-          (name "Footprint") "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal")
-        (field
-          (name "Datasheet") "https://assets.nexperia.com/documents/data-sheet/BAT85.pdf")
-        (field
-          (name "SKiDL Tag") "D6")
-        (field
-          (name "SKiDL Line") "adapter.py:67"))
-      (libsource
-        (lib "Diode")
-        (part "BAT85"))
-      (sheetpath
-        (names "/serial1/")
-        (tstamps "/46e71de2-6b22-584c-af89-2a5b9e1152dc/"))
-      (component_classes)
-      (tstamps "1bdef98f-718c-5f31-be16-c88e3d7119d3"))
     (comp
       (ref "D7")
       (value "BAT85")
@@ -502,39 +358,15 @@
       (component_classes)
       (tstamps "961e37d2-782c-5520-9a1c-8c83a72f9c20"))
     (comp
-      (ref "D8")
-      (value "BAT85")
-      (description "30V 0.2A Schottky barrier single diode, DO-35")
-      (footprint "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal")
-      (fields
-        (field
-          (name "Description") "30V 0.2A Schottky barrier single diode, DO-35")
-        (field
-          (name "Footprint") "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal")
-        (field
-          (name "Datasheet") "https://assets.nexperia.com/documents/data-sheet/BAT85.pdf")
-        (field
-          (name "SKiDL Tag") "D8")
-        (field
-          (name "SKiDL Line") "adapter.py:67"))
-      (libsource
-        (lib "Diode")
-        (part "BAT85"))
-      (sheetpath
-        (names "/serial1/")
-        (tstamps "/46e71de2-6b22-584c-af89-2a5b9e1152dc/"))
-      (component_classes)
-      (tstamps "b3dc8698-389b-55a0-a83f-f27f4afe7ca0"))
-    (comp
       (ref "F1")
-      (value "1.0A hold")
+      (value "MF-RHT500")
       (description "Resettable fuse, polymeric positive temperature coefficient")
-      (footprint "Fuse:Fuse_Bourns_MF-RHT100")
+      (footprint "Fuse:Fuse_Bourns_MF-RHT500")
       (fields
         (field
           (name "Description") "Resettable fuse, polymeric positive temperature coefficient")
         (field
-          (name "Footprint") "Fuse:Fuse_Bourns_MF-RHT100")
+          (name "Footprint") "Fuse:Fuse_Bourns_MF-RHT500")
         (field
           (name "Datasheet") "~")
         (field
@@ -647,14 +479,14 @@
       (tstamps "d14f09fe-028d-5861-bcd5-5f25d837a470"))
     (comp
       (ref "J5")
-      (value "5V 5.5/2.1mm")
-      (description "DC Barrel Jack")
-      (footprint "Connector_BarrelJack:BarrelJack_CUI_PJ-063AH_Horizontal")
+      (value "USB-B 5V power")
+      (description "USB Type B connector")
+      (footprint "Connector_USB:USB_B_OST_USB-B1HSxx_Horizontal")
       (fields
         (field
-          (name "Description") "DC Barrel Jack")
+          (name "Description") "USB Type B connector")
         (field
-          (name "Footprint") "Connector_BarrelJack:BarrelJack_CUI_PJ-063AH_Horizontal")
+          (name "Footprint") "Connector_USB:USB_B_OST_USB-B1HSxx_Horizontal")
         (field
           (name "Datasheet") "~")
         (field
@@ -663,7 +495,7 @@
           (name "SKiDL Line") "adapter.py:67"))
       (libsource
         (lib "Connector")
-        (part "Barrel_Jack"))
+        (part "USB_B"))
       (sheetpath
         (names "/power1/")
         (tstamps "/1c71258b-4a63-53c3-96a6-ba5ec56f90dd/"))
@@ -671,14 +503,14 @@
       (tstamps "40c6d5f7-80f1-586f-a62f-da8b72698aac"))
     (comp
       (ref "J6")
-      (value "E-6 NMI, E-7 RST")
-      (description "Generic connector, single row, 01x02, script generated")
-      (footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+      (value "E-6 NMI, E-7 RST, E-22 GND")
+      (description "Generic connector, single row, 01x03, script generated")
+      (footprint "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical")
       (fields
         (field
-          (name "Description") "Generic connector, single row, 01x02, script generated")
+          (name "Description") "Generic connector, single row, 01x03, script generated")
         (field
-          (name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+          (name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical")
         (field
           (name "Datasheet") "~")
         (field
@@ -687,7 +519,7 @@
           (name "SKiDL Line") "adapter.py:67"))
       (libsource
         (lib "Connector")
-        (part "Conn_01x02_Pin"))
+        (part "Conn_01x03_Pin"))
       (sheetpath
         (names "/pal1/")
         (tstamps "/40ea554d-faf7-500e-8319-f43b7d8b7c08/"))
@@ -841,12 +673,12 @@
       (ref "Q10")
       (value "2N3906")
       (description "-0.2A Ic, -40V Vce, Small Signal PNP Transistor, TO-92")
-      (footprint "Package_TO_SOT_THT:TO-92_Inline")
+      (footprint "Package_TO_SOT_THT:TO-92_Inline_Wide")
       (fields
         (field
           (name "Description") "-0.2A Ic, -40V Vce, Small Signal PNP Transistor, TO-92")
         (field
-          (name "Footprint") "Package_TO_SOT_THT:TO-92_Inline")
+          (name "Footprint") "Package_TO_SOT_THT:TO-92_Inline_Wide")
         (field
           (name "Datasheet") "https://www.onsemi.com/pub/Collateral/2N3906-D.PDF")
         (field
@@ -865,12 +697,12 @@
       (ref "Q11")
       (value "2N3904")
       (description "0.2A Ic, 40V Vce, Small Signal NPN Transistor, TO-92")
-      (footprint "Package_TO_SOT_THT:TO-92_Inline")
+      (footprint "Package_TO_SOT_THT:TO-92_Inline_Wide")
       (fields
         (field
           (name "Description") "0.2A Ic, 40V Vce, Small Signal NPN Transistor, TO-92")
         (field
-          (name "Footprint") "Package_TO_SOT_THT:TO-92_Inline")
+          (name "Footprint") "Package_TO_SOT_THT:TO-92_Inline_Wide")
         (field
           (name "Datasheet") "https://www.onsemi.com/pub/Collateral/2N3903-D.PDF")
         (field
@@ -889,12 +721,12 @@
       (ref "Q20")
       (value "2N3906")
       (description "-0.2A Ic, -40V Vce, Small Signal PNP Transistor, TO-92")
-      (footprint "Package_TO_SOT_THT:TO-92_Inline")
+      (footprint "Package_TO_SOT_THT:TO-92_Inline_Wide")
       (fields
         (field
           (name "Description") "-0.2A Ic, -40V Vce, Small Signal PNP Transistor, TO-92")
         (field
-          (name "Footprint") "Package_TO_SOT_THT:TO-92_Inline")
+          (name "Footprint") "Package_TO_SOT_THT:TO-92_Inline_Wide")
         (field
           (name "Datasheet") "https://www.onsemi.com/pub/Collateral/2N3906-D.PDF")
         (field
@@ -913,12 +745,12 @@
       (ref "Q21")
       (value "2N3904")
       (description "0.2A Ic, 40V Vce, Small Signal NPN Transistor, TO-92")
-      (footprint "Package_TO_SOT_THT:TO-92_Inline")
+      (footprint "Package_TO_SOT_THT:TO-92_Inline_Wide")
       (fields
         (field
           (name "Description") "0.2A Ic, 40V Vce, Small Signal NPN Transistor, TO-92")
         (field
-          (name "Footprint") "Package_TO_SOT_THT:TO-92_Inline")
+          (name "Footprint") "Package_TO_SOT_THT:TO-92_Inline_Wide")
         (field
           (name "Datasheet") "https://www.onsemi.com/pub/Collateral/2N3903-D.PDF")
         (field
@@ -937,12 +769,12 @@
       (ref "Q30")
       (value "2N3906")
       (description "-0.2A Ic, -40V Vce, Small Signal PNP Transistor, TO-92")
-      (footprint "Package_TO_SOT_THT:TO-92_Inline")
+      (footprint "Package_TO_SOT_THT:TO-92_Inline_Wide")
       (fields
         (field
           (name "Description") "-0.2A Ic, -40V Vce, Small Signal PNP Transistor, TO-92")
         (field
-          (name "Footprint") "Package_TO_SOT_THT:TO-92_Inline")
+          (name "Footprint") "Package_TO_SOT_THT:TO-92_Inline_Wide")
         (field
           (name "Datasheet") "https://www.onsemi.com/pub/Collateral/2N3906-D.PDF")
         (field
@@ -961,12 +793,12 @@
       (ref "Q31")
       (value "2N3904")
       (description "0.2A Ic, 40V Vce, Small Signal NPN Transistor, TO-92")
-      (footprint "Package_TO_SOT_THT:TO-92_Inline")
+      (footprint "Package_TO_SOT_THT:TO-92_Inline_Wide")
       (fields
         (field
           (name "Description") "0.2A Ic, 40V Vce, Small Signal NPN Transistor, TO-92")
         (field
-          (name "Footprint") "Package_TO_SOT_THT:TO-92_Inline")
+          (name "Footprint") "Package_TO_SOT_THT:TO-92_Inline_Wide")
         (field
           (name "Datasheet") "https://www.onsemi.com/pub/Collateral/2N3903-D.PDF")
         (field
@@ -985,12 +817,12 @@
       (ref "Q40")
       (value "2N3906")
       (description "-0.2A Ic, -40V Vce, Small Signal PNP Transistor, TO-92")
-      (footprint "Package_TO_SOT_THT:TO-92_Inline")
+      (footprint "Package_TO_SOT_THT:TO-92_Inline_Wide")
       (fields
         (field
           (name "Description") "-0.2A Ic, -40V Vce, Small Signal PNP Transistor, TO-92")
         (field
-          (name "Footprint") "Package_TO_SOT_THT:TO-92_Inline")
+          (name "Footprint") "Package_TO_SOT_THT:TO-92_Inline_Wide")
         (field
           (name "Datasheet") "https://www.onsemi.com/pub/Collateral/2N3906-D.PDF")
         (field
@@ -1009,12 +841,12 @@
       (ref "Q41")
       (value "2N3904")
       (description "0.2A Ic, 40V Vce, Small Signal NPN Transistor, TO-92")
-      (footprint "Package_TO_SOT_THT:TO-92_Inline")
+      (footprint "Package_TO_SOT_THT:TO-92_Inline_Wide")
       (fields
         (field
           (name "Description") "0.2A Ic, 40V Vce, Small Signal NPN Transistor, TO-92")
         (field
-          (name "Footprint") "Package_TO_SOT_THT:TO-92_Inline")
+          (name "Footprint") "Package_TO_SOT_THT:TO-92_Inline_Wide")
         (field
           (name "Datasheet") "https://www.onsemi.com/pub/Collateral/2N3903-D.PDF")
         (field
@@ -1033,12 +865,12 @@
       (ref "Q60")
       (value "2N3904")
       (description "0.2A Ic, 40V Vce, Small Signal NPN Transistor, TO-92")
-      (footprint "Package_TO_SOT_THT:TO-92_Inline")
+      (footprint "Package_TO_SOT_THT:TO-92_Inline_Wide")
       (fields
         (field
           (name "Description") "0.2A Ic, 40V Vce, Small Signal NPN Transistor, TO-92")
         (field
-          (name "Footprint") "Package_TO_SOT_THT:TO-92_Inline")
+          (name "Footprint") "Package_TO_SOT_THT:TO-92_Inline_Wide")
         (field
           (name "Datasheet") "https://www.onsemi.com/pub/Collateral/2N3903-D.PDF")
         (field
@@ -1057,12 +889,12 @@
       (ref "Q70")
       (value "2N3904")
       (description "0.2A Ic, 40V Vce, Small Signal NPN Transistor, TO-92")
-      (footprint "Package_TO_SOT_THT:TO-92_Inline")
+      (footprint "Package_TO_SOT_THT:TO-92_Inline_Wide")
       (fields
         (field
           (name "Description") "0.2A Ic, 40V Vce, Small Signal NPN Transistor, TO-92")
         (field
-          (name "Footprint") "Package_TO_SOT_THT:TO-92_Inline")
+          (name "Footprint") "Package_TO_SOT_THT:TO-92_Inline_Wide")
         (field
           (name "Datasheet") "https://www.onsemi.com/pub/Collateral/2N3903-D.PDF")
         (field
@@ -1077,6 +909,126 @@
         (tstamps "/46e71de2-6b22-584c-af89-2a5b9e1152dc/"))
       (component_classes)
       (tstamps "1a2d9e13-4935-5b0a-ad26-db44b14b8342"))
+    (comp
+      (ref "Q71")
+      (value "2N3904")
+      (description "0.2A Ic, 40V Vce, Small Signal NPN Transistor, TO-92")
+      (footprint "Package_TO_SOT_THT:TO-92_Inline_Wide")
+      (fields
+        (field
+          (name "Description") "0.2A Ic, 40V Vce, Small Signal NPN Transistor, TO-92")
+        (field
+          (name "Footprint") "Package_TO_SOT_THT:TO-92_Inline_Wide")
+        (field
+          (name "Datasheet") "https://www.onsemi.com/pub/Collateral/2N3903-D.PDF")
+        (field
+          (name "SKiDL Tag") "Q71")
+        (field
+          (name "SKiDL Line") "adapter.py:67"))
+      (libsource
+        (lib "Transistor_BJT")
+        (part "2N3904"))
+      (sheetpath
+        (names "/serial1/")
+        (tstamps "/46e71de2-6b22-584c-af89-2a5b9e1152dc/"))
+      (component_classes)
+      (tstamps "3ede9a25-e81e-5ac7-b89a-82293bfef1a0"))
+    (comp
+      (ref "Q72")
+      (value "2N3904")
+      (description "0.2A Ic, 40V Vce, Small Signal NPN Transistor, TO-92")
+      (footprint "Package_TO_SOT_THT:TO-92_Inline_Wide")
+      (fields
+        (field
+          (name "Description") "0.2A Ic, 40V Vce, Small Signal NPN Transistor, TO-92")
+        (field
+          (name "Footprint") "Package_TO_SOT_THT:TO-92_Inline_Wide")
+        (field
+          (name "Datasheet") "https://www.onsemi.com/pub/Collateral/2N3903-D.PDF")
+        (field
+          (name "SKiDL Tag") "Q72")
+        (field
+          (name "SKiDL Line") "adapter.py:67"))
+      (libsource
+        (lib "Transistor_BJT")
+        (part "2N3904"))
+      (sheetpath
+        (names "/serial1/")
+        (tstamps "/46e71de2-6b22-584c-af89-2a5b9e1152dc/"))
+      (component_classes)
+      (tstamps "bada8877-77aa-5c75-8776-d9d0ef499143"))
+    (comp
+      (ref "Q73")
+      (value "2N3904")
+      (description "0.2A Ic, 40V Vce, Small Signal NPN Transistor, TO-92")
+      (footprint "Package_TO_SOT_THT:TO-92_Inline_Wide")
+      (fields
+        (field
+          (name "Description") "0.2A Ic, 40V Vce, Small Signal NPN Transistor, TO-92")
+        (field
+          (name "Footprint") "Package_TO_SOT_THT:TO-92_Inline_Wide")
+        (field
+          (name "Datasheet") "https://www.onsemi.com/pub/Collateral/2N3903-D.PDF")
+        (field
+          (name "SKiDL Tag") "Q73")
+        (field
+          (name "SKiDL Line") "adapter.py:67"))
+      (libsource
+        (lib "Transistor_BJT")
+        (part "2N3904"))
+      (sheetpath
+        (names "/serial1/")
+        (tstamps "/46e71de2-6b22-584c-af89-2a5b9e1152dc/"))
+      (component_classes)
+      (tstamps "41f7dd27-32a5-5f48-a319-0d9d1da9e260"))
+    (comp
+      (ref "Q74")
+      (value "2N3904")
+      (description "0.2A Ic, 40V Vce, Small Signal NPN Transistor, TO-92")
+      (footprint "Package_TO_SOT_THT:TO-92_Inline_Wide")
+      (fields
+        (field
+          (name "Description") "0.2A Ic, 40V Vce, Small Signal NPN Transistor, TO-92")
+        (field
+          (name "Footprint") "Package_TO_SOT_THT:TO-92_Inline_Wide")
+        (field
+          (name "Datasheet") "https://www.onsemi.com/pub/Collateral/2N3903-D.PDF")
+        (field
+          (name "SKiDL Tag") "Q74")
+        (field
+          (name "SKiDL Line") "adapter.py:67"))
+      (libsource
+        (lib "Transistor_BJT")
+        (part "2N3904"))
+      (sheetpath
+        (names "/serial1/")
+        (tstamps "/46e71de2-6b22-584c-af89-2a5b9e1152dc/"))
+      (component_classes)
+      (tstamps "7f7ecba4-9635-5f90-823a-dfb3a077c8a6"))
+    (comp
+      (ref "Q75")
+      (value "2N3904")
+      (description "0.2A Ic, 40V Vce, Small Signal NPN Transistor, TO-92")
+      (footprint "Package_TO_SOT_THT:TO-92_Inline_Wide")
+      (fields
+        (field
+          (name "Description") "0.2A Ic, 40V Vce, Small Signal NPN Transistor, TO-92")
+        (field
+          (name "Footprint") "Package_TO_SOT_THT:TO-92_Inline_Wide")
+        (field
+          (name "Datasheet") "https://www.onsemi.com/pub/Collateral/2N3903-D.PDF")
+        (field
+          (name "SKiDL Tag") "Q75")
+        (field
+          (name "SKiDL Line") "adapter.py:67"))
+      (libsource
+        (lib "Transistor_BJT")
+        (part "2N3904"))
+      (sheetpath
+        (names "/serial1/")
+        (tstamps "/46e71de2-6b22-584c-af89-2a5b9e1152dc/"))
+      (component_classes)
+      (tstamps "e3844ab7-e8a6-517f-a677-f5a057ae4859"))
     (comp
       (ref "R1")
       (value "1k")
@@ -1822,15 +1774,279 @@
       (component_classes)
       (tstamps "2977cee4-bc22-5ac0-9523-bd702a7c21f8"))
     (comp
-      (ref "SW1")
-      (value "Power")
-      (description "Single Pole Single Throw (SPST) switch")
-      (footprint "Button_Switch_THT:SW_CW_GPTS203211B")
+      (ref "R77")
+      (value "47k")
+      (description "Resistor")
+      (footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
       (fields
         (field
-          (name "Description") "Single Pole Single Throw (SPST) switch")
+          (name "Description") "Resistor")
         (field
-          (name "Footprint") "Button_Switch_THT:SW_CW_GPTS203211B")
+          (name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+        (field
+          (name "Datasheet") "~")
+        (field
+          (name "SKiDL Tag") "R77")
+        (field
+          (name "SKiDL Line") "adapter.py:67"))
+      (libsource
+        (lib "Device")
+        (part "R"))
+      (sheetpath
+        (names "/serial1/")
+        (tstamps "/46e71de2-6b22-584c-af89-2a5b9e1152dc/"))
+      (component_classes)
+      (tstamps "8240fead-886d-5f7b-9430-1da1c01b8eb6"))
+    (comp
+      (ref "R78")
+      (value "47k")
+      (description "Resistor")
+      (footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+      (fields
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+        (field
+          (name "Datasheet") "~")
+        (field
+          (name "SKiDL Tag") "R78")
+        (field
+          (name "SKiDL Line") "adapter.py:67"))
+      (libsource
+        (lib "Device")
+        (part "R"))
+      (sheetpath
+        (names "/serial1/")
+        (tstamps "/46e71de2-6b22-584c-af89-2a5b9e1152dc/"))
+      (component_classes)
+      (tstamps "0bbaad73-fc8b-5e5e-adfb-e8343b42150b"))
+    (comp
+      (ref "R79")
+      (value "47k")
+      (description "Resistor")
+      (footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+      (fields
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+        (field
+          (name "Datasheet") "~")
+        (field
+          (name "SKiDL Tag") "R79")
+        (field
+          (name "SKiDL Line") "adapter.py:67"))
+      (libsource
+        (lib "Device")
+        (part "R"))
+      (sheetpath
+        (names "/serial1/")
+        (tstamps "/46e71de2-6b22-584c-af89-2a5b9e1152dc/"))
+      (component_classes)
+      (tstamps "77fb4255-1fad-56ee-8225-e2a5a5a75c60"))
+    (comp
+      (ref "R80")
+      (value "47k")
+      (description "Resistor")
+      (footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+      (fields
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+        (field
+          (name "Datasheet") "~")
+        (field
+          (name "SKiDL Tag") "R80")
+        (field
+          (name "SKiDL Line") "adapter.py:67"))
+      (libsource
+        (lib "Device")
+        (part "R"))
+      (sheetpath
+        (names "/serial1/")
+        (tstamps "/46e71de2-6b22-584c-af89-2a5b9e1152dc/"))
+      (component_classes)
+      (tstamps "53dbf48f-1127-5708-8d3a-c00eeb004baa"))
+    (comp
+      (ref "R81")
+      (value "47k")
+      (description "Resistor")
+      (footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+      (fields
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+        (field
+          (name "Datasheet") "~")
+        (field
+          (name "SKiDL Tag") "R81")
+        (field
+          (name "SKiDL Line") "adapter.py:67"))
+      (libsource
+        (lib "Device")
+        (part "R"))
+      (sheetpath
+        (names "/serial1/")
+        (tstamps "/46e71de2-6b22-584c-af89-2a5b9e1152dc/"))
+      (component_classes)
+      (tstamps "48855595-4a7b-53c5-8b7e-c459ca385834"))
+    (comp
+      (ref "R82")
+      (value "47k")
+      (description "Resistor")
+      (footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+      (fields
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+        (field
+          (name "Datasheet") "~")
+        (field
+          (name "SKiDL Tag") "R82")
+        (field
+          (name "SKiDL Line") "adapter.py:67"))
+      (libsource
+        (lib "Device")
+        (part "R"))
+      (sheetpath
+        (names "/serial1/")
+        (tstamps "/46e71de2-6b22-584c-af89-2a5b9e1152dc/"))
+      (component_classes)
+      (tstamps "9d1dbaf5-bd9d-5b26-aae2-50a938101a40"))
+    (comp
+      (ref "R83")
+      (value "47k")
+      (description "Resistor")
+      (footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+      (fields
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+        (field
+          (name "Datasheet") "~")
+        (field
+          (name "SKiDL Tag") "R83")
+        (field
+          (name "SKiDL Line") "adapter.py:67"))
+      (libsource
+        (lib "Device")
+        (part "R"))
+      (sheetpath
+        (names "/serial1/")
+        (tstamps "/46e71de2-6b22-584c-af89-2a5b9e1152dc/"))
+      (component_classes)
+      (tstamps "aa330750-771b-5262-b0e2-183fa0dbd79e"))
+    (comp
+      (ref "R84")
+      (value "47k")
+      (description "Resistor")
+      (footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+      (fields
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+        (field
+          (name "Datasheet") "~")
+        (field
+          (name "SKiDL Tag") "R84")
+        (field
+          (name "SKiDL Line") "adapter.py:67"))
+      (libsource
+        (lib "Device")
+        (part "R"))
+      (sheetpath
+        (names "/serial1/")
+        (tstamps "/46e71de2-6b22-584c-af89-2a5b9e1152dc/"))
+      (component_classes)
+      (tstamps "008ed1a6-52d0-5e39-b39e-1f84870b4764"))
+    (comp
+      (ref "R85")
+      (value "10k")
+      (description "Resistor")
+      (footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+      (fields
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+        (field
+          (name "Datasheet") "~")
+        (field
+          (name "SKiDL Tag") "R85")
+        (field
+          (name "SKiDL Line") "adapter.py:67"))
+      (libsource
+        (lib "Device")
+        (part "R"))
+      (sheetpath
+        (names "/serial1/")
+        (tstamps "/46e71de2-6b22-584c-af89-2a5b9e1152dc/"))
+      (component_classes)
+      (tstamps "1d2ed90b-ead7-5cfa-b483-568e0ed60018"))
+    (comp
+      (ref "R86")
+      (value "47k")
+      (description "Resistor")
+      (footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+      (fields
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+        (field
+          (name "Datasheet") "~")
+        (field
+          (name "SKiDL Tag") "R86")
+        (field
+          (name "SKiDL Line") "adapter.py:67"))
+      (libsource
+        (lib "Device")
+        (part "R"))
+      (sheetpath
+        (names "/serial1/")
+        (tstamps "/46e71de2-6b22-584c-af89-2a5b9e1152dc/"))
+      (component_classes)
+      (tstamps "bf9816c0-83b1-5a57-8ad2-4be53a11a975"))
+    (comp
+      (ref "R87")
+      (value "47k")
+      (description "Resistor")
+      (footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+      (fields
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+        (field
+          (name "Datasheet") "~")
+        (field
+          (name "SKiDL Tag") "R87")
+        (field
+          (name "SKiDL Line") "adapter.py:67"))
+      (libsource
+        (lib "Device")
+        (part "R"))
+      (sheetpath
+        (names "/serial1/")
+        (tstamps "/46e71de2-6b22-584c-af89-2a5b9e1152dc/"))
+      (component_classes)
+      (tstamps "b5a4a4c5-08a6-5fd2-9521-106d1640cf87"))
+    (comp
+      (ref "SW1")
+      (value "Power")
+      (description "Switch, single pole double throw")
+      (footprint "kimdos:SW_E-Switch_100SP1T1B4M2QE")
+      (fields
+        (field
+          (name "Description") "Switch, single pole double throw")
+        (field
+          (name "Footprint") "kimdos:SW_E-Switch_100SP1T1B4M2QE")
         (field
           (name "Datasheet") "~")
         (field
@@ -1839,7 +2055,7 @@
           (name "SKiDL Line") "adapter.py:67"))
       (libsource
         (lib "Switch")
-        (part "SW_SPST"))
+        (part "SW_SPDT"))
       (sheetpath
         (names "/power1/")
         (tstamps "/1c71258b-4a63-53c3-96a6-ba5ec56f90dd/"))
@@ -1875,7 +2091,7 @@
       (name "+3V3_USB")
       (class "Default")
       (node
-        (ref "#FLG04")
+        (ref "#FLG02")
         (pin "1")
         (pintype "POWER-OUT"))
       (node
@@ -1937,13 +2153,17 @@
       (node
         (ref "R74")
         (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R85")
+        (pin "1")
         (pintype "PASSIVE")))
     (net
       (code 2)
       (name "+5V")
       (class "Default")
       (node
-        (ref "#FLG03")
+        (ref "#FLG01")
         (pin "1")
         (pintype "POWER-OUT"))
       (node
@@ -1952,10 +2172,6 @@
         (pintype "PASSIVE"))
       (node
         (ref "C2")
-        (pin "1")
-        (pintype "PASSIVE"))
-      (node
-        (ref "D1")
         (pin "1")
         (pintype "PASSIVE"))
       (node
@@ -2007,10 +2223,6 @@
       (name "ATN")
       (class "Default")
       (node
-        (ref "D6")
-        (pin "1")
-        (pintype "PASSIVE"))
-      (node
         (ref "J2")
         (pin "7")
         (pintype "PASSIVE"))
@@ -2021,6 +2233,10 @@
       (node
         (ref "R2")
         (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R81")
+        (pin "1")
         (pintype "PASSIVE"))
       (node
         (ref "U1")
@@ -2055,12 +2271,12 @@
       (name "CTS")
       (class "Default")
       (node
-        (ref "D5")
-        (pin "2")
-        (pintype "PASSIVE"))
-      (node
         (ref "J4")
         (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "Q72")
+        (pin "3")
         (pintype "PASSIVE"))
       (node
         (ref "R72")
@@ -2068,6 +2284,22 @@
         (pintype "PASSIVE")))
     (net
       (code 6)
+      (name "CTS_B")
+      (class "Default")
+      (node
+        (ref "Q72")
+        (pin "2")
+        (pintype "INPUT"))
+      (node
+        (ref "R79")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R80")
+        (pin "1")
+        (pintype "PASSIVE")))
+    (net
+      (code 7)
       (name "DATA")
       (class "Default")
       (node
@@ -2091,7 +2323,7 @@
         (pin "6")
         (pintype "OPEN-COLLECTOR")))
     (net
-      (code 7)
+      (code 8)
       (name "DCD")
       (class "Default")
       (node
@@ -2107,7 +2339,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 8)
+      (code 9)
       (name "DCD_B")
       (class "Default")
       (node
@@ -2123,7 +2355,7 @@
         (pin "1")
         (pintype "PASSIVE")))
     (net
-      (code 9)
+      (code 10)
       (name "DEC")
       (class "Default")
       (node
@@ -2135,7 +2367,7 @@
         (pin "1")
         (pintype "PASSIVE")))
     (net
-      (code 10)
+      (code 11)
       (name "DEC_B")
       (class "Default")
       (node
@@ -2147,7 +2379,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 11)
+      (code 12)
       (name "DEC_F")
       (class "Default")
       (node
@@ -2163,7 +2395,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 12)
+      (code 13)
       (name "DEC_F_NB")
       (class "Default")
       (node
@@ -2179,7 +2411,7 @@
         (pin "1")
         (pintype "PASSIVE")))
     (net
-      (code 13)
+      (code 14)
       (name "DEC_F_QB")
       (class "Default")
       (node
@@ -2195,7 +2427,7 @@
         (pin "1")
         (pintype "PASSIVE")))
     (net
-      (code 14)
+      (code 15)
       (name "DEC_F_QC")
       (class "Default")
       (node
@@ -2207,23 +2439,39 @@
         (pin "1")
         (pintype "PASSIVE")))
     (net
-      (code 15)
+      (code 16)
       (name "DSR")
       (class "Default")
       (node
-        (ref "D4")
-        (pin "2")
-        (pintype "PASSIVE"))
-      (node
         (ref "J4")
         (pin "5")
+        (pintype "PASSIVE"))
+      (node
+        (ref "Q71")
+        (pin "3")
         (pintype "PASSIVE"))
       (node
         (ref "R71")
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 16)
+      (code 17)
+      (name "DSR_B")
+      (class "Default")
+      (node
+        (ref "Q71")
+        (pin "2")
+        (pintype "INPUT"))
+      (node
+        (ref "R77")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R78")
+        (pin "1")
+        (pintype "PASSIVE")))
+    (net
+      (code 18)
       (name "DTR")
       (class "Default")
       (node
@@ -2235,23 +2483,15 @@
         (pin "1")
         (pintype "PASSIVE")))
     (net
-      (code 17)
+      (code 19)
       (name "GND")
       (class "Default")
-      (node
-        (ref "#FLG01")
-        (pin "1")
-        (pintype "POWER-OUT"))
       (node
         (ref "C1")
         (pin "2")
         (pintype "PASSIVE"))
       (node
         (ref "C2")
-        (pin "2")
-        (pintype "PASSIVE"))
-      (node
-        (ref "D1")
         (pin "2")
         (pintype "PASSIVE"))
       (node
@@ -2272,7 +2512,15 @@
         (pintype "PASSIVE"))
       (node
         (ref "J5")
-        (pin "2")
+        (pin "4")
+        (pintype "POWER-OUT"))
+      (node
+        (ref "J5")
+        (pin "5")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J6")
+        (pin "3")
         (pintype "PASSIVE"))
       (node
         (ref "J7")
@@ -2303,6 +2551,26 @@
         (pin "1")
         (pintype "PASSIVE"))
       (node
+        (ref "Q71")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "Q72")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "Q73")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "Q74")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "Q75")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
         (ref "R13")
         (pin "2")
         (pintype "PASSIVE"))
@@ -2323,6 +2591,26 @@
         (pin "2")
         (pintype "PASSIVE"))
       (node
+        (ref "R78")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R80")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R82")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R84")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R87")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
         (ref "U1")
         (pin "11")
         (pintype "INPUT"))
@@ -2339,7 +2627,7 @@
         (pin "9")
         (pintype "INPUT")))
     (net
-      (code 18)
+      (code 20)
       (name "IEC_RESET")
       (class "Default")
       (node
@@ -2363,7 +2651,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 19)
+      (code 21)
       (name "IO2")
       (class "Default")
       (node
@@ -2375,7 +2663,7 @@
         (pin "1")
         (pintype "PASSIVE")))
     (net
-      (code 20)
+      (code 22)
       (name "IO2_NB")
       (class "Default")
       (node
@@ -2391,7 +2679,7 @@
         (pin "1")
         (pintype "PASSIVE")))
     (net
-      (code 21)
+      (code 23)
       (name "IO2_QB")
       (class "Default")
       (node
@@ -2407,7 +2695,7 @@
         (pin "1")
         (pintype "PASSIVE")))
     (net
-      (code 22)
+      (code 24)
       (name "IO2_QC")
       (class "Default")
       (node
@@ -2419,7 +2707,7 @@
         (pin "1")
         (pintype "PASSIVE")))
     (net
-      (code 23)
+      (code 25)
       (name "IO3")
       (class "Default")
       (node
@@ -2431,7 +2719,7 @@
         (pin "1")
         (pintype "PASSIVE")))
     (net
-      (code 24)
+      (code 26)
       (name "IO3_NB")
       (class "Default")
       (node
@@ -2447,7 +2735,7 @@
         (pin "1")
         (pintype "PASSIVE")))
     (net
-      (code 25)
+      (code 27)
       (name "IO3_QB")
       (class "Default")
       (node
@@ -2463,7 +2751,7 @@
         (pin "1")
         (pintype "PASSIVE")))
     (net
-      (code 26)
+      (code 28)
       (name "IO3_QC")
       (class "Default")
       (node
@@ -2475,7 +2763,7 @@
         (pin "1")
         (pintype "PASSIVE")))
     (net
-      (code 27)
+      (code 29)
       (name "LED_A")
       (class "Default")
       (node
@@ -2487,7 +2775,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 28)
+      (code 30)
       (name "NMI")
       (class "Default")
       (node
@@ -2499,7 +2787,7 @@
         (pin "3")
         (pintype "PASSIVE")))
     (net
-      (code 29)
+      (code 31)
       (name "PA0")
       (class "Default")
       (node
@@ -2511,19 +2799,19 @@
         (pin "1")
         (pintype "PASSIVE")))
     (net
-      (code 30)
+      (code 32)
       (name "PA0_JP")
       (class "Default")
       (node
-        (ref "D4")
-        (pin "1")
-        (pintype "PASSIVE"))
-      (node
         (ref "JP2")
         (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R77")
+        (pin "1")
         (pintype "PASSIVE")))
     (net
-      (code 31)
+      (code 33)
       (name "PA1")
       (class "Default")
       (node
@@ -2535,19 +2823,19 @@
         (pin "1")
         (pintype "PASSIVE")))
     (net
-      (code 32)
+      (code 34)
       (name "PA1_JP")
       (class "Default")
       (node
-        (ref "D5")
-        (pin "1")
-        (pintype "PASSIVE"))
-      (node
         (ref "JP3")
         (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R79")
+        (pin "1")
         (pintype "PASSIVE")))
     (net
-      (code 33)
+      (code 35)
       (name "PA3")
       (class "Default")
       (node
@@ -2559,7 +2847,7 @@
         (pin "1")
         (pintype "INPUT")))
     (net
-      (code 34)
+      (code 36)
       (name "PA4")
       (class "Default")
       (node
@@ -2571,7 +2859,7 @@
         (pin "3")
         (pintype "INPUT")))
     (net
-      (code 35)
+      (code 37)
       (name "PA5")
       (class "Default")
       (node
@@ -2583,23 +2871,39 @@
         (pin "5")
         (pintype "INPUT")))
     (net
-      (code 36)
+      (code 38)
       (name "RI")
       (class "Default")
       (node
-        (ref "D6")
-        (pin "2")
-        (pintype "PASSIVE"))
-      (node
         (ref "J4")
         (pin "8")
+        (pintype "PASSIVE"))
+      (node
+        (ref "Q73")
+        (pin "3")
         (pintype "PASSIVE"))
       (node
         (ref "R73")
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 37)
+      (code 39)
+      (name "RI_B")
+      (class "Default")
+      (node
+        (ref "Q73")
+        (pin "2")
+        (pintype "INPUT"))
+      (node
+        (ref "R81")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R82")
+        (pin "1")
+        (pintype "PASSIVE")))
+    (net
+      (code 40)
       (name "RST")
       (class "Default")
       (node
@@ -2615,7 +2919,7 @@
         (pin "3")
         (pintype "PASSIVE")))
     (net
-      (code 38)
+      (code 41)
       (name "RST_JP")
       (class "Default")
       (node
@@ -2627,7 +2931,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 39)
+      (code 42)
       (name "RTS")
       (class "Default")
       (node
@@ -2639,15 +2943,15 @@
         (pin "1")
         (pintype "PASSIVE")))
     (net
-      (code 40)
+      (code 43)
       (name "RXD")
       (class "Default")
       (node
-        (ref "D8")
-        (pin "2")
+        (ref "J4")
+        (pin "3")
         (pintype "PASSIVE"))
       (node
-        (ref "J4")
+        (ref "Q74")
         (pin "3")
         (pintype "PASSIVE"))
       (node
@@ -2655,7 +2959,55 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 41)
+      (code 44)
+      (name "RXD_B")
+      (class "Default")
+      (node
+        (ref "Q74")
+        (pin "2")
+        (pintype "INPUT"))
+      (node
+        (ref "R83")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R84")
+        (pin "1")
+        (pintype "PASSIVE")))
+    (net
+      (code 45)
+      (name "RXD_N")
+      (class "Default")
+      (node
+        (ref "Q75")
+        (pin "3")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R83")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R85")
+        (pin "2")
+        (pintype "PASSIVE")))
+    (net
+      (code 46)
+      (name "RXD_N_B")
+      (class "Default")
+      (node
+        (ref "Q75")
+        (pin "2")
+        (pintype "INPUT"))
+      (node
+        (ref "R86")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R87")
+        (pin "1")
+        (pintype "PASSIVE")))
+    (net
+      (code 47)
       (name "TTY_COL")
       (class "Default")
       (node
@@ -2667,7 +3019,7 @@
         (pin "1")
         (pintype "PASSIVE")))
     (net
-      (code 42)
+      (code 48)
       (name "TTY_KYBD")
       (class "Default")
       (node
@@ -2683,19 +3035,19 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 43)
+      (code 49)
       (name "TTY_PTR")
       (class "Default")
       (node
-        (ref "D8")
-        (pin "1")
-        (pintype "PASSIVE"))
-      (node
         (ref "J1")
         (pin "34")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R86")
+        (pin "1")
         (pintype "PASSIVE")))
     (net
-      (code 44)
+      (code 50)
       (name "TTY_ROW")
       (class "Default")
       (node
@@ -2707,7 +3059,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 45)
+      (code 51)
       (name "TXD")
       (class "Default")
       (node
@@ -2719,7 +3071,7 @@
         (pin "1")
         (pintype "PASSIVE")))
     (net
-      (code 46)
+      (code 52)
       (name "TXD_NB")
       (class "Default")
       (node
@@ -2735,7 +3087,7 @@
         (pin "1")
         (pintype "PASSIVE")))
     (net
-      (code 47)
+      (code 53)
       (name "TXD_QB")
       (class "Default")
       (node
@@ -2751,7 +3103,7 @@
         (pin "1")
         (pintype "PASSIVE")))
     (net
-      (code 48)
+      (code 54)
       (name "TXD_QC")
       (class "Default")
       (node
@@ -2763,7 +3115,7 @@
         (pin "1")
         (pintype "PASSIVE")))
     (net
-      (code 49)
+      (code 55)
       (name "UIEC_RXD")
       (class "Default")
       (node
@@ -2775,7 +3127,7 @@
         (pin "3")
         (pintype "PASSIVE")))
     (net
-      (code 50)
+      (code 56)
       (name "UIEC_TXD")
       (class "Default")
       (node
@@ -2787,23 +3139,19 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 51)
-      (name "VIN")
+      (code 57)
+      (name "VBUS")
       (class "Default")
-      (node
-        (ref "#FLG02")
-        (pin "1")
-        (pintype "POWER-OUT"))
       (node
         (ref "J5")
         (pin "1")
-        (pintype "PASSIVE"))
+        (pintype "POWER-OUT"))
       (node
         (ref "SW1")
-        (pin "1")
+        (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 52)
+      (code 58)
       (name "VIN_SW")
       (class "Default")
       (node
@@ -2812,5 +3160,5 @@
         (pintype "PASSIVE"))
       (node
         (ref "SW1")
-        (pin "2")
+        (pin "3")
         (pintype "PASSIVE")))))

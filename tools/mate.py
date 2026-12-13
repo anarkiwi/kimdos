@@ -1,8 +1,9 @@
 """The adapter mated with the PAL-II: geometry checks and an SVG drawing.
 
 PAL-II numbers are from its KiCad interactive BOM (docs/pcb.md), in its
-board coordinates (mm, y down); socket depth from KiCad's
-PinSocket_2x22_P2.54mm_Horizontal, which the PAL-II's footprint matches.
+board coordinates (mm, y down). The mating depends on the parameters in
+``MATING``, each marked as from a datasheet or still to measure on a
+PAL-II; insertion and the gap between the boards follow from them.
 """
 
 import argparse
@@ -18,8 +19,8 @@ PAL_NUMBERED_X, PAL_LETTER_X = 94.995, 92.455
 PAL_A_ROW1, PAL_E_ROW1 = 175.00, 34.37
 PITCH = 2.54
 ROWS = 22
-# Socket body: opening face and back, relative to the numbered column's pads.
-SOCKET_FACE, SOCKET_BACK = -12.57, -4.06
+# Socket body back relative to the numbered column's pads (drawing only).
+SOCKET_BACK = -4.06
 # Socket courtyard (the interactive BOM's bounding box) from the pads.
 SOCKET_YARD = (-13.075, -1.775, 1.825, 55.175)
 PAL_HOLES = {
@@ -30,15 +31,54 @@ PAL_HOLES = {
     "E": (249.01, 152.2),
 }
 E_LEAD = (6, 7)  # E-6 NMI, E-7 RST
-# Our header's mating posts: Sullins PBC..DBAN, 0.230 in beyond the body.
-POST = 5.84
-# Insertion a 0.100 in dual-row socket contacts over (Samtec SSW): 3.68-6.35.
-INSERTION = (3.68, 6.35)
+DATASHEET, TO_MEASURE = "datasheet", "to measure"
+# name: (mm, source, what it is).
+MATING = {
+    "post": (5.84, DATASHEET, "Sullins PBC..DBAN head: post beyond the body, .230 in"),
+    "header_face": (
+        6.10,
+        DATASHEET,
+        "Sullins right angle dual row: far row to the body face, .240 in",
+    ),
+    "socket_face": (
+        -12.57,
+        TO_MEASURE,
+        "PAL-II socket opening face from its numbered pads; KiCad's "
+        "PinSocket_2x22_P2.54mm_Horizontal until measured",
+    ),
+    "socket_depth": (
+        6.35,
+        TO_MEASURE,
+        "how far a post enters the socket before it bottoms; Samtec SSW's "
+        "longest mating post until measured",
+    ),
+    "contact_min": (
+        3.68,
+        TO_MEASURE,
+        "insertion the socket contacts need; Samtec SSW's shortest post "
+        "until measured",
+    ),
+}
+
+
+def param(name):
+    """A mating parameter's value, mm."""
+    return MATING[name][0]
+
+
+def insertion():
+    """How far the posts enter: to the body, or until they bottom."""
+    return min(param("post"), param("socket_depth"))
+
+
+def body_gap():
+    """Space between the header body and the socket face when mated."""
+    return param("post") - insertion()
 
 
 def socket_face():
     """X of the PAL-II sockets' opening face."""
-    return PAL_NUMBERED_X + SOCKET_FACE
+    return PAL_NUMBERED_X + param("socket_face")
 
 
 def j1_yard():
@@ -47,16 +87,15 @@ def j1_yard():
     return (PAL_NUMBERED_X + x0, PAL_E_ROW1 + y0, PAL_NUMBERED_X + x1, PAL_E_ROW1 + y1)
 
 
-def _body_face(board):
-    fp = board.footprints["J1"]
-    xs = sorted({round(x, 3) for x, _ in fp.fab})
-    tips = max(xs)
-    return fp.x + max(x for x in xs if x < tips - 1.0)
+def header_face(board):
+    """X of our header's body face: the datasheet's offset from pad 1's row."""
+    return board.pad("J1", 1).x + param("header_face")
 
 
 def offset(board):
     """(dx, dy) taking our board coordinates to the PAL-II's when mated."""
-    return socket_face() - _body_face(board), PAL_A_ROW1 - board.pad("J1", 1).y
+    dx = socket_face() - body_gap() - header_face(board)
+    return dx, PAL_A_ROW1 - board.pad("J1", 1).y
 
 
 def mated_pads(board):
@@ -94,7 +133,9 @@ def summary(board):
     return {
         "board": (round(x1 - x0, 2), round(y1 - y0, 2)),
         "gap": round(PAL_OUTLINE[0] - outline(board)[2], 3),
-        "insertion": POST,
+        "header_inside_edge": round(board.bbox()[2] - header_face(board), 3),
+        "insertion": round(insertion(), 3),
+        "body_gap": round(body_gap(), 3),
         "socket_face": round(face, 3),
         "lead_from": tuple(round(v, 2) for v in start),
         "lead_to": tuple(round(v, 2) for v in end),
@@ -183,7 +224,7 @@ def svg(board):  # pylint: disable=too-many-locals
             ax0,
             py1 + 8,
             f"adapter {s['board'][0]} x {s['board'][1]} mm; gap to PAL-II edge "
-            f"{s['gap']} mm; header posts {POST} mm into the socket",
+            f"{s['gap']} mm; header posts {s['insertion']} mm into the socket",
             3,
         )
     )
@@ -209,6 +250,8 @@ def main(argv=None):
     args.svg.write_text(svg(board), encoding="utf-8")
     for key, value in summary(board).items():
         print(f"{key}: {value}")
+    for name, (value, source, what) in MATING.items():
+        print(f"{name}: {value} mm ({source}) {what}")
     return 0
 
 

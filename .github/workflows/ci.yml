@@ -64,7 +64,7 @@ jobs:
           cache-from: type=gha,scope=hw
           cache-to: type=gha,mode=max,scope=hw
       - name: ERC, render, check and DRC the adapter
-        run: docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/work" kimdos-hw make
+        run: docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/work" kimdos-hw make GITREV="$(git rev-parse --short HEAD)"
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -75,6 +75,7 @@ jobs:
             hw/build/erc.rpt
             hw/build/pcb/
             hw/bom.csv
+            hw/bom-digikey.csv
 
   package:
     runs-on: ubuntu-latest

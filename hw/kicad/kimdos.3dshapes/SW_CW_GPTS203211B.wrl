@@ -1,3 +1,0 @@
-#VRML V2.0 utf8
-Transform { translation 2.6378 -1.0433 1.8701 children Shape { appearance Appearance { material Material { diffuseColor 0.10 0.10 0.10 } } geometry Box { size 4.7244 4.7244 3.7402 } } }
-Transform { translation 2.6378 -1.0433 4.5276 rotation 1 0 0 1.5708 children Shape { appearance Appearance { material Material { diffuseColor 0.50 0.50 0.50 } } geometry Cylinder { radius 1.5748 height 1.5748 } } }
