@@ -29,6 +29,8 @@ pylint src/kimdos tests tools
 | `src/kimdos/` | build helper, board driver, CLI; `clib.py` locates the packaged C library |
 | `src/kimdos/images/` | `make images`: the shell at $0400, $2000 and $C000, packaged in the wheel (`kimdos.build.packaged`) |
 | `tools/check_dist.py` | checks a built sdist and wheel carry the C library and images |
+| `tools/pdfnet.py` | netlist from a KiCad schematic PDF ([pdfnet.md](pdfnet.md)) |
+| `tests/kicadpdf.py` | synthetic KiCad-style schematic PDFs for its tests |
 
 ## The simulator
 
