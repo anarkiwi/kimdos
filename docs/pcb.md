@@ -226,7 +226,9 @@ and the drive is not reset then.
 - **Switch.** E-Switch 100SP1T1B4M2QE, SPDT toggle, 5 A, 10 mOhm max (the
   1 A, 100 mOhm push switch before it was under-rated); its footprint is in
   `hw/kicad/kimdos.pretty` from the E-Switch M2 drawing.
-- **Supply drop.** 5.0 V at J5 must give at least 4.85 V at A-A at 0.8 A.
+- **Supply drop.** 5.0 V at J5 must give at least 4.85 V at A-A at 0.8 A,
+  0.1 V above the TTL and NMOS parts' 4.75 V minimum. The cable drops before
+  J5, so the charger must hold 5.1 V or more at its plug ([build.md](build.md)).
   The worst-case series resistance is the USB contacts 60, SW1 10, F1 45,
   tracks 12 (computed from the routed copper by `kiboard.Board.resistance`),
   the GND pour 2 and the A-A/A-1 contacts 40 mOhm: 169 mOhm, 0.135 V, 4.865
@@ -301,7 +303,7 @@ the PAL-II's left edge.
 | Adapter in mated coordinates | x -17.095 to 82.905, y 136.0 to 232.0 |
 | J1 Expansion socket | its courtyard ends at mated y 89.5; the adapter starts 46.5 mm below it |
 | Mounting | four M3 (3.2 mm) plated holes on GND, 4 mm in from the corners except (86, 92), moved off the header |
-| Standoffs | PAL-II standoff + h_PAL - h_adapter, the lower rows' heights above each board, so the header is straight; all three to measure ([build.md](build.md#measure-before-ordering)) |
+| Standoffs | PAL-II standoff + h_PAL - h_adapter, the lower rows' heights above each board, so the header is straight; all three to measure ([build.md](build.md#check-at-assembly)) |
 | Flying lead | J6 at board (84.5, 4), top right; 94 mm in a straight line to E-6/E-7, so a 120 mm lead, and 80 mm to E-22 |
 
 `hw/build/pcb/kimdos-adapter-mated.svg` (`tools/mate.py`) draws both
@@ -381,8 +383,9 @@ bytes through A-T/A-U and the PAL-II echo with kimulator's bit-level TTY.
 
 ## To check on hardware
 
-[build.md](build.md#measure-before-ordering) lists what to measure before
-ordering and what each measurement changes. Also:
+[build.md](build.md#check-at-assembly) lists what to check at assembly
+and what each check changes; only the uIEC's facing comes before ordering.
+Also:
 
 - The uIEC/SD 3.2 in J2: which way it faces, that the SD slot is reachable
   and its LEDs visible over the board.
