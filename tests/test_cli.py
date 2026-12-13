@@ -33,3 +33,11 @@ def test_bench_table(monkeypatch, capsys):
     main(["bench"])
     out = capsys.readouterr().out
     assert "| read | 500 | 251 |" in out and "| lpc | 0 | 4.00 |" in out
+
+
+def test_bench_remote_table(monkeypatch, capsys):
+    monkeypatch.setattr(
+        "kimdos.bench.remote_report", lambda image: [(38400, True, 1200.4, 1300.6)]
+    )
+    main(["bench", "--remote"])
+    assert "| 38400 | yes | 1200 | 1301 |" in capsys.readouterr().out

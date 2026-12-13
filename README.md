@@ -33,7 +33,9 @@ kimtape load --port /dev/ttyUSB0 https://github.com/anarkiwi/kimdos/releases/lat
 
 Each release has the shell at $0400, $2000 and $C000 (`kimdos-<org>.ptp`,
 `.bin`, `.lbl`), also in the package (`kimdos.build.packaged`); it needs
-about 2.5K of RAM there. The package ships the llvm-mos C library:
+about 3.9K of RAM there, 5K with remote mode, which the $0400 image leaves
+out. Loaded with `kimtape load --handoff`, the shell runs at the loader's
+38400 baud. The package ships the llvm-mos C library:
 `python -m kimdos.clib` prints its directory.
 
 To build, with cc65: `make ORG=2000` writes `build/kimdos-2000.{bin,ptp,lbl,map}`
@@ -52,11 +54,22 @@ in docker.
 | `S name,start,end` | save `start`-`end` inclusive; `@0:name` replaces |
 | `#[device]` | show or set the device number (decimal, default 8) |
 | `J[0\|1]` | show, or turn off or on, JiffyDOS (default on) |
+| `R[rate]` | remote mode for a PC ([docs/remote.md](docs/remote.md)) |
 | `Q` | return to the monitor; `G` then runs what was loaded |
 
 Names may be quoted. From the keypad, put the KIM tape ID in $17F9 and run
 `ORG+3` to load the file named by its two hex digits, or set $17F5-$17F8 as
 for a tape save and run `ORG+6` to save.
+
+## Remote mode
+
+Files between a PC and the drive, over the TTY line at up to 38400 baud:
+
+```sh
+kimdos remote --port /dev/ttyUSB0 --install put game.prg   # from a reset board
+kimdos remote --port /dev/ttyUSB0 ls
+kimdos remote --port /dev/ttyUSB0 get GAME
+```
 
 ## Simulator
 
@@ -64,6 +77,7 @@ for a tape save and run `ORG+6` to save.
 kimdos sim --dir ./disk           # the shell against .prg files in ./disk
 kimdos sim --no-jiffy             # against a drive without JiffyDOS
 kimdos bench                      # cycles per byte and JiffyDOS margins
+kimdos bench --remote             # remote mode, bytes a second at each rate
 kimdos board --port /dev/ttyUSB0 --install '$' '@'
 ```
 
@@ -74,6 +88,7 @@ kimdos board --port /dev/ttyUSB0 --install '$' '@'
 - [docs/adapter.md](docs/adapter.md) — its schematic as code (`hw/`), BOM, board rules and checks
 - [docs/library.md](docs/library.md) — linking the library into a program, the API
 - [docs/clibrary.md](docs/clibrary.md) — the llvm-mos C library and KIM-1 platform
+- [docs/remote.md](docs/remote.md) — remote mode: the client, the framed protocol
 - [docs/protocol.md](docs/protocol.md) — the bus protocol as implemented
 - [docs/development.md](docs/development.md) — tests, the simulator, releases
 - [docs/pdfnet.md](docs/pdfnet.md) — netlists from KiCad schematic PDFs (the PAL-II's)

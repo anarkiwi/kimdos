@@ -1,27 +1,18 @@
-; Console output over the KIM-1 monitor's TTY routines.
+; Console over the TTY: fastlink's routines, which use the monitor's until
+; fl_init or fl_select picks a fast rate.
 
         .setcpu "6502"
         .include "kimdos.inc"
+        .include "fastlink.inc"
 
         .segment "CODE"
 
 con_putc:
-        sta sava
-        stx savx
-        sty savy
-        jsr KIM_OUTCH
-        ldx savx
-        ldy savy
-        lda sava
-        rts
+        jmp fl_putc
 
 con_getc:
-        stx savx
-        sty savy
-        jsr KIM_GETCH
+        jsr fl_getc
         and #$7F
-        ldx savx
-        ldy savy
         rts
 
 con_crlf:
@@ -125,9 +116,6 @@ sop:    lda $FFFF,y
         rts
 
         .segment "BSS"
-sava:   .res 1
-savx:   .res 1
-savy:   .res 1
 num:    .res 2
 tmp:    .res 1
 lead:   .res 1

@@ -18,8 +18,10 @@ pylint --disable=import-error hw     # skidl and pcbnew are in the hw image
 | --- | --- |
 | `asm/lib/iec.s` | bus primitives |
 | `asm/lib/dos.s` | file operations |
-| `asm/lib/con.s` | TTY output helpers |
+| `asm/lib/con.s` | TTY helpers, over kimtape's fastlink |
+| `asm/lib/flbuf.s` | fastlink's frame buffer |
 | `asm/app/shell.s` | the resident image: jump table, keypad entries, shell |
+| `asm/app/remote.s` | remote mode's server ([remote.md](remote.md)) |
 | `asm/include/kimdos.inc` | the library interface |
 | `asm/cfg/ram.cfg` | ld65 layout for a RAM image at `__ORG__` |
 | `src/kimdos/c/include/kimdos.h` | the C library interface |
@@ -27,13 +29,20 @@ pylint --disable=import-error hw     # skidl and pcbnew are in the hw image
 | `src/kimdos/c/kim1/` | llvm-mos KIM-1 platform: `link.ld`, `crt.s` |
 | `src/kimdos/c/test/kdtest.c` | C library exerciser run by `tests/test_clib.py` |
 | `src/kimdos/c/Dockerfile` | pins the llvm-mos toolchain image |
-| `src/kimdos/` | build helper, board driver, CLI; `clib.py` locates the packaged C library |
+| `src/kimdos/` | build helper, board driver, CLI; `remote.py` the remote mode client; `clib.py` locates the packaged C library |
 | `src/kimdos/images/` | `make images`: the shell at $0400, $2000 and $C000, packaged in the wheel (`kimdos.build.packaged`) |
 | `tools/check_dist.py` | checks a built sdist and wheel carry the C library and images |
 | `tools/pdfnet.py` | netlist from a KiCad schematic PDF ([pdfnet.md](pdfnet.md)) |
 | `tools/kinet.py`, `tools/netsim.py` | KiCad netlist reader, switch-level circuit evaluator ([adapter.md](adapter.md)) |
 | `hw/` | the PAL-II adapter schematic as code, KiCad project and BOM ([adapter.md](adapter.md)) |
 | `tests/kicadpdf.py` | synthetic KiCad-style schematic PDFs for its tests |
+
+The Makefile takes fastlink's source from the installed kimtape
+(`python -m kimtape.fastlink`). The image puts its jump table in segment
+`JUMPS` and fastlink's timed code in `FLCODE` straight after it; the 12
+spare bytes at the end of the jump table keep those loops off page
+boundaries, which the linker checks. `make ORG=0400` leaves remote mode out
+(`REMOTE=0`).
 
 ## The simulator
 
@@ -43,6 +52,13 @@ adapter is. `kimulator.iec.Drive` is an independent model of a drive written fro
 the bus protocol: files, directory, status channel, DOS commands, and the
 sd2iec behaviour the C library relies on: `,S,W`/`,P,W`/`,A` open suffixes on
 any channel, `@0:` replace, and the `P` (position) command on open files.
+
+`tests/test_remote.py` runs remote mode with both: `Kim(tty=...)` models the
+TTY lines bit by bit, and kimulator's `SimLink` is the PC's end, so the
+client in `kimdos.remote` talks to the 6502 server at real bit timing while
+the server talks to the drive model. `kimdos.bench.remote_rig` sets that up;
+`kimdos bench --remote` reports remote mode's throughput at each rate. Every
+6502 test runs on jennings.
 
 The drive can be made slower or less forgiving: `latency` delays its view of
 the host's lines, `t_ready`, `t_setup`, `t_valid`, `t_ne` and `t_ack` stretch

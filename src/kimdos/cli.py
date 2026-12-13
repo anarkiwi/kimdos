@@ -8,7 +8,8 @@ from kimulator.iec import Drive
 from kimulator.sim import INPUT, Kim
 
 from . import bench
-from .build import build
+from .build import build, packaged
+from .remote import RemoteError
 
 
 def hexaddr(text):
@@ -58,7 +59,15 @@ def cmd_sim(args, stdin=sys.stdin, stdout=sys.stdout):
 
 
 def cmd_bench(args):
-    """Print cycles per byte, standard and JiffyDOS, and Jiffy timing margins."""
+    """Print cycles per byte, standard and JiffyDOS, and Jiffy timing margins;
+    with --remote, remote mode's bytes a second at each rate instead."""
+    if args.remote:
+        print("| Rate | JiffyDOS | Put, B/s | Get, B/s |\n| --- | --- | --- | --- |")
+        for rate, jiffy, put, get in bench.remote_report(build(args.org)):
+            print(
+                "| %d | %s | %.0f | %.0f |" % (rate, "yes" if jiffy else "no", put, get)
+            )
+        return
     rows, margins = bench.report(build(args.org))
     print("| | Standard | JiffyDOS |\n| --- | --- | --- |")
     for op, std, jif in rows:
@@ -80,6 +89,84 @@ def cmd_board(args):  # pragma: no cover - needs a board on a serial line
     board.close()
 
 
+def image_at(org):
+    """The packaged shell image at org, or one built from this checkout."""
+    try:
+        return packaged(org)
+    except FileNotFoundError:
+        return build(org)
+
+
+def connect(args):  # pragma: no cover - needs a board on a serial line
+    """A Remote on the board at args.port, installing KIMDOS first if asked."""
+    # pylint: disable=import-outside-toplevel
+    from kimtape import Monitor, Port, fastlink
+    from kimtape.bootstrap import Bootstrap
+
+    from .remote import Remote
+
+    if args.install:
+        port = Port(args.port, args.monitor_baud, trace=args.trace)
+        mon = Monitor(port, log=sys.stderr)
+        mon.sync()
+        image = image_at(args.org)
+        if "remote" not in image.labels:
+            raise SystemExit("kimdos: the image at $%04X has no remote mode" % args.org)
+        rates = [r for r in reversed(fastlink.RATES) if r <= args.baud]
+        loader = Bootstrap(mon, rates, handoff=True)
+        mem = dict(zip(range(image.org, image.org + len(image.binary)), image.binary))
+        if not loader.load(mem, go=image["rentry"]) or not loader.rate:
+            raise SystemExit("kimdos: the fast loader did not take the image")
+        rate = loader.rate
+    else:
+        port = Port(args.port, args.baud, trace=args.trace)
+        rate = args.baud
+    remote = Remote(fastlink.Link(port, rate), progress=not args.quiet)
+    try:
+        remote.connect()
+    except RemoteError:
+        remote.link.send(b"R\r")
+        remote.connect()
+    return remote
+
+
+def remote_op(remote, args, out=None):
+    """Carry out one remote subcommand on a connected Remote."""
+    out = sys.stdout if out is None else out
+    op = args.op
+    if op == "ls":
+        for number, text in remote.directory(args.pattern or ""):
+            out.write("%d %s\n" % (number, text.replace("\x12", "")))
+    elif op == "get":
+        data = remote.get(args.name)
+        local = Path(args.file or args.name.lower() + ".prg")
+        local.write_bytes(data)
+        out.write("%s: %d bytes\n" % (local, len(data)))
+    elif op == "put":
+        data = Path(args.file).read_bytes()
+        name = args.name or Path(args.file).stem.upper()
+        remote.put(name, data, replace=args.replace)
+        out.write("%s: %d bytes\n" % (name, len(data)))
+    elif op == "rm":
+        out.write("%d files scratched\n" % remote.delete(args.name))
+    elif op in ("status", "cmd"):
+        code, text = remote.status(args.text if op == "cmd" else "")
+        out.write(text + "\n" if code != 0xFF else "?DEVICE NOT PRESENT\n")
+    elif op == "info":
+        out.write(" ".join("%s=%d" % kv for kv in remote.info().items()) + "\n")
+    elif op == "quit":
+        remote.quit()
+
+
+def cmd_remote(args, opener=connect):
+    """Files on the board's drive through KIMDOS remote mode."""
+    remote = opener(args)
+    try:
+        remote_op(remote, args)
+    except RemoteError as err:
+        raise SystemExit("kimdos: %s" % err) from None
+
+
 def build_parser():
     """Command line parser."""
     parser = argparse.ArgumentParser(prog="kimdos", description=__doc__)
@@ -92,9 +179,13 @@ def build_parser():
     sim.add_argument("--dir", help="host directory of .prg files to serve")
     sim.add_argument("--no-jiffy", action="store_true", help="a drive without JiffyDOS")
     sim.set_defaults(func=cmd_sim)
-    sub.add_parser(
+    bench_parser = sub.add_parser(
         "bench", help="simulated throughput and JiffyDOS timing margins"
-    ).set_defaults(func=cmd_bench)
+    )
+    bench_parser.add_argument(
+        "--remote", action="store_true", help="remote mode's throughput instead"
+    )
+    bench_parser.set_defaults(func=cmd_bench)
     board = sub.add_parser("board", help="run shell commands on a board")
     board.add_argument("--port", required=True)
     board.add_argument("--baud", type=int, default=1200)
@@ -103,7 +194,42 @@ def build_parser():
     board.add_argument("--trace", action="store_true")
     board.add_argument("commands", nargs="*")
     board.set_defaults(func=cmd_board)
+    _remote_parser(sub)
     return parser
+
+
+def _remote_parser(sub):
+    rem = sub.add_parser(
+        "remote", help="files on a board's drive through KIMDOS remote mode"
+    )
+    rem.add_argument("--port", required=True)
+    rem.add_argument(
+        "--baud", type=int, default=38400, help="link rate (9600, 19200, 38400)"
+    )
+    rem.add_argument(
+        "--install",
+        action="store_true",
+        help="load KIMDOS through the monitor with kimtape's fast loader and "
+        "start remote mode, from a reset board",
+    )
+    rem.add_argument("--monitor-baud", type=int, default=1200)
+    rem.add_argument("--trace", action="store_true")
+    rem.add_argument("--quiet", action="store_true", help="no progress bars")
+    ops = rem.add_subparsers(dest="op", required=True)
+    ops.add_parser("ls", help="directory").add_argument("pattern", nargs="?")
+    get = ops.add_parser("get", help="copy a file from the drive")
+    get.add_argument("name")
+    get.add_argument("file", nargs="?", help="local file (default name.prg)")
+    put = ops.add_parser("put", help="copy a file to the drive")
+    put.add_argument("file")
+    put.add_argument("name", nargs="?", help="drive name (default the file's stem)")
+    put.add_argument("--replace", action="store_true", help="save with @0:")
+    ops.add_parser("rm", help="scratch files").add_argument("name")
+    ops.add_parser("status", help="drive status")
+    ops.add_parser("cmd", help="DOS command").add_argument("text")
+    ops.add_parser("info", help="server version, frame size, rate, device")
+    ops.add_parser("quit", help="leave remote mode for the shell")
+    rem.set_defaults(func=cmd_remote)
 
 
 def main(argv=None):

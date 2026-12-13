@@ -3,11 +3,17 @@ BUILD ?= build
 C = src/kimdos/c
 IMAGES = src/kimdos/images
 IMAGE_ORGS = 0400 2000 C000
+# remote mode needs more RAM than $0400-$13FF has
+REMOTE ?= $(if $(filter 0400,$(ORG)),0,1)
+PYTHON ?= python3
+FASTLINK := $(shell $(PYTHON) -m kimtape.fastlink)
 AS = ca65
-AFLAGS = -I asm/include -g
+AFLAGS = -I asm/include -I $(FASTLINK) -g
 LIB = $(BUILD)/kimdos.lib
 LIBSRC = $(wildcard asm/lib/*.s)
-LIBOBJ = $(LIBSRC:asm/lib/%.s=$(BUILD)/lib/%.o)
+LIBOBJ = $(LIBSRC:asm/lib/%.s=$(BUILD)/lib/%.o) $(BUILD)/lib/fastlink.o
+APPOBJ = $(BUILD)/app/shell-r$(REMOTE).o $(BUILD)/app/fastlink.o \
+	$(if $(filter 1,$(REMOTE)),$(BUILD)/app/remote.o)
 
 MOS_IMAGE ?= $(shell sed -n "s/^FROM //p" $(C)/Dockerfile)
 MOS_RUN ?= docker run --rm -u $(shell id -u):$(shell id -g) -v $(CURDIR):$(CURDIR) -w $(CURDIR)
@@ -24,6 +30,19 @@ $(BUILD)/lib/%.o: asm/lib/%.s asm/include/kimdos.inc
 	@mkdir -p $(@D)
 	$(AS) $(AFLAGS) -o $@ $<
 
+$(BUILD)/lib/fastlink.o: $(FASTLINK)/fastlink.s $(FASTLINK)/fastlink.inc
+	@mkdir -p $(@D)
+	$(AS) $(AFLAGS) -o $@ $<
+
+# the image's copy keeps its timed loops in FLCODE, after the jump table
+$(BUILD)/app/fastlink.o: $(FASTLINK)/fastlink.s $(FASTLINK)/fastlink.inc
+	@mkdir -p $(@D)
+	$(AS) $(AFLAGS) -D FL_OWNSEG=1 -o $@ $<
+
+$(BUILD)/app/shell-r$(REMOTE).o: asm/app/shell.s asm/include/kimdos.inc
+	@mkdir -p $(@D)
+	$(AS) $(AFLAGS) -D REMOTE=$(REMOTE) -o $@ $<
+
 $(LIB): $(LIBOBJ)
 	rm -f $@
 	ar65 a $@ $^
@@ -32,9 +51,9 @@ $(BUILD)/app/%.o: asm/app/%.s asm/include/kimdos.inc
 	@mkdir -p $(@D)
 	$(AS) $(AFLAGS) -o $@ $<
 
-$(BUILD)/kimdos-$(ORG).bin: $(BUILD)/app/shell.o $(LIB) asm/cfg/ram.cfg
+$(BUILD)/kimdos-$(ORG).bin: $(APPOBJ) $(LIB) asm/cfg/ram.cfg
 	ld65 -C asm/cfg/ram.cfg -D __ORG__=0x$(ORG) -Ln $(@:.bin=.lbl) \
-		-m $(@:.bin=.map) -o $@ $(BUILD)/app/shell.o $(LIB)
+		-m $(@:.bin=.map) -o $@ $(APPOBJ) $(LIB)
 
 $(BUILD)/kimdos-$(ORG).ptp: $(BUILD)/kimdos-$(ORG).bin
 	kimtape convert $< --at $(ORG) -o $@
