@@ -47,13 +47,15 @@ column further from its own edge.
 | E-6 | NMI | flying lead |
 | E-7 | RST | flying lead |
 
-A-K, A-L and A-M (decode enable, 8K7 select) are left unconnected. On the
-PAL-II, RST has a 3K3 pull-up (R1) and is pulled low only by the LM556's
-open-collector DIS output, its Q outputs being unused; NMI has a 3K3 pull-up
-(R5) and is pulled low by the other DIS output and the 74LS38 single-step
-gate. Both are wired-OR lines, so the board pulls them low with
+A-K, A-L and A-M (decode enable, 8K7 select) are left unconnected. From the
+PAL-II netlist (`tools/pdfnet.py`, [pdfnet.md](pdfnet.md)): RESET (E-7) is
+U1.40, U2.34, U3.34, the 3K3 pull-up R1 and the LM556 DIS output U13.13, the
+556's Q outputs being unused; NMI (E-6) is U1.6, the 3K3 pull-up R4, the
+other DIS output U13.1 and the SST switch SW3, which joins it to the 74LS38
+single-step gate. Both are wired-OR lines, so the board pulls them low with
 open-collector outputs and fights no driver. The 556 is triggered only by the
-RS and ST keys: the PAL-II has no power-on reset.
+RS and ST keys: the PAL-II has no power-on reset. A-T drives both inputs of a
+74LS00 gate (U24.4/5) and A-U is a 74LS00 totem-pole output (U24.8).
 
 ## uIEC/SD 3.2 header
 
