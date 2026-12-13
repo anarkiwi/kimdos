@@ -75,3 +75,4 @@ kimdos board --port /dev/ttyUSB0 --install '$' '@'
 - [docs/clibrary.md](docs/clibrary.md) — the llvm-mos C library and KIM-1 platform
 - [docs/protocol.md](docs/protocol.md) — the bus protocol as implemented
 - [docs/development.md](docs/development.md) — tests, the simulator, releases
+- [docs/pdfnet.md](docs/pdfnet.md) — netlists from KiCad schematic PDFs (the PAL-II's)

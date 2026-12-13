@@ -24,7 +24,16 @@ Homepage = "https://github.com/anarkiwi/kimdos"
 kimdos = "kimdos.cli:main"
 
 [project.optional-dependencies]
-dev = ["black", "pylint", "pytest", "pytest-cov", "pytest-xdist"]
+dev = [
+    "black",
+    "numpy",
+    "pylint",
+    "pymupdf",
+    "pysayme",
+    "pytest",
+    "pytest-cov",
+    "pytest-xdist",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -33,8 +42,9 @@ where = ["src"]
 kimdos = ["c/Dockerfile", "c/include/*.h", "c/src/*", "c/kim1/*", "images/*"]
 
 [tool.pytest.ini_options]
-addopts = "-n auto --cov=kimdos --cov-report=term-missing --cov-fail-under=85"
+addopts = "-n auto --cov=kimdos --cov=pdfnet --cov-report=term-missing --cov-fail-under=85"
 testpaths = ["tests"]
+pythonpath = ["tools", "tests"]
 
 [tool.coverage.run]
 # needs a board on a serial line
@@ -45,7 +55,7 @@ line-length = 88
 target-version = ["py312"]
 
 [tool.pylint.main]
-source-roots = ["src"]
+source-roots = ["src", "tools", "tests"]
 
 [tool.pylint.format]
 max-line-length = 88
