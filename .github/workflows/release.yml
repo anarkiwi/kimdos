@@ -31,7 +31,7 @@ jobs:
       gitrev: ${{ needs.version.outputs.tag }}
 
   adapter:
-    needs: [version, hw]
+    needs: [version, hw, build]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -127,7 +127,7 @@ jobs:
           path: dist/
 
   publish:
-    needs: build
+    needs: [build, hw]
     if: github.event_name == 'release'
     runs-on: ubuntu-latest
     environment:
