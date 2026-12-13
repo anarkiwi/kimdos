@@ -227,25 +227,9 @@ def test_iec_reset_does_not_reset_pal():
     assert states == (False, False, True)
 
 
-def run_decode(steps, dt=2e-4):
-    """IEC RESET voltages over (seconds, dtr, rts, vio) steps after settling."""
-    w = aw.World()
-    for _ in range(50):
-        w.c.step(1e-3)
-    src = w.module_sources
-    trace = []
-    for seconds, dtr, rts, vio in steps:
-        w.c.drive(src["3V3"], vio)
-        w.c.drive(src["dtr"], vio * dtr)
-        w.c.drive(src["rts"], vio * rts)
-        for _ in range(int(round(seconds / dt))):
-            trace.append(w.c.step(dt)["IEC_RESET"])
-    return trace
-
-
 @pytest.mark.parametrize("glitch", [0.002, 0.02])
 def test_one_hot_glitch_ignored(glitch):
-    trace = run_decode(
+    trace = aw.decode_trace(
         [(glitch, 0, 1, aw.V3), (0.05, 0, 0, aw.V3), (0.05, 1, 1, aw.V3)]
     )
     assert min(trace) > RELEASED
@@ -253,7 +237,7 @@ def test_one_hot_glitch_ignored(glitch):
 
 def test_drive_reset_pulse():
     dt = 2e-4
-    trace = run_decode([(0.1, 0, 1, aw.V3), (0.1, 1, 1, aw.V3)], dt)
+    trace = aw.decode_trace([(0.1, 0, 1, aw.V3), (0.1, 1, 1, aw.V3)], dt)
     low = [k for k, volts in enumerate(trace) if volts < netsim.TTL_VIL]
     assert low and 0.02 < low[0] * dt < 0.05
     assert 0.1 < low[-1] * dt < 0.13
@@ -264,7 +248,7 @@ def test_module_plug_in_does_not_reset_drive():
     steps = [(0.05, 0, 0, 0.0)]
     steps += [(1e-4, 1, 1, aw.V3 * k / 10) for k in range(1, 11)]
     steps += [(0.1, 1, 1, aw.V3)]
-    trace = run_decode(steps, 1e-4)
+    trace = aw.decode_trace(steps, 1e-4)
     assert min(trace) > RELEASED
 
 

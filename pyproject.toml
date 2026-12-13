@@ -12,6 +12,7 @@ requires-python = ">=3.12"
 authors = [{ name = "anarkiwi" }]
 keywords = ["kim-1", "6502", "iec", "1541", "sd2iec", "pal-ii", "retrocomputing"]
 dependencies = [
+    "gpiod>=2.2",
     "kimtape>=0.3.0",
     "kimulator>=0.3.0",
     "tqdm",

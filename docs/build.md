@@ -134,31 +134,25 @@ uIEC fitted and all jumpers off.
 | 2 | Plug in the USB charger and switch SW1 on | D2 lights; A-A (J1 pad 2) to A-1 (J1 pad 1) is 4.95-5.05 V; U1 socket pin 14 is 5 V and pin 7 is 0 V |
 | 3 | Switch off, fit U1, switch on | 7406 inputs float high with the PAL-II absent, so ATN, CLK and DATA (J2) read 0.1-0.4 V; IEC RESET reads about 5 V |
 | 4 | Fit the CP2102N Friend in J4/J8 and plug its USB-C into the host | J8 pin 2 is 3.3 V. `gpioinfo -c gpiochipN` (N from `ls /sys/bus/usb-serial/devices/ttyUSB0/../..`, or the newest gpiochip) lists 4 lines, with lines 2 and 3 usable inputs |
-| 5 | DTR alone for 100 ms (command below) | IEC RESET (J2 RESET pin) goes low about 30 ms after DTR asserts and returns about 10 ms after it releases |
+| 5 | `kimdos remote --port /dev/kimdos drive-reset` (DTR without RTS for 100 ms) | IEC RESET (J2 RESET pin) goes low about 30 ms after DTR asserts and returns about 10 ms after it releases |
 | 6 | Switch off; mate with the PAL-II on its standoffs; fit the flying lead; switch on | A-A is 4.85 V or more with the PAL-II running, measured at the PAL-II's own +5 V |
-| 7 | `gpioset -c gpiochipN -d open-drain -t 100ms,0 2=0` | E-7 (RST) low for 100 ms, and the PAL-II resets |
-| 8 | `gpioset -c gpiochipN -d open-drain -t 100ms,0 3=0` | E-6 (NMI) low for 100 ms, and the PAL-II stops to the monitor |
+| 7 | `kimdos remote --port /dev/kimdos reset` (GPIO2 low for 50 ms) | E-7 (RST) low for 50 ms, and the PAL-II resets |
+| 8 | `kimdos remote --port /dev/kimdos nmi` (GPIO3 low for 50 ms) | E-6 (NMI) low for 50 ms, and the PAL-II stops to the monitor |
 | 9 | Fit JP1; open the port at 1200 baud 8N1, `stty -F /dev/kimdos 1200 clocal -crtscts`, in a terminal; press RS then RUBOUT on the PAL-II | the KIM monitor prompt |
 | 10 | USB power under load: switch off, fit the uIEC in J2 and JP4; switch on | A-A still 4.85 V or more; uIEC LEDs come on; F1 cool |
 | 11 | `kimdos remote --port /dev/kimdos --install status` | the drive's status (`00, OK,00,00`), after the KIMDOS load |
 
-The DTR-only pulse for step 5:
+Each command prints what it pulsed, or why it could not: no gpiochip on
+the port's USB device, or a refused line request (see
+[Host setup](#host-setup-linux) for the permissions and
+[CP2102N GPIO configuration](#cp2102n-gpio-configuration)). The gpiochip is
+found from the port, so `/dev/kimdos` or `/dev/ttyUSBn` both work. Opening
+the port sets DTR and RTS together, which does nothing; `drive-reset` changes
+both lines in one `TIOCMSET` each time, so DTR is alone only for the pulse.
 
-```sh
-python3 -c 'import serial, time
-s = serial.Serial("/dev/kimdos", 1200)
-s.rts = False
-s.dtr = True
-time.sleep(0.1)
-s.dtr = False'
-```
-
-Opening the port sets DTR and RTS together, which does nothing. The RC
-filter ignores the brief one-hot state between the two writes.
-
-No software drives GPIO2, GPIO3 or the DTR-only reset yet. `kimdos remote`
-and `kimdos board` still ask for RS to be pressed. The commands above are
-the only way to use them until the client learns them.
+`kimdos remote --install` and `kimdos board --install` reset the PAL-II this
+way before loading, and ask for RS only if that fails or the monitor does
+not answer ([remote.md](remote.md#from-the-pc)).
 
 ### Power supply
 
@@ -237,7 +231,8 @@ check with `gpioinfo` (bring-up step 4). If they are not:
   3.3 V reaches the PAL-II through the DSR, CTS and RI pull-ups and
   inverters. This is under 1 mA, at about 1 V.
 - **No power-on reset.** The board has none; the PAL-II's own reset
-  circuit is all there is. Press RS, or pulse GPIO2, if it starts badly.
+  circuit is all there is. Press RS, or run
+  `kimdos remote --port /dev/kimdos reset`, if it starts badly.
 - **Never add a second 5 V source.** J5 is the only supply; the PAL-II's own
   supply input must be left unconnected.
 - **uIEC on one header row.** The uIEC stands in J2 on a single 1x13 row
