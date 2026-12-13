@@ -9,7 +9,7 @@ the `$0400` image leaves it out to fit below `$1400`.
 ## From the PC
 
 ```sh
-kimdos remote --port /dev/ttyUSB0 --install ls        # from a reset board
+kimdos remote --port /dev/ttyUSB0 --install ls        # resets the board first
 kimdos remote --port /dev/ttyUSB0 get GAME game.prg
 kimdos remote --port /dev/ttyUSB0 put game.prg GAME --replace
 kimdos remote --port /dev/ttyUSB0 rm GAME
@@ -17,16 +17,31 @@ kimdos remote --port /dev/ttyUSB0 status
 kimdos remote --port /dev/ttyUSB0 cmd "R0:NEW=OLD"
 kimdos remote --port /dev/ttyUSB0 info
 kimdos remote --port /dev/ttyUSB0 quit                # back to the shell
+kimdos remote --port /dev/ttyUSB0 reset               # pulse the KIM-1's RST
+kimdos remote --port /dev/ttyUSB0 nmi                 # pulse its NMI
+kimdos remote --port /dev/ttyUSB0 drive-reset         # reset the drive
 ```
 
-`--install` syncs with the monitor at `--monitor-baud` (1200; press RS
-first), loads the image with kimtape's XMODEM loader at `--baud` (38400) or
+`--install` resets the KIM-1 through the adapter, checks that the monitor
+answers at `--monitor-baud` (1200), loads the image with kimtape's XMODEM loader at `--baud` (38400) or
 the fastest slower rate that works, and starts it at `ORG+81` with the
 loader's handoff, so remote mode starts at that rate. Without it the board
 must already be in remote mode at `--baud`, or at the shell prompt at that
 rate, where the client types `R` itself. Files are PRG files, read and
 written whole with their load address first, as `L` and `S` see them.
 Transfers show a progress bar with the rate; `--quiet` turns it off.
+
+On the PAL-II adapter ([pcb.md](pcb.md#serial-control)) the client resets
+the KIM-1 by pulling the CP2102N's GPIO2 low for 50 ms, on the gpiochip it
+finds under the serial port's USB device in sysfs. Without one (a CH340
+prototype, or a CP2102N whose GPIOs are not configured as GPIOs), if the
+request is refused, or if the monitor does not answer after the pulse, it
+prints `Press RS on the KIM-1, then Enter` and waits; `--no-auto-reset`
+goes straight to that prompt. `reset`, `nmi` and `drive-reset` pulse RST
+(GPIO2), NMI (GPIO3) and the drive's IEC RESET (DTR without RTS, 100 ms)
+on their own and print what they did or why they could not.
+[build.md](build.md#host-setup-linux) covers the CP2102N GPIO configuration
+and the udev rule that gives the gpiochip to the `dialout` group.
 
 As a library:
 

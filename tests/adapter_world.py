@@ -305,3 +305,20 @@ class NetlistWiring(Wiring):
     def read(self, pins, lines):
         """Port A read with the drives pulling the lines that are low."""
         return port_eval(pins & 0xFF, ~lines & (ATN | CLK | DATA))[1]
+
+
+def decode_trace(steps, dt=2e-4):
+    """IEC RESET voltages over (seconds, dtr, rts, vio) steps after settling;
+    dtr and rts are pin levels, low asserted."""
+    w = World()
+    for _ in range(50):
+        w.c.step(1e-3)
+    src = w.module_sources
+    trace = []
+    for seconds, dtr, rts, vio in steps:
+        w.c.drive(src["3V3"], vio)
+        w.c.drive(src["dtr"], vio * dtr)
+        w.c.drive(src["rts"], vio * rts)
+        for _ in range(int(round(seconds / dt))):
+            trace.append(w.c.step(dt)["IEC_RESET"])
+    return trace

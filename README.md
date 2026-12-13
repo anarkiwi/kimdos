@@ -68,7 +68,7 @@ for a tape save and run `ORG+6` to save.
 Files between a PC and the drive, over the TTY line at up to 38400 baud:
 
 ```sh
-kimdos remote --port /dev/ttyUSB0 --install put game.prg   # from a reset board
+kimdos remote --port /dev/ttyUSB0 --install put game.prg   # resets the board first
 kimdos remote --port /dev/ttyUSB0 ls
 kimdos remote --port /dev/ttyUSB0 get GAME
 ```

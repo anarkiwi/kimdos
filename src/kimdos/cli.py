@@ -7,7 +7,7 @@ from pathlib import Path
 from kimulator.iec import Drive
 from kimulator.sim import INPUT, Kim
 
-from . import bench
+from . import bench, kimreset
 from .build import build, packaged
 from .remote import RemoteError
 
@@ -83,6 +83,7 @@ def cmd_board(args):  # pragma: no cover - needs a board on a serial line
 
     board = Board(args.port, args.baud, trace=args.trace)
     if args.install:
+        reach_monitor(args, lambda: board.mon.await_monitor(MONITOR_WAIT))
         board.install(build(args.org).ptp.read_bytes(), args.org)
     for line in args.commands:
         print(">%s\n%s" % (line, board.command(line, args.timeout)))
@@ -97,6 +98,18 @@ def image_at(org):
         return build(org)
 
 
+MONITOR_WAIT = 2.0
+CONTROL_OPS = ("reset", "nmi", "drive-reset")
+
+
+def reach_monitor(args, at_monitor, prompt=kimreset.ask):
+    """Put the KIM-1 at its monitor for --install: reset it through the adapter,
+    unless --no-auto-reset, and ask for RS if that cannot be done or checked."""
+    return kimreset.to_monitor(
+        args.port, at_monitor, auto=not args.no_auto_reset, prompt=prompt
+    )
+
+
 def connect(args):  # pragma: no cover - needs a board on a serial line
     """A Remote on the board at args.port, installing KIMDOS first if asked."""
     # pylint: disable=import-outside-toplevel
@@ -108,6 +121,7 @@ def connect(args):  # pragma: no cover - needs a board on a serial line
     if args.install:
         port = Port(args.port, args.monitor_baud, trace=args.trace)
         mon = Monitor(port, log=sys.stderr)
+        reach_monitor(args, lambda: mon.await_monitor(MONITOR_WAIT))
         mon.sync()
         image = image_at(args.org)
         if "remote" not in image.labels:
@@ -158,8 +172,36 @@ def remote_op(remote, args, out=None):
         remote.quit()
 
 
+def control_op(args, out=None, lines=kimreset.port_lines):
+    """Pulse the KIM-1's RST or NMI, or reset the drive, through the adapter."""
+    out = sys.stdout if out is None else out
+    try:
+        if args.op == "drive-reset":
+            with lines(args.port, args.monitor_baud) as modem:
+                kimreset.reset_drive(modem)
+            out.write(
+                "drive reset: DTR without RTS for %d ms on %s\n"
+                % (kimreset.DRIVE_PULSE * 1000, args.port)
+            )
+            return
+        pulse, name, line = {
+            "reset": (kimreset.reset_kim, "RST", kimreset.RST_LINE),
+            "nmi": (kimreset.nmi_kim, "NMI", kimreset.NMI_LINE),
+        }[args.op]
+        chip = pulse(args.port)
+        out.write(
+            "KIM-1 %s: %s line %d low for %d ms\n"
+            % (name, chip, line, kimreset.PULSE * 1000)
+        )
+    except kimreset.ResetUnavailable as err:
+        raise SystemExit("kimdos: cannot %s: %s" % (args.op, err)) from None
+
+
 def cmd_remote(args, opener=connect):
     """Files on the board's drive through KIMDOS remote mode."""
+    if args.op in CONTROL_OPS:
+        control_op(args)
+        return
     remote = opener(args)
     try:
         remote_op(remote, args)
@@ -190,12 +232,21 @@ def build_parser():
     board.add_argument("--port", required=True)
     board.add_argument("--baud", type=int, default=1200)
     board.add_argument("--install", action="store_true", help="load the image first")
+    _no_auto_reset(board)
     board.add_argument("--timeout", type=float, default=120)
     board.add_argument("--trace", action="store_true")
     board.add_argument("commands", nargs="*")
     board.set_defaults(func=cmd_board)
     _remote_parser(sub)
     return parser
+
+
+def _no_auto_reset(parser):
+    parser.add_argument(
+        "--no-auto-reset",
+        action="store_true",
+        help="with --install, ask for RS instead of resetting through the adapter",
+    )
 
 
 def _remote_parser(sub):
@@ -209,9 +260,10 @@ def _remote_parser(sub):
     rem.add_argument(
         "--install",
         action="store_true",
-        help="load KIMDOS through the monitor with kimtape's fast loader and "
-        "start remote mode, from a reset board",
+        help="reset the board, load KIMDOS through the monitor with kimtape's "
+        "fast loader and start remote mode",
     )
+    _no_auto_reset(rem)
     rem.add_argument("--monitor-baud", type=int, default=1200)
     rem.add_argument("--trace", action="store_true")
     rem.add_argument("--quiet", action="store_true", help="no progress bars")
@@ -229,6 +281,9 @@ def _remote_parser(sub):
     ops.add_parser("cmd", help="DOS command").add_argument("text")
     ops.add_parser("info", help="server version, frame size, rate, device")
     ops.add_parser("quit", help="leave remote mode for the shell")
+    ops.add_parser("reset", help="reset the KIM-1 through the adapter (GPIO2)")
+    ops.add_parser("nmi", help="NMI the KIM-1 through the adapter (GPIO3)")
+    ops.add_parser("drive-reset", help="reset the drive through the adapter (DTR)")
     rem.set_defaults(func=cmd_remote)
 
 
