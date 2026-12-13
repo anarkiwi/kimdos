@@ -383,9 +383,13 @@ def test_bom_matches_netlist():
 def test_through_hole_only():
     (root,) = kinet.parse(aw.BOARD.read_text(encoding="utf-8"))
     footprints = kinet.find(root, "footprint")
-    assert len(footprints) == len(aw.netlist().components)
+    parts = [fp for fp in footprints if "board_only" not in kinet.find(fp, "attr")[0]]
+    assert len(parts) == len(aw.netlist().components)
     for fp in footprints:
-        assert kinet.find(fp, "attr")[0][1] == "through_hole", fp[1]
+        if fp not in parts:
+            assert fp[1].startswith("MountingHole:"), fp[1]
+        else:
+            assert kinet.find(fp, "attr")[0][1] == "through_hole", fp[1]
         for pad in kinet.find(fp, "pad"):
             assert pad[2] in ("thru_hole", "np_thru_hole"), (fp[1], pad[1])
 

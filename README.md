@@ -84,7 +84,7 @@ kimdos board --port /dev/ttyUSB0 --install '$' '@'
 ## Documentation
 
 - [docs/hardware.md](docs/hardware.md) — the adapter and its wiring
-- [docs/pcb.md](docs/pcb.md) — scope of a PAL-II adapter PCB with uIEC/SD, serial and reset
+- [docs/pcb.md](docs/pcb.md) — the PAL-II adapter PCB with uIEC/SD, serial and reset: scope and layout
 - [docs/adapter.md](docs/adapter.md) — its schematic as code (`hw/`), BOM, board rules and checks
 - [docs/library.md](docs/library.md) — linking the library into a program, the API
 - [docs/clibrary.md](docs/clibrary.md) — the llvm-mos C library and KIM-1 platform

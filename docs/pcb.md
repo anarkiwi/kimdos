@@ -1,6 +1,7 @@
-# Adapter PCB (scope)
+# Adapter PCB
 
-The schematic, BOM, board rules and checks are in [adapter.md](adapter.md).
+The schematic, BOM, board rules and checks are in [adapter.md](adapter.md);
+the layout is under [Layout](#layout).
 
 A through-hole board for the PAL-II that carries the IEC adapter described in
 [hardware.md](hardware.md), a uIEC/SD 3.2, a USB serial module for the TTY,
@@ -220,11 +221,119 @@ and the drive is not reset then.
   pinout. The three spare gates have their inputs grounded.
 - **uIEC debug.** Header pins 11 and 12 go to a 1x3 header with GND.
 - **DIN-6 socket.** Cliff FM6726 (screened, 240 degree, right angle); its
-  footprint is in `hw/kicad/kimdos.pretty`, from Cliff's drawing, with the
-  screen tabs on GND. Pin 1 is top right looking into the socket, 2 to 5
-  clockwise, 6 in the centre.
+  footprint is in `hw/kicad/kimdos.pretty`, with the screen tabs on GND.
+  See [DIN-6 pinout](#din-6-pinout).
 - **PA6 and PA7.** Made outputs and written low, they would fight the 1K
   pull-ups and leave CLK or DATA between levels; KIMDOS never does.
+
+## DIN-6 pinout
+
+From the Cliff screened DIN datasheet
+([screeneddins.pdf](https://www.cliffuk.co.uk/products/dins/screeneddins.pdf),
+page 1). Its PC layout is a bottom view with the front face on the left:
+contact columns 12.50, 15.00 and 17.50 mm from the face, 1.5 mm drills,
+screen tabs 2.5-3.0 mm from the face and 5.00 mm apart. The footprint is the
+top view, the drawing mirrored about the centre line. Facing the socket, IEC
+pin 1 is on the viewer's right, as on Pi1541io, pal1gadgets and
+XUM1541-Pro-Micro boards; the silkscreen marks pin 1 beside its pad.
+
+| IEC pin | Signal | Cliff contact | From face | Looking into the socket |
+| --- | --- | --- | --- | --- |
+| 1 | SRQ (not connected) | 6 | 17.5 mm | upper right |
+| 2 | GND | 4 | 15.0 mm | lower right |
+| 3 | ATN | 2 | 12.5 mm | bottom |
+| 4 | CLK | 5 | 15.0 mm | lower left |
+| 5 | DATA | 7 | 17.5 mm | upper left |
+| 6 | RESET | 8 | 17.5 mm | centre |
+
+`test_din_footprint_matches_cliff_drawing` holds the datasheet coordinates
+and this map, mirrors them and compares the footprint's pads.
+
+## Layout
+
+`hw/kicad/kimdos-adapter.kicad_pcb`: 100.0 x 96.0 mm, 3 mm corner radius,
+2 layers, FR-4 1.6 mm, 1 oz, GND poured on both layers and stitched with
+1.0/0.5 mm vias on a 5.08 mm grid. Board coordinates below are mm from the
+top-left corner, y down; "mated" coordinates are the PAL-II's.
+
+Renders, plots, the mated drawing and Gerbers are CI artifacts
+(`hw/build/pcb/`, [adapter.md](adapter.md#building)), not committed.
+
+### Mating
+
+The adapter lies coplanar to the left of the PAL-II, its right edge facing
+the PAL-II's left edge.
+
+| | |
+| --- | --- |
+| Header | Sullins PBC36DBAN cut to 2x22, right angle, 5.84 mm (0.230") mating posts; KiCad `PinHeader_2x22_P2.54mm_Horizontal` at rotation 0 |
+| Header position | pad 1 at board (93.42, 39.0); the plastic body ends 0.66 mm inside the right edge and the posts overhang it |
+| Rows | pad 2k-1 (numbered row k) in the column further from the adapter's edge, pad 2k (letter) nearer: the mirror of the PAL-II socket |
+| PAL-II socket | opening face at mated x 82.425 (the KiCad socket body, 3.875 mm off the PAL-II edge) |
+| Insertion | header body butts the socket face: posts 5.84 mm in; Samtec's SSW receptacle range is 3.68-6.35 mm |
+| Board gap | 3.875 mm between the adapter's right edge and the PAL-II's left edge |
+| Adapter in mated coordinates | x -17.575 to 82.425, y 136.0 to 232.0 |
+| J1 Expansion socket | its courtyard ends at mated y 89.5; the adapter starts 46.5 mm below it |
+| Mounting | four M3 (3.2 mm) plated holes on GND, 4 mm in from the corners except (86, 92), moved off the header |
+| Standoffs | the same length as the PAL-II's own, so both 1.6 mm boards stand at one height and the header is straight; measure the socket's lower row height on the PAL-II before ordering |
+| Flying lead | J6 at board (86, 4), top right; 94 mm in a straight line to E-6/E-7, so a 120 mm lead |
+
+`hw/build/pcb/kimdos-adapter-mated.svg` (`tools/mate.py`) draws both
+boards, the sockets and the lead. Samtec's TSW header has a "-NA" option for
+the same coplanar mating with its SSW-RA socket, if the Sullins posts do not
+seat.
+
+### Placement
+
+- **Left edge, facing out:** barrel jack J5 (top), the CP2102N Friend's
+  USB-C (J8/J4 put the module's USB end on the edge), the DIN-6 J3
+  (bottom). The switch SW1 is top-actuated, beside the jack.
+- **Top band:** power LED, polyfuse, 1N5822 and the 470 uF, next to the
+  jack; J6 at the top right towards the Expansion connector.
+- **Middle:** the module interface stages (input Schottkys, DCD, the RTS/DTR
+  decode and its filter) east of the module, the IO2/IO3 stages south of it,
+  the TXD stage by the TTY rows of the header.
+- **Bottom:** the 7406 in a DIP-14 socket with its 100 nF beside it, the
+  four 1K pull-ups, the RST-to-IEC jumper and Schottky, and the uIEC/SD
+  header J2 along the bottom edge with its debug header J7. The uIEC stands
+  vertically in J2; its envelope is on F.Fab and nothing tall is above it.
+- **Jumpers:** JP1 (TTY), JP2 (PA0>DSR), JP3 (PA1>CTS) beside the header
+  rows they join, labelled with their function.
+- **Silkscreen:** connector names, header row ends 1/A and 22/Z, PAL-II
+  APPLICATION, jumper functions, NMI/RST and E-6/E-7 at J6, the DIN pin 1,
+  the jack polarity, the module outline, board name and revision.
+
+### Routing
+
+Freerouting 2.6.0 in the hw image, headless: `pcb.py` places every footprint
+and writes the rules, KiCad exports Specctra DSN, Freerouting routes it, the
+session is imported back, then `pcb.py finish` fills the GND zones, adds
+stitching vias where both pours are solid and refills. Power nets (VIN,
+VIN_SW, +5V, GND) are 1.0 mm tracks, signals 0.25 mm, both with 0.2 mm
+clearance. The result: 332 track segments, 2309 mm of track and 108 vias
+including stitching. Tracks to the header's letter column pass between the
+numbered pads; there is no other way in.
+
+Freerouting is not reproducible run to run, so the routed board is
+committed and CI checks it rather than routing again.
+
+### Regenerating
+
+```sh
+docker run --rm -u $(id -u):$(id -g) -v $PWD:/work kimdos-hw make layout
+```
+
+places, routes and finishes into the committed board. After editing
+`PLACE`, the texts or the rules in `hw/pcb.py`, run it and commit the board;
+`make board` fails if a footprint is not where `PLACE` says. `hw/preview.sh`
+builds the placed, unrouted board and prints its DRC counts, for trying
+placements.
+
+### Status
+
+`kicad-cli pcb drc --schematic-parity --severity-all`: 0 violations, 0
+unconnected, 0 parity issues. `lib_footprint_mismatch` is ignored because
+the header's silkscreen is trimmed at the board edge.
 
 ## Verification against kimulator
 
@@ -234,12 +343,16 @@ bytes through A-T/A-U and the PAL-II echo with kimulator's bit-level TTY.
 
 ## To check on hardware
 
+- The PAL-II socket's lower row height above its board and the standoff
+  length that keeps the header straight.
+- The uIEC/SD 3.2 in J2: which way it faces, that the SD slot is reachable
+  and its LEDs visible over the board.
+- The jack's opening and the switch's button against the board edge.
+
 - `gpioinfo` on a CP2102N Friend lists GPIO2 and GPIO3 as usable, i.e.
   Adafruit's configuration leaves them as GPIO with reset latch 1 (their
   guide describes them as GPIO).
 - Total current of the PAL-II and the uIEC against the 1.0 A polyfuse hold
   current and the 1 A switch.
-- The DIN-6 footprint and pin numbering against a Cliff FM6726, and against
-  a 1541 cable, before ordering boards.
 - The CP2102N Friend's TXD, RTS and DTR are push-pull (the evaluator assumes
   so; the decode needs RTS to source base current).

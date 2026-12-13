@@ -43,8 +43,9 @@ def test_differences_and_cli(tmp_path, capsys):
     c = tmp_path / "c.net"
     c.write_text(NET.replace('(value "10k")', '(value "4k7")'))
     assert kinet.differences(kinet.read(a), kinet.read(c)) == [
-        "R1: Component(value='10k', footprint='R:R', lib='Device', part='R') != "
-        "Component(value='4k7', footprint='R:R', lib='Device', part='R')"
+        "R1: Component(value='10k', footprint='R:R', lib='Device', part='R', "
+        "path='/') != "
+        "Component(value='4k7', footprint='R:R', lib='Device', part='R', path='/')"
     ]
 
 

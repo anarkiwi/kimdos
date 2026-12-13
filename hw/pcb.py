@@ -1,11 +1,15 @@
-"""Board for layout: footprints from the netlist and PCBWay design rules.
+"""Adapter board: footprints from the netlist, placement, outline, rules, routing.
 
-Run in the hw Docker image (KiCad's pcbnew module); ``make -C hw pcb``. The
-rules are PCBWay's standard 2-layer FR-4 service, see docs/adapter.md.
+Run in the hw Docker image (KiCad's pcbnew module); see docs/adapter.md.
+Coordinates are mm from the board's top left corner, x right, y down;
+rotations are KiCad's, counter-clockwise in degrees.
 """
 
 import argparse
 import json
+import math
+import sys
+import tempfile
 from pathlib import Path
 
 import kinet
@@ -30,28 +34,162 @@ RULES = {
     "m_SolderMaskExpansion": MM(0.05),
 }
 NETCLASS = {"Clearance": 0.2, "TrackWidth": 0.25, "ViaDiameter": 0.8, "ViaDrill": 0.4}
-POWER = {"Clearance": 0.3, "TrackWidth": 1.0, "ViaDiameter": 1.0, "ViaDrill": 0.5}
+POWER = {"Clearance": 0.2, "TrackWidth": 1.0, "ViaDiameter": 1.0, "ViaDrill": 0.5}
 POWER_NETS = ("VIN", "VIN_SW", "+5V", "GND")
 THICKNESS = 1.6
 # Sheets carry schematizer's copies of the library symbols, which KiCad flags.
 ERC_IGNORE = ("lib_symbol_mismatch",)
-PITCH = 25.0
+# trim_silk edits J1's silkscreen, so it differs from the library's copy.
+DRC_IGNORE = ("lib_footprint_mismatch",)
+
+# Board outline and where it sits on the drawing sheet.
+ORIGIN = (40.0, 40.0)
+WIDTH, HEIGHT, CORNER = 100.0, 96.0, 3.0
+HOLE_FP = ("MountingHole", "MountingHole_3.2mm_M3_Pad_Via")
+HOLES = ((4.0, 4.0), (4.0, 92.0), (86.0, 92.0), (96.0, 4.0))
+ROW = 2.54
+# Interface stage: R(n), R(n+1), R(n+2), R(n+3) stacked, Q(n) and Q(n+1) beside.
+STAGE_R = ((0, 0), (0, 3.81), (0, 7.62), (0, 11.43))
+STAGE_Q = ((13.5, 1.5), (13.5, 9.5))
 
 
-def place(board):
-    """Spread footprints on a grid so none overlap before layout."""
-    fps = sorted(board.GetFootprints(), key=lambda f: f.GetReference())
-    cols = 8
-    for i, fp in enumerate(fps):
-        x, y = 20 + PITCH * (i % cols), 20 + PITCH * (i // cols)
-        fp.SetPosition(pcbnew.VECTOR2I(MM(x), MM(y)))
+def stage(n, x, y):
+    """Places of interface stage n with its first resistor at x, y."""
+    out = {f"R{n + i}": (x + dx, y + dy, 0) for i, (dx, dy) in enumerate(STAGE_R)}
+    out.update({f"Q{n + i}": (x + dx, y + dy, 0) for i, (dx, dy) in enumerate(STAGE_Q)})
+    return out
 
 
-def rules(board):
-    """Apply the fabrication limits and net classes."""
+# Footprint origin (x, y) and rotation of every part.
+PLACE = {
+    "J1": (93.42, 39.0, 0),
+    "J5": (12.6, 14.5, 270),
+    "SW1": (16.0, 4.5, 0),
+    "D2": (31.5, 3.5, 0),
+    "R1": (47.0, 3.5, 180),
+    "F1": (32.0, 10.5, 0),
+    "D1": (42.0, 11.0, 0),
+    "C1": (62.0, 6.0, 0),
+    "J6": (86.0, 4.0, 90),
+    "J8": (5.08, 40.0, 90),
+    "J4": (22.86, 27.3, 270),
+    "J3": (0.5, 84.0, 0),
+    "J2": (24.0, 92.0, 90),
+    "J7": (59.0, 92.0, 90),
+    "U1": (34.0, 64.0, 0),
+    "C2": (45.0, 60.6, 0),
+    "R2": (47.0, 64.0, 0),
+    "R3": (47.0, 67.81, 0),
+    "R4": (47.0, 71.62, 0),
+    "R5": (47.0, 75.43, 0),
+    "JP4": (60.0, 84.0, 90),
+    "D7": (74.16, 84.0, 180),
+    "JP1": (87.0, 83.0, 0),
+    "JP2": (87.0, 69.5, 0),
+    "JP3": (87.0, 44.62, 0),
+    "R50": (66.0, 71.0, 0),
+    "R73": (31.0, 17.0, 0),
+    "D6": (52.0, 17.0, 180),
+    "R71": (31.0, 20.81, 0),
+    "D4": (52.0, 20.81, 180),
+    "R72": (31.0, 24.62, 0),
+    "D5": (52.0, 24.62, 180),
+    "R74": (31.0, 28.43, 0),
+    "D8": (52.0, 28.43, 180),
+    "R70": (31.0, 32.24, 0),
+    "Q70": (48.5, 32.6, 180),
+    "R75": (31.0, 36.05, 0),
+    "R76": (31.0, 39.86, 0),
+    "R60": (56.0, 17.0, 0),
+    "Q60": (69.5, 18.5, 0),
+    "R61": (56.0, 20.81, 0),
+    "C3": (56.0, 24.62, 0),
+    **stage(40, 56.0, 29.0),
+    **stage(30, 62.0, 52.0),
+    **stage(10, 2.0, 46.0),
+    **stage(20, 21.0, 46.0),
+}
+
+# Reference designators placed by hand, board coordinates.
+REF_AT = {
+    "SW1": (22.7, 7.15),
+    "D2": (32.77, 6.7),
+    "C1": (70.0, 6.0),
+    "J7": (61.54, 89.6),
+    "J3": (6.0, 63.6),
+}
+# Board silkscreen: text, x, y, size, layer, rotation.
+TEXTS = (
+    ("KIMDOS PAL-II adapter", 82.0, 24.0, 1.5, "F.SilkS", 0),
+    ("rev 1  2026-12", 82.0, 26.5, 1.2, "F.SilkS", 0),
+    ("NMI RST", 87.27, 7.0, 1.0, "F.SilkS", 0),
+    ("E-6 E-7", 87.27, 8.8, 1.0, "F.SilkS", 0),
+    ("1", 93.42, 36.0, 1.0, "F.SilkS", 0),
+    ("A", 95.96, 36.0, 1.0, "F.SilkS", 0),
+    ("22", 93.42, 94.6, 1.0, "F.SilkS", 0),
+    ("Z", 95.96, 94.6, 1.0, "F.SilkS", 0),
+    ("PAL-II APPLICATION", 90.4, 65.67, 1.0, "F.SilkS", 90),
+    ("PA1>CTS", 82.0, 45.9, 1.0, "F.SilkS", 0),
+    ("PA0>DSR", 82.0, 70.8, 1.0, "F.SilkS", 0),
+    ("TTY", 83.5, 84.3, 1.0, "F.SilkS", 0),
+    ("RST>IEC", 61.27, 86.6, 1.0, "F.SilkS", 0),
+    ("5V centre +", 7.0, 22.2, 1.0, "F.SilkS", 0),
+    ("POWER", 22.7, 14.6, 1.0, "F.SilkS", 0),
+    ("CP2102N Friend", 14.0, 33.9, 1.0, "F.SilkS", 0),
+    ("USB-C", 2.0, 33.9, 1.0, "F.SilkS", 90),
+    ("IEC", 10.5, 63.6, 1.2, "F.SilkS", 0),
+    ("1", 15.5, 84.0, 1.0, "F.SilkS", 0),
+    ("uIEC/SD", 39.24, 89.6, 1.0, "F.SilkS", 0),
+    ("GND", 24.0, 94.6, 0.8, "F.SilkS", 0),
+    ("G TX RX", 61.54, 94.6, 0.8, "F.SilkS", 0),
+)
+# Board silkscreen outlines: (x0, y0, x1, y1).
+SILK_BOXES = ((0.5, 24.76, 27.94, 42.54),)
+
+# Simple visual models, footprint coordinates in mm (y down): boxes and
+# vertical cylinders with an RGB colour; the parts' makers publish no models.
+BLACK, GREY, SILVER = (0.1, 0.1, 0.1), (0.5, 0.5, 0.5), (0.8, 0.8, 0.8)
+SHAPES = {
+    "DIN-6_Cliff_FM6726": (
+        ("box", (0.6, -18.0, 0.0), (19.2, 3.0, 20.0), SILVER),
+        ("box", (0.0, -17.5, 0.5), (0.6, 2.5, 19.5), BLACK),
+    ),
+    "SW_CW_GPTS203211B": (
+        ("box", (0.7, -3.35, 0.0), (12.7, 8.65, 9.5), BLACK),
+        ("cyl", (6.7, 2.65, 9.5), 4.0, 4.0, GREY),
+    ),
+    "Fuse_Bourns_MF-RHT100": (
+        ("box", (-2.4, -1.0, 2.0), (7.5, 2.2, 13.0), (0.9, 0.7, 0.1)),
+    ),
+    "CP2102N_Friend": (
+        ("box", (-2.54, -5.08, 11.0), (15.24, 22.86, 12.6), (0.1, 0.2, 0.6)),
+        ("box", (1.88, -5.58, 12.6), (10.82, 2.0, 15.8), SILVER),
+    ),
+}
+MODELS = {
+    "J3": ("DIN-6_Cliff_FM6726",),
+    "SW1": ("SW_CW_GPTS203211B",),
+    "F1": ("Fuse_Bourns_MF-RHT100",),
+    "J8": (None, "CP2102N_Friend"),
+}
+MODEL_DIR = "kimdos.3dshapes"
+# Stitching via grid pitch and keep-out from other copper, mm.
+STITCH = 5.08
+# Module and uIEC/SD envelopes drawn on F.Fab: label, x0, y0, x1, y1.
+ENVELOPES = (("uIEC/SD 3.2 stands here", 22.0, 90.5, 56.5, 93.5),)
+
+
+def xy(x, y):
+    """A point in board coordinates, on the drawing sheet."""
+    return pcbnew.VECTOR2I(MM(ORIGIN[0] + x), MM(ORIGIN[1] + y))
+
+
+def rules(board, power_nets):
+    """Apply the fabrication limits and net classes; power nets by name."""
     ds = board.GetDesignSettings()
     for name, value in RULES.items():
         setattr(ds, name, value)
+    ds.m_MinResolvedSpokes = 1
     ds.SetCopperLayerCount(2)
     ds.SetBoardThickness(MM(THICKNESS))
     ns = ds.m_NetSettings
@@ -62,7 +200,7 @@ def rules(board):
     for key, value in POWER.items():
         getattr(power, "Set" + key)(MM(value))
     ns.SetNetclass("Power", power)
-    for net in POWER_NETS:
+    for net in power_nets:
         ns.SetNetclassPatternAssignment(net, "Power")
 
 
@@ -78,46 +216,422 @@ def footprint(libraries, name):
     raise FileNotFoundError(name)
 
 
-def build(net, libraries):
-    """A board holding every component's footprint, pads on their nets."""
+def renamed(net, names):
+    """Map net's names to the names netlist's for the same pins."""
+    if kinet.differences(net, names):
+        raise ValueError("schematic netlist differs from the design netlist")
+    by_pins = {frozenset(pins): name for name, pins in names.nets.items()}
+    return {name: by_pins[frozenset(pins)] for name, pins in net.nets.items()}
+
+
+def build(net, names, libraries):
+    """A board holding every component's footprint, pads on names' nets.
+
+    Parts come from the design netlist net, net names from the schematic's
+    netlist names, so DRC's schematic parity finds the same nets.
+    """
     board = pcbnew.BOARD()
-    for name in sorted(net.nets):
+    for name in sorted(names.nets):
         board.Add(pcbnew.NETINFO_ITEM(board, name))
     for ref in sorted(net.components):
         comp = net.components[ref]
         fp = footprint(libraries, comp.footprint)
+        fp.SetFPIDAsString(comp.footprint)
         fp.SetReference(ref)
         fp.SetValue(comp.value)
+        fp.SetPath(pcbnew.KIID_PATH(comp.path))
         for pad in fp.Pads():
-            name = net.net(ref, pad.GetNumber())
+            name = names.net(ref, pad.GetNumber())
             if name is not None:
                 pad.SetNet(board.FindNet(name))
         board.Add(fp)
     return board
 
 
-def project(path):
-    """Set the project's ERC severities."""
+def place(board):
+    """Move every footprint to its place."""
+    for fp in board.GetFootprints():
+        x, y, rot = PLACE[fp.GetReference()]
+        fp.SetOrientationDegrees(rot)
+        fp.SetPosition(xy(x, y))
+
+
+def graphic(board, kind, layer, width):
+    """A new graphic shape of kind on layer, added to board."""
+    shape = pcbnew.PCB_SHAPE(board, kind)
+    shape.SetLayer(layer)
+    shape.SetWidth(MM(width))
+    board.Add(shape)
+    return shape
+
+
+def segment(board, layer, a, b, width=0.1):
+    """A graphic line in board coordinates."""
+    shape = graphic(board, pcbnew.SHAPE_T_SEGMENT, layer, width)
+    shape.SetStart(xy(*a))
+    shape.SetEnd(xy(*b))
+
+
+def arc(board, layer, centre, start, angle):
+    """A graphic arc from start about centre through angle degrees."""
+    shape = graphic(board, pcbnew.SHAPE_T_ARC, layer, 0.1)
+    shape.SetCenter(xy(*centre))
+    shape.SetStart(xy(*start))
+    shape.SetArcAngleAndEnd(pcbnew.EDA_ANGLE(angle, pcbnew.DEGREES_T), True)
+
+
+def box(board, layer, rect, width=0.1):
+    """A rectangle (x0, y0, x1, y1) of graphic lines."""
+    x0, y0, x1, y1 = rect
+    corners = ((x0, y0), (x1, y0), (x1, y1), (x0, y1))
+    for a, b in zip(corners, corners[1:] + corners[:1]):
+        segment(board, layer, a, b, width)
+
+
+def outline_points():
+    """The board outline as (kind, data) pieces: lines and corner arcs."""
+    w, h, r = WIDTH, HEIGHT, CORNER
+    return [
+        ("line", ((r, 0), (w - r, 0))),
+        ("arc", ((w - r, r), (w - r, 0))),
+        ("line", ((w, r), (w, h - r))),
+        ("arc", ((w - r, h - r), (w, h - r))),
+        ("line", ((w - r, h), (r, h))),
+        ("arc", ((r, h - r), (r, h))),
+        ("line", ((0, h - r), (0, r))),
+        ("arc", ((r, r), (0, r))),
+    ]
+
+
+def outline(board):
+    """Rounded rectangle on Edge.Cuts."""
+    for kind, data in outline_points():
+        if kind == "line":
+            segment(board, pcbnew.Edge_Cuts, *data)
+        else:
+            arc(board, pcbnew.Edge_Cuts, *data, 90)
+
+
+def holes(board, libraries):
+    """M3 mounting holes on GND, not in the schematic."""
+    gnd = board.FindNet("GND")
+    for i, (x, y) in enumerate(HOLES, 1):
+        fp = footprint(libraries, ":".join(HOLE_FP))
+        fp.SetFPIDAsString(":".join(HOLE_FP))
+        fp.SetReference(f"H{i}")
+        fp.SetValue("M3")
+        fp.SetBoardOnly(True)
+        fp.SetExcludedFromBOM(True)
+        fp.SetExcludedFromPosFiles(True)
+        for pad in fp.Pads():
+            pad.SetNet(gnd)
+        fp.SetPosition(xy(x, y))
+        board.Add(fp)
+
+
+def zones(board):
+    """GND pours on both copper layers over the whole board."""
+    gnd = board.FindNet("GND")
+    corners = [(0, 0), (WIDTH, 0), (WIDTH, HEIGHT), (0, HEIGHT)]
+    for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
+        zone = pcbnew.ZONE(board)
+        zone.SetLayer(layer)
+        zone.SetNet(gnd)
+        zone.SetLocalClearance(MM(0.3))
+        zone.SetMinThickness(MM(0.25))
+        zone.SetThermalReliefGap(MM(0.5))
+        zone.SetThermalReliefSpokeWidth(MM(0.5))
+        zone.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
+        zone.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
+        poly = zone.Outline()
+        poly.NewOutline()
+        for x, y in corners:
+            poly.Append(xy(x, y))
+        board.Add(zone)
+
+
+def texts(board):
+    """Board silkscreen labels and outlines."""
+    for item in TEXTS:
+        text(board, *item)
+    for rect in SILK_BOXES:
+        box(board, pcbnew.F_SilkS, rect, 0.15)
+
+
+def wrl(shapes):  # pylint: disable=too-many-locals
+    """VRML 2.0 text for shapes in footprint mm; KiCad's VRML unit is 2.54 mm."""
+    out = ["#VRML V2.0 utf8"]
+    for kind, *data in shapes:
+        if kind == "box":
+            (x0, y0, z0), (x1, y1, z1), colour = data
+            centre = ((x0 + x1) / 2, -(y0 + y1) / 2, (z0 + z1) / 2)
+            geometry = "Box {{ size {:.4f} {:.4f} {:.4f} }}".format(
+                *(abs(b - a) / 2.54 for a, b in ((x0, x1), (y0, y1), (z0, z1)))
+            )
+            rotation = ""
+        else:
+            (cx, cy, z0), radius, height, colour = data
+            centre = (cx, -cy, z0 + height / 2)
+            geometry = "Cylinder {{ radius {:.4f} height {:.4f} }}".format(
+                radius / 2.54, height / 2.54
+            )
+            rotation = " rotation 1 0 0 1.5708"
+        out.append(
+            "Transform {{ translation {:.4f} {:.4f} {:.4f}{} children Shape {{ "
+            "appearance Appearance {{ material Material {{ diffuseColor "
+            "{:.2f} {:.2f} {:.2f} }} }} geometry {} }} }}".format(
+                *(c / 2.54 for c in centre), rotation, *colour, geometry
+            )
+        )
+    return "\n".join(out) + "\n"
+
+
+def write_models(directory):
+    """Write the visual models into directory."""
+    directory.mkdir(parents=True, exist_ok=True)
+    for name, shapes in SHAPES.items():
+        (directory / f"{name}.wrl").write_text(wrl(shapes))
+
+
+def models(board):
+    """Point footprints at the visual models; None keeps the library model."""
+    for fp in board.GetFootprints():
+        names = MODELS.get(fp.GetReference())
+        if names is None:
+            continue
+        library = [m.m_Filename for m in fp.Models()]
+        fp.Models().clear()
+        for name in names:
+            model = pcbnew.FP_3DMODEL()
+            if name is None:
+                model.m_Filename = library[0]
+            else:
+                model.m_Filename = f"${{KIPRJMOD}}/{MODEL_DIR}/{name}.wrl"
+            fp.Models().append(model)
+
+
+def envelopes(board):
+    """Outlines of the plug-in modules on F.Fab."""
+    for label, *rect in ENVELOPES:
+        box(board, pcbnew.F_Fab, rect)
+        text(board, label, (rect[0] + rect[2]) / 2, rect[1] + 1.5, 1.0, "F.Fab", 0)
+
+
+def text(  # pylint: disable=too-many-arguments,too-many-positional-arguments
+    board, string, x, y, size, layer, rot
+):
+    """A board text item."""
+    item = pcbnew.PCB_TEXT(board)
+    item.SetText(string)
+    item.SetLayer(getattr(pcbnew, layer.replace(".", "_")))
+    item.SetTextSize(pcbnew.VECTOR2I(MM(size), MM(size)))
+    item.SetTextThickness(MM(max(0.15, size * 0.15)))
+    item.SetTextAngleDegrees(rot)
+    item.SetPosition(xy(x, y))
+    if layer.startswith("B."):
+        item.SetMirrored(True)
+    board.Add(item)
+    return item
+
+
+def refs(board):
+    """Reference designators inside axial bodies, upright, the same size."""
+    for fp in board.GetFootprints():
+        ref = fp.Reference()
+        ref.SetTextSize(pcbnew.VECTOR2I(MM(1.0), MM(1.0)))
+        ref.SetTextThickness(MM(0.15))
+        pads = sorted(fp.Pads(), key=lambda p: p.GetNumber())
+        name = fp.GetFPIDAsString()
+        if fp.GetReference().startswith("H"):
+            ref.SetVisible(False)
+        if any(k in name for k in ("R_Axial", "D_DO-", "C_Disc_D4.7")):
+            a, b = pads[0].GetPosition(), pads[-1].GetPosition()
+            ref.SetPosition(pcbnew.VECTOR2I((a.x + b.x) // 2, (a.y + b.y) // 2))
+            ref.SetTextAngleDegrees(fp.GetOrientationDegrees() % 180)
+        if fp.GetReference() in REF_AT:
+            x, y = REF_AT[fp.GetReference()]
+            ref.SetPosition(xy(x, y))
+            ref.SetTextAngleDegrees(0)
+
+
+def trim_silk(board):
+    """Move footprint silkscreen that crosses the board edge to Cmts.User."""
+    inner = board.GetBoardEdgesBoundingBox()
+    inner.Inflate(-MM(0.3))
+    drop = [
+        (fp.GetReference(), item)
+        for fp in board.GetFootprints()
+        for item in fp.GraphicalItems()
+        if item.GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS)
+        and not inner.Contains(item.GetBoundingBox())
+    ]
+    for _, item in drop:
+        item.SetLayer(pcbnew.Cmts_User)
+
+
+def stitch(board):  # pylint: disable=too-many-locals
+    """GND vias on a grid wherever both pours have room, outside courtyards."""
+    gnd = board.FindNet("GND")
+    radius = MM(POWER["ViaDiameter"] / 2 + 0.1)
+    fills = []
+    for zone in board.Zones():
+        for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
+            if zone.HasFilledPolysForLayer(layer):
+                fills.append(zone.GetFilledPolysList(layer))
+    yards = [fp.GetBoundingBox(False) for fp in board.GetFootprints()]
+    drills = [p.GetPosition() for p in board.GetPads()]
+    count = 0
+    steps_x, steps_y = int(WIDTH / STITCH), int(HEIGHT / STITCH)
+    for i in range(1, steps_x + 1):
+        for j in range(1, steps_y + 1):
+            pos = xy(i * STITCH - STITCH / 2, j * STITCH - STITCH / 2)
+            if any(box.Contains(pos) for box in yards):
+                continue
+            if any((pos - h).EuclideanNorm() < MM(2.0) for h in drills):
+                continue
+            ring = [pos] + [
+                pos
+                + pcbnew.VECTOR2I(
+                    int(radius * math.cos(k * math.pi / 8)),
+                    int(radius * math.sin(k * math.pi / 8)),
+                )
+                for k in range(16)
+            ]
+            if not all(f.Contains(p) for f in fills for p in ring):
+                continue
+            via = pcbnew.PCB_VIA(board)
+            via.SetPosition(pos)
+            via.SetWidth(MM(POWER["ViaDiameter"]))
+            via.SetDrill(MM(POWER["ViaDrill"]))
+            via.SetNet(gnd)
+            board.Add(via)
+            count += 1
+    return count
+
+
+def finish(board):
+    """Stitch the pours together, then fill them without islands."""
+    for zone in board.Zones():
+        zone.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_NEVER)
+    fill(board)
+    stitch(board)
+    for zone in board.Zones():
+        zone.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
+    fill(board)
+
+
+def fill(board):
+    """Fill every zone."""
+    pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+
+
+def project(path, fresh=None):
+    """Set the project's ERC severities, and board settings from fresh."""
     data = json.loads(path.read_text())
     severities = data.setdefault("erc", {}).setdefault("rule_severities", {})
     for rule in ERC_IGNORE:
         severities[rule] = "ignore"
+    if fresh is not None:
+        data["net_settings"] = fresh["net_settings"]
+        data["board"]["design_settings"] = fresh["board"]["design_settings"]
+    drc = data["board"]["design_settings"].setdefault("rule_severities", {})
+    for rule in DRC_IGNORE:
+        drc[rule] = "ignore"
     path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
 
 
-def main(argv=None):
-    """Build the board file from the netlist."""
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("netlist", type=Path)
-    parser.add_argument("board", type=Path)
-    parser.add_argument("--libraries", nargs="+", required=True)
-    args = parser.parse_args(argv)
-    board = build(kinet.read(args.netlist), args.libraries)
+def save(board, path):
+    """Write the board; its project keeps ERC settings and takes the board's."""
+    with tempfile.TemporaryDirectory() as tmp:
+        scratch = Path(tmp) / path.name
+        pcbnew.SaveBoard(str(scratch), board)
+        fresh = json.loads(scratch.with_suffix(".kicad_pro").read_text())
+    pcbnew.SaveBoard(str(path), board)
+    project(path.with_suffix(".kicad_pro"), fresh)
+
+
+def make(net, names, libraries):
+    """The placed, unrouted board."""
+    board = build(net, names, libraries)
     place(board)
-    rules(board)
-    pcbnew.SaveBoard(str(args.board), board)
-    project(args.board.with_suffix(".kicad_pro"))
+    holes(board, libraries)
+    outline(board)
+    zones(board)
+    texts(board)
+    envelopes(board)
+    models(board)
+    refs(board)
+    trim_silk(board)
+    mapping = renamed(net, names)
+    rules(board, [mapping[n] for n in POWER_NETS])
+    return board
+
+
+def misplaced(board):
+    """Footprints not where PLACE puts them."""
+    out = []
+    for fp in board.GetFootprints():
+        ref = fp.GetReference()
+        if ref not in PLACE:
+            continue
+        x, y, rot = PLACE[ref]
+        pos, want = fp.GetPosition(), xy(x, y)
+        if (
+            abs(pos.x - want.x) > MM(0.001)
+            or abs(pos.y - want.y) > MM(0.001)
+            or not math.isclose(fp.GetOrientationDegrees() % 360, rot % 360)
+        ):
+            out.append(ref)
+    return out
+
+
+def main(argv=None):  # pylint: disable=too-many-return-statements
+    """Board commands: build, dsn, ses, finish, verify."""
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("build", help="placed, unrouted board from the netlist")
+    p.add_argument("netlist", type=Path)
+    p.add_argument("names", type=Path, help="netlist exported from the schematic")
+    p.add_argument("board", type=Path)
+    p.add_argument("--libraries", nargs="+", required=True)
+    p = sub.add_parser("dsn", help="Specctra DSN for the autorouter")
+    p.add_argument("board", type=Path)
+    p.add_argument("dsn", type=Path)
+    p = sub.add_parser("ses", help="import a routed Specctra session")
+    p.add_argument("board", type=Path)
+    p.add_argument("ses", type=Path)
+    p.add_argument("out", type=Path)
+    p = sub.add_parser("finish", help="fill zones")
+    p.add_argument("board", type=Path)
+    p = sub.add_parser("verify", help="placement matches this file")
+    p.add_argument("board", type=Path)
+    p = sub.add_parser("models", help="write the visual 3D models")
+    p.add_argument("directory", type=Path)
+    args = parser.parse_args(argv)
+    if args.cmd == "models":
+        write_models(args.directory)
+        return 0
+    if args.cmd == "build":
+        net, names = kinet.read(args.netlist), kinet.read(args.names)
+        save(make(net, names, args.libraries), args.board)
+        return 0
+    board = pcbnew.LoadBoard(str(args.board))
+    if args.cmd == "dsn":
+        return 0 if pcbnew.ExportSpecctraDSN(board, str(args.dsn)) else 1
+    if args.cmd == "ses":
+        if not pcbnew.ImportSpecctraSES(board, str(args.ses)):
+            return 1
+        save(board, args.out)
+        return 0
+    if args.cmd == "finish":
+        finish(board)
+        save(board, args.board)
+        return 0
+    bad = misplaced(board)
+    for ref in bad:
+        print(f"{ref}: not at its place in pcb.py")
+    return 1 if bad else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
