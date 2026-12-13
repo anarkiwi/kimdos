@@ -27,7 +27,7 @@ RULES = {
     "m_HoleToHoleMin": MM(0.4),
     "m_HoleClearance": MM(0.2),
     "m_CopperEdgeClearance": MM(0.3),
-    "m_MinSilkTextHeight": MM(0.8),
+    "m_MinSilkTextHeight": MM(1.0),
     "m_MinSilkTextThickness": MM(0.15),
     "m_SilkClearance": MM(0.15),
     "m_SolderMaskMinWidth": MM(0.1),
@@ -35,13 +35,13 @@ RULES = {
 }
 NETCLASS = {"Clearance": 0.2, "TrackWidth": 0.25, "ViaDiameter": 0.8, "ViaDrill": 0.4}
 POWER = {"Clearance": 0.2, "TrackWidth": 1.0, "ViaDiameter": 1.0, "ViaDrill": 0.5}
-POWER_NETS = ("VIN", "VIN_SW", "+5V", "GND")
+POWER_NETS = ("VBUS", "VIN_SW", "+5V", "GND")
 THICKNESS = 1.6
 # Sheets carry schematizer's copies of the library symbols, which KiCad flags.
 ERC_IGNORE = ("lib_symbol_mismatch",)
-# trim_silk edits J1's silkscreen, so it differs from the library's copy.
-DRC_IGNORE = ("lib_footprint_mismatch",)
 
+# Silkscreen variables; make passes the commit for GITREV when plotting.
+TEXT_VARIABLES = {"GITREV": "dev"}
 # Board outline and where it sits on the drawing sheet.
 ORIGIN = (40.0, 40.0)
 WIDTH, HEIGHT, CORNER = 100.0, 96.0, 3.0
@@ -51,6 +51,16 @@ ROW = 2.54
 # Interface stage: R(n), R(n+1), R(n+2), R(n+3) stacked, Q(n) and Q(n+1) beside.
 STAGE_R = ((0, 0), (0, 3.81), (0, 7.62), (0, 11.43))
 STAGE_Q = ((13.5, 1.5), (13.5, 9.5))
+# Module input inverter: pull-up, base and base-emitter resistors stacked,
+# the transistor beside the middle one.
+INVERTERS = {
+    "Q71": ("R71", "R77", "R78"),
+    "Q72": ("R72", "R79", "R80"),
+    "Q73": ("R73", "R81", "R82"),
+    "Q75": ("R85", "R86", "R87"),
+    "Q74": ("R74", "R83", "R84"),
+    "Q70": ("R70", "R75", "R76"),
+}
 
 
 def stage(n, x, y):
@@ -60,70 +70,84 @@ def stage(n, x, y):
     return out
 
 
+def inverter(q, x, y):
+    """Places of the module input inverter around transistor q."""
+    out = {r: (x, y + 3.81 * i, 0) for i, r in enumerate(INVERTERS[q])}
+    out[q] = (x + 13.5, y + 3.81, 0)
+    return out
+
+
 # Footprint origin (x, y) and rotation of every part.
 PLACE = {
     "J1": (93.42, 39.0, 0),
-    "J5": (12.6, 14.5, 270),
-    "SW1": (16.0, 4.5, 0),
-    "D2": (31.5, 3.5, 0),
-    "R1": (47.0, 3.5, 180),
-    "F1": (32.0, 10.5, 0),
-    "D1": (42.0, 11.0, 0),
-    "C1": (62.0, 6.0, 0),
-    "J6": (86.0, 4.0, 90),
+    "J5": (15.01, 17.0, 180),
+    "SW1": (19.5, 5.5, 0),
+    "F1": (35.0, 5.5, 0),
+    "C1": (47.0, 5.0, 0),
+    "D2": (56.0, 4.0, 0),
+    "R1": (61.0, 4.0, 0),
+    "J6": (84.5, 4.0, 90),
     "J8": (5.08, 40.0, 90),
     "J4": (22.86, 27.3, 270),
     "J3": (0.5, 84.0, 0),
     "J2": (24.0, 92.0, 90),
     "J7": (59.0, 92.0, 90),
-    "U1": (34.0, 64.0, 0),
-    "C2": (45.0, 60.6, 0),
-    "R2": (47.0, 64.0, 0),
-    "R3": (47.0, 67.81, 0),
-    "R4": (47.0, 71.62, 0),
-    "R5": (47.0, 75.43, 0),
+    "U1": (34.0, 65.0, 0),
+    "C2": (45.0, 61.6, 0),
+    "R2": (47.0, 65.0, 0),
+    "R3": (47.0, 68.81, 0),
+    "R4": (47.0, 72.62, 0),
+    "R5": (47.0, 76.43, 0),
     "JP4": (60.0, 84.0, 90),
     "D7": (74.16, 84.0, 180),
     "JP1": (87.0, 83.0, 0),
     "JP2": (87.0, 69.5, 0),
     "JP3": (87.0, 44.62, 0),
     "R50": (66.0, 71.0, 0),
-    "R73": (31.0, 17.0, 0),
-    "D6": (52.0, 17.0, 180),
-    "R71": (31.0, 20.81, 0),
-    "D4": (52.0, 20.81, 180),
-    "R72": (31.0, 24.62, 0),
-    "D5": (52.0, 24.62, 180),
-    "R74": (31.0, 28.43, 0),
-    "D8": (52.0, 28.43, 180),
-    "R70": (31.0, 32.24, 0),
-    "Q70": (48.5, 32.6, 180),
-    "R75": (31.0, 36.05, 0),
-    "R76": (31.0, 39.86, 0),
-    "R60": (56.0, 17.0, 0),
-    "Q60": (69.5, 18.5, 0),
-    "R61": (56.0, 20.81, 0),
-    "C3": (56.0, 24.62, 0),
-    **stage(40, 56.0, 29.0),
+    "R60": (73.0, 29.5, 0),
+    "R61": (73.0, 33.31, 0),
+    "C3": (73.0, 37.12, 0),
+    "Q60": (86.5, 31.0, 0),
+    **inverter("Q71", 31.0, 14.5),
+    **inverter("Q72", 31.0, 26.0),
+    **inverter("Q73", 31.0, 37.5),
+    **inverter("Q75", 52.0, 14.5),
+    **inverter("Q74", 52.0, 26.0),
+    **inverter("Q70", 52.0, 37.5),
+    **stage(40, 73.0, 14.5),
     **stage(30, 62.0, 52.0),
-    **stage(10, 2.0, 46.0),
-    **stage(20, 21.0, 46.0),
+    **stage(10, 2.0, 50.0),
+    **stage(20, 23.0, 50.0),
 }
+
+# Supply rails laid before routing, wide for the drop budget: net, width,
+# layers, board points.
+RAILS = (
+    ("VBUS", 2.5, ("B.Cu",), ((16.3, 17.0), (20.0, 17.0), (24.2, 12.8), (24.2, 5.5))),
+    ("VIN_SW", 3.0, ("B.Cu",), ((28.9, 5.5), (35.0, 5.5))),
+    ("+5V", 4.0, ("B.Cu", "F.Cu"), ((40.1, 6.7), (40.1, 10.5), (75.0, 10.5))),
+    ("+5V", 4.0, ("B.Cu",), ((75.0, 10.5), (95.96, 10.5))),
+    ("+5V", 2.5, ("B.Cu", "F.Cu"), ((95.96, 10.5), (95.96, 39.0))),
+)
+
+ORDER_BOX = (67.0, 88.0, 82.0, 92.0)
+RAIL_VIAS = ("+5V", ((57.5, 10.5), (75.0, 10.5), (95.96, 10.5), (95.96, 24.75)))
 
 # Reference designators placed by hand, board coordinates.
 REF_AT = {
-    "SW1": (22.7, 7.15),
-    "D2": (32.77, 6.7),
-    "C1": (70.0, 6.0),
+    "SW1": (15.2, 5.5),
+    "J5": (3.5, 8.6),
+    "D2": (57.27, 7.4),
+    "C1": (43.0, 1.6),
     "J7": (61.54, 89.6),
-    "J3": (6.0, 63.6),
+    "J3": (6.0, 64.6),
 }
 # Board silkscreen: text, x, y, size, layer, rotation.
 TEXTS = (
-    ("KIMDOS PAL-II adapter", 82.0, 24.0, 1.5, "F.SilkS", 0),
-    ("rev 1  2026-12", 82.0, 26.5, 1.2, "F.SilkS", 0),
-    ("NMI RST", 87.27, 7.0, 1.0, "F.SilkS", 0),
-    ("E-6 E-7", 87.27, 8.8, 1.0, "F.SilkS", 0),
+    ("KIMDOS PAL-II adapter", 72.0, 77.0, 1.5, "F.SilkS", 0),
+    ("rev 1  ${GITREV}", 72.0, 79.5, 1.2, "F.SilkS", 0),
+    ("NMI RST GND", 87.04, 7.0, 1.0, "F.SilkS", 0),
+    ("E-6 E-7 E-22", 87.04, 8.8, 1.0, "F.SilkS", 0),
     ("1", 93.42, 36.0, 1.0, "F.SilkS", 0),
     ("A", 95.96, 36.0, 1.0, "F.SilkS", 0),
     ("22", 93.42, 94.6, 1.0, "F.SilkS", 0),
@@ -133,18 +157,20 @@ TEXTS = (
     ("PA0>DSR", 82.0, 70.8, 1.0, "F.SilkS", 0),
     ("TTY", 83.5, 84.3, 1.0, "F.SilkS", 0),
     ("RST>IEC", 61.27, 86.6, 1.0, "F.SilkS", 0),
-    ("5V centre +", 7.0, 22.2, 1.0, "F.SilkS", 0),
-    ("POWER", 22.7, 14.6, 1.0, "F.SilkS", 0),
+    ("USB-B 5V", 4.6, 23.6, 1.0, "F.SilkS", 0),
+    ("POWER", 24.15, 11.6, 1.0, "F.SilkS", 0),
     ("CP2102N Friend", 14.0, 33.9, 1.0, "F.SilkS", 0),
     ("USB-C", 2.0, 33.9, 1.0, "F.SilkS", 90),
-    ("IEC", 10.5, 63.6, 1.2, "F.SilkS", 0),
+    ("IEC", 10.5, 64.6, 1.2, "F.SilkS", 0),
     ("1", 15.5, 84.0, 1.0, "F.SilkS", 0),
     ("uIEC/SD", 39.24, 89.6, 1.0, "F.SilkS", 0),
-    ("GND", 24.0, 94.6, 0.8, "F.SilkS", 0),
-    ("G TX RX", 61.54, 94.6, 0.8, "F.SilkS", 0),
+    ("1 GND", 24.6, 94.6, 1.0, "F.SilkS", 0),
+    ("G TX RX", 61.54, 94.6, 1.0, "F.SilkS", 0),
+    ("order no.", 74.5, 86.9, 1.0, "F.SilkS", 0),
 )
-# Board silkscreen outlines: (x0, y0, x1, y1).
-SILK_BOXES = ((0.5, 24.76, 27.94, 42.54),)
+# Board silkscreen outlines: (x0, y0, x1, y1); the module, and the box
+# PCBWay prints its order number in.
+SILK_BOXES = ((0.5, 24.76, 27.94, 42.54), ORDER_BOX)
 
 # Simple visual models, footprint coordinates in mm (y down): boxes and
 # vertical cylinders with an RGB colour; the parts' makers publish no models.
@@ -154,12 +180,17 @@ SHAPES = {
         ("box", (0.6, -18.0, 0.0), (19.2, 3.0, 20.0), SILVER),
         ("box", (0.0, -17.5, 0.5), (0.6, 2.5, 19.5), BLACK),
     ),
-    "SW_CW_GPTS203211B": (
-        ("box", (0.7, -3.35, 0.0), (12.7, 8.65, 9.5), BLACK),
-        ("cyl", (6.7, 2.65, 9.5), 4.0, 4.0, GREY),
+    "USB_B_UJ2-BH-TH": (
+        ("box", (-1.49, -4.8, 0.0), (15.01, 7.3, 10.8), SILVER),
+        ("box", (15.01, -2.4, 2.0), (15.11, 4.9, 8.6), BLACK),
     ),
-    "Fuse_Bourns_MF-RHT100": (
-        ("box", (-2.4, -1.0, 2.0), (7.5, 2.2, 13.0), (0.9, 0.7, 0.1)),
+    "SW_E-Switch_100SP1T1B4M2QE": (
+        ("box", (-1.65, -4.445, 0.0), (11.05, 4.445, 11.43), BLACK),
+        ("cyl", (4.7, 0.0, 11.43), 3.2, 7.0, SILVER),
+        ("cyl", (4.7, 0.0, 18.43), 1.2, 11.0, SILVER),
+    ),
+    "Fuse_Bourns_MF-RHT500": (
+        ("box", (-3.05, -0.9, 2.0), (8.15, 2.1, 20.9), (0.9, 0.7, 0.1)),
     ),
     "CP2102N_Friend": (
         ("box", (-2.54, -5.08, 11.0), (15.24, 22.86, 12.6), (0.1, 0.2, 0.6)),
@@ -168,8 +199,9 @@ SHAPES = {
 }
 MODELS = {
     "J3": ("DIN-6_Cliff_FM6726",),
-    "SW1": ("SW_CW_GPTS203211B",),
-    "F1": ("Fuse_Bourns_MF-RHT100",),
+    "J5": ("USB_B_UJ2-BH-TH",),
+    "SW1": ("SW_E-Switch_100SP1T1B4M2QE",),
+    "F1": ("Fuse_Bourns_MF-RHT500",),
     "J8": (None, "CP2102N_Friend"),
 }
 MODEL_DIR = "kimdos.3dshapes"
@@ -350,6 +382,31 @@ def zones(board):
         board.Add(zone)
 
 
+def rails(board, mapping):
+    """The supply rails as locked tracks and vias, which the router keeps."""
+    for name, width, layers, pts in RAILS:
+        net = board.FindNet(mapping[name])
+        for layer in layers:
+            for a, b in zip(pts, pts[1:]):
+                track = pcbnew.PCB_TRACK(board)
+                track.SetStart(xy(*a))
+                track.SetEnd(xy(*b))
+                track.SetWidth(MM(width))
+                track.SetLayer(getattr(pcbnew, layer.replace(".", "_")))
+                track.SetNet(net)
+                track.SetLocked(True)
+                board.Add(track)
+    name, points = RAIL_VIAS
+    for point in points:
+        via = pcbnew.PCB_VIA(board)
+        via.SetPosition(xy(*point))
+        via.SetWidth(MM(POWER["ViaDiameter"]))
+        via.SetDrill(MM(POWER["ViaDrill"]))
+        via.SetNet(board.FindNet(mapping[name]))
+        via.SetLocked(True)
+        board.Add(via)
+
+
 def texts(board):
     """Board silkscreen labels and outlines."""
     for item in TEXTS:
@@ -454,21 +511,6 @@ def refs(board):
             ref.SetTextAngleDegrees(0)
 
 
-def trim_silk(board):
-    """Move footprint silkscreen that crosses the board edge to Cmts.User."""
-    inner = board.GetBoardEdgesBoundingBox()
-    inner.Inflate(-MM(0.3))
-    drop = [
-        (fp.GetReference(), item)
-        for fp in board.GetFootprints()
-        for item in fp.GraphicalItems()
-        if item.GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS)
-        and not inner.Contains(item.GetBoundingBox())
-    ]
-    for _, item in drop:
-        item.SetLayer(pcbnew.Cmts_User)
-
-
 def stitch(board):  # pylint: disable=too-many-locals
     """GND vias on a grid wherever both pours have room, outside courtyards."""
     gnd = board.FindNet("GND")
@@ -509,8 +551,69 @@ def stitch(board):  # pylint: disable=too-many-locals
     return count
 
 
+def _on_segment(track, point):
+    """The point on track's centre line nearest point, if point is within
+    the track and short of its ends; else None."""
+    a, b = track.GetStart(), track.GetEnd()
+    d = b - a
+    length2 = float(d.x) ** 2 + float(d.y) ** 2
+    if length2 == 0:
+        return None
+    t = ((point.x - a.x) * d.x + (point.y - a.y) * d.y) / length2
+    if not 0.0 < t < 1.0:
+        return None
+    near = pcbnew.VECTOR2I(int(a.x + t * d.x), int(a.y + t * d.y))
+    if (point - near).EuclideanNorm() > track.GetWidth() / 2:
+        return None
+    if min((near - a).EuclideanNorm(), (near - b).EuclideanNorm()) < MM(0.01):
+        return None
+    return near
+
+
+def _like(board, track, start, end):
+    """A new track from start to end with track's net, layer, width, lock."""
+    out = pcbnew.PCB_TRACK(board)
+    out.SetStart(start)
+    out.SetEnd(end)
+    out.SetWidth(track.GetWidth())
+    out.SetLayer(track.GetLayer())
+    out.SetNet(track.GetNet())
+    out.SetLocked(track.IsLocked())
+    return out
+
+
+def join_rails(board):
+    """Split the locked rails where routed tracks end on them, so every track
+    end meets another; returns how many joins were made."""
+    joins = 0
+    tracks = [t for t in board.GetTracks() if t.Type() == pcbnew.PCB_TRACE_T]
+    for track in tracks:
+        if track.IsLocked():
+            continue
+        for end in (track.GetStart(), track.GetEnd()):
+            for rail in [
+                t for t in board.GetTracks() if t.Type() == pcbnew.PCB_TRACE_T
+            ]:
+                if not rail.IsLocked() or rail.GetNetCode() != track.GetNetCode():
+                    continue
+                if rail.GetLayer() != track.GetLayer():
+                    continue
+                near = _on_segment(rail, end)
+                if near is None:
+                    continue
+                board.Add(_like(board, rail, near, rail.GetEnd()))
+                rail.SetEnd(near)
+                if (near - end).EuclideanNorm() > 0:
+                    board.Add(_like(board, track, end, near))
+                joins += 1
+                break
+    return joins
+
+
 def finish(board):
-    """Stitch the pours together, then fill them without islands."""
+    """Join tracks to the rails, stitch the pours together, then fill them
+    without islands."""
+    join_rails(board)
     for zone in board.Zones():
         zone.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_NEVER)
     fill(board)
@@ -526,17 +629,16 @@ def fill(board):
 
 
 def project(path, fresh=None):
-    """Set the project's ERC severities, and board settings from fresh."""
+    """Set the project's ERC severities, text variables, and board settings
+    from fresh."""
     data = json.loads(path.read_text())
+    data["text_variables"] = dict(TEXT_VARIABLES)
     severities = data.setdefault("erc", {}).setdefault("rule_severities", {})
     for rule in ERC_IGNORE:
         severities[rule] = "ignore"
     if fresh is not None:
         data["net_settings"] = fresh["net_settings"]
         data["board"]["design_settings"] = fresh["board"]["design_settings"]
-    drc = data["board"]["design_settings"].setdefault("rule_severities", {})
-    for rule in DRC_IGNORE:
-        drc[rule] = "ignore"
     path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
 
 
@@ -561,9 +663,9 @@ def make(net, names, libraries):
     envelopes(board)
     models(board)
     refs(board)
-    trim_silk(board)
     mapping = renamed(net, names)
     rules(board, [mapping[n] for n in POWER_NETS])
+    rails(board, mapping)
     return board
 
 

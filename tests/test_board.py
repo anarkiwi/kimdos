@@ -43,8 +43,41 @@ def test_board_is_routed():
     b = board()
     assert len(b.segments) > 100 and b.vias > 0
     widths = {round(w, 2) for _, _, w, _ in b.segments}
-    assert widths == {0.25, 1.0}
+    assert {0.25, 1.0} <= widths and max(widths) >= 2.5
     assert all(layer in ("F.Cu", "B.Cu") for *_, layer in b.segments)
+
+
+def test_supply_path_copper():
+    """The supply's track resistance, J5 VBUS to J1 A-A, is a few milliohms."""
+    assert 0.001 < aw.track_ohms() < 0.015
+    b = board()
+    assert b.resistance("+5V", ("F1", "2"), ("C1", "1")) < 0.01
+    assert b.resistance("VBUS", ("J5", "1"), ("F1", "2")) == math.inf
+
+
+# 2N3904 and 2N3906 in TO-92, flat face towards the viewer: 1 emitter,
+# 2 base, 3 collector (onsemi data sheets).
+TO92_EBC = {"E": "1", "B": "2", "C": "3"}
+
+
+def test_to92_pinout_ebc():
+    """Pads 1-2-3 in a line, base in the middle, and the emitters where the
+    circuit puts them: NPNs on GND (Q60 on DTR, modem pin 6), PNPs on the
+    module's 3.3 V (control pin 2)."""
+    b = board()
+    for ref, fp in b.footprints.items():
+        if fp.value not in ("2N3904", "2N3906"):
+            continue
+        assert fp.lib_id == "Package_TO_SOT_THT:TO-92_Inline_Wide", ref
+        e, base, c = (b.pad(ref, TO92_EBC[k]) for k in "EBC")
+        assert math.dist((e.x, e.y), (c.x, c.y)) == pytest.approx(5.08)
+        mid = ((e.x + c.x) / 2, (e.y + c.y) / 2)
+        assert math.dist(mid, (base.x, base.y)) == pytest.approx(0, abs=1e-3)
+        if fp.value == "2N3906":
+            want = b.pad("J8", 2).net
+        else:
+            want = b.pad("J4", 6).net if ref == "Q60" else "GND"
+        assert e.net == want, (ref, e.net)
 
 
 def test_header_rows_mirror_the_pal_socket():
@@ -64,17 +97,32 @@ def test_header_rows_mirror_the_pal_socket():
         )
 
 
-def test_header_posts_enter_the_socket():
-    lo, hi = mate.INSERTION
-    assert lo <= mate.POST <= hi
-    assert mate.POST < mate.SOCKET_BACK - mate.SOCKET_FACE
+def test_mating_parameters_are_labelled():
+    for value, source, what in mate.MATING.values():
+        assert value and source in (mate.DATASHEET, mate.TO_MEASURE) and what
+
+
+def test_insertion_follows_from_the_parameters(monkeypatch):
+    b = board()
+    assert mate.param("contact_min") <= mate.insertion() <= mate.param("post")
+    assert mate.body_gap() == pytest.approx(0)
+    inside = b.bbox()[2] - mate.header_face(b)
+    assert 0 < inside < 1.0
+    gap = mate.summary(b)["gap"]
+    assert gap == pytest.approx(
+        mate.PAL_OUTLINE[0] - mate.socket_face() - inside, abs=1e-3
+    )
+    monkeypatch.setitem(mate.MATING, "socket_depth", (4.0, mate.TO_MEASURE, "x"))
+    assert mate.insertion() == pytest.approx(4.0)
+    assert mate.body_gap() == pytest.approx(mate.param("post") - 4.0)
+    assert mate.summary(b)["gap"] == pytest.approx(gap + mate.body_gap(), abs=2e-3)
     assert board().footprints["J1"].rot == 0
 
 
 def test_outline_clears_the_pal():
     b = board()
     out = mate.outline(b)
-    assert out[2] <= mate.socket_face() + 1e-6
+    assert mate.socket_face() < out[2] < mate.PAL_OUTLINE[0]
     assert not mate.overlaps(out, mate.j1_yard())
     assert not mate.overlaps(out, mate.PAL_OUTLINE)
     assert mate.overlaps(out, (0, 0, 1000, 1000))
@@ -83,6 +131,8 @@ def test_outline_clears_the_pal():
 
 def test_lead_header_top_right():
     b = board()
+    net = aw.netlist()
+    assert [net.net("J6", str(n)) for n in (1, 2, 3)] == ["NMI", "RST", "GND"]
     x0, y0, x1, _ = b.bbox()
     pad = b.pad("J6", 1)
     assert x1 - pad.x < 16 and pad.y - y0 < 8 and pad.x - x0 > (x1 - x0) / 2
@@ -149,4 +199,5 @@ def test_mated_drawing(tmp_path, capsys):
     assert text.startswith("<svg") and "flying lead" in text
     assert f'x="{mate.outline(board())[0]:.3f}"' in text
     printed = capsys.readouterr().out
-    assert "gap: 3.875" in printed and "vias:" in printed
+    assert f"gap: {mate.summary(board())['gap']}" in printed and "vias:" in printed
+    assert "socket_face: -12.57 mm (to measure)" in printed

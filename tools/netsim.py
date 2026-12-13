@@ -18,6 +18,20 @@ SI, SCHOTTKY, LED_VF = 0.65, 0.3, 2.0
 VBE, BETA = 0.65, 40.0
 MAX_ITER = 500
 SUFFIX = {"p": 1e-12, "n": 1e-9, "u": 1e-6, "m": 1e-3, "k": 1e3, "M": 1e6}
+# Bourns MF-RHT one hour post-trip resistance R1max, ohms, by value.
+POLYFUSE_R1MAX = {
+    "MF-RHT100": 0.43,
+    "MF-RHT200": 0.110,
+    "MF-RHT300": 0.079,
+    "MF-RHT400": 0.060,
+    "MF-RHT500": 0.045,
+}
+# Maximum initial contact resistance of a closed switch, ohms, by footprint.
+SWITCH_RMAX = {
+    "kimdos:SW_E-Switch_100SP1T1B4M2QE": 0.010,
+    "Button_Switch_THT:SW_CW_GPTS203211B": 0.100,
+}
+JUMPER_OHMS = 0.05
 
 
 def parse_value(text):
@@ -56,16 +70,17 @@ class Bjt:  # pylint: disable=too-many-instance-attributes
     emitter: str
     pnp: bool
     beta: float = BETA
+    vce: float = 0.0
     junction: Diode = field(init=False)
     switch: Diode = field(init=False)
 
     def __post_init__(self):
         if self.pnp:
             self.junction = Diode(self.emitter, self.base, VBE)
-            self.switch = Diode(self.emitter, self.collector, 0.0)
+            self.switch = Diode(self.emitter, self.collector, self.vce)
         else:
             self.junction = Diode(self.base, self.emitter, VBE)
-            self.switch = Diode(self.collector, self.emitter, 0.0)
+            self.switch = Diode(self.collector, self.emitter, self.vce)
 
     @property
     def on(self):
@@ -101,6 +116,7 @@ class Circuit:  # pylint: disable=too-many-instance-attributes
 
     def __init__(self):
         self.resistors, self.sources, self.caps = [], [], []
+        self.sinks = []
         self.diodes, self.bjts, self.gates = [], [], []
         self.charge = {}
         self.nodes = {}
@@ -132,6 +148,11 @@ class Circuit:  # pylint: disable=too-many-instance-attributes
         if ohms is not None:
             self.sources[index][2] = ohms
 
+    def sink(self, a, b, amps):
+        """Constant current from net a to net b."""
+        self._nodes(a, b)
+        self.sinks.append((a, b, amps))
+
     def capacitor(self, a, b, farads):
         """Capacitor: open in DC, integrated by ``step``."""
         self._nodes(a, b)
@@ -143,10 +164,12 @@ class Circuit:  # pylint: disable=too-many-instance-attributes
         self._nodes(anode, cathode)
         self.diodes.append(Diode(anode, cathode, vf))
 
-    def bjt(self, base, collector, emitter, pnp=False):
-        """NPN or PNP transistor."""
+    def bjt(
+        self, base, collector, emitter, pnp=False, vce=0.0
+    ):  # pylint: disable=too-many-arguments,too-many-positional-arguments
+        """NPN or PNP transistor; vce is its saturation voltage."""
         self._nodes(base, collector, emitter)
-        self.bjts.append(Bjt(base, collector, emitter, pnp))
+        self.bjts.append(Bjt(base, collector, emitter, pnp, vce=vce))
 
     def gate(self, inp, out):
         """Open collector inverter."""
@@ -177,6 +200,8 @@ class Circuit:  # pylint: disable=too-many-instance-attributes
             stamp(a, b, 1.0 / ohms)
         for net, volts, ohms in self.sources:
             stamp(net, GND, 1.0 / ohms, volts / ohms)
+        for a, b, amps in self.sinks:
+            stamp(a, b, 0.0, -amps)
         if dt:
             for k, (a, b, farads) in enumerate(self.caps):
                 stamp(a, b, farads / dt, farads / dt * self.charge[k])
@@ -287,20 +312,33 @@ def _diode(vf):
     return build
 
 
-def _bjt(pnp):
+def _bjt(pnp, vce=0.0):
     def build(c, _ref, p, _comp, _closed):
-        c.bjt(p("2"), p("3"), p("1"), pnp)
+        c.bjt(p("2"), p("3"), p("1"), pnp, vce)
 
     return build
 
 
-def _switch(c, _ref, p, _comp, closed):
+def saturating(vce):
+    """BJT builders with a saturation voltage, for ``from_netlist(models=)``."""
+    return {
+        ("Transistor_BJT", "2N3904"): _bjt(False, vce),
+        ("Transistor_BJT", "2N3906"): _bjt(True, vce),
+    }
+
+
+def _switch(c, _ref, p, comp, closed):
     if closed:
-        c.resistor(p("1"), p("2"), 0.05)
+        c.resistor(p("1"), p("2"), SWITCH_RMAX.get(comp.footprint, JUMPER_OHMS))
 
 
-def _fuse(c, _ref, p, _comp, _closed):
-    c.resistor(p("1"), p("2"), 0.1)
+def _spdt(c, _ref, p, comp, closed):
+    """Common B (pin 2) to C (pin 3) when closed, to A (pin 1) when open."""
+    c.resistor(p("2"), p("3") if closed else p("1"), SWITCH_RMAX[comp.footprint])
+
+
+def _fuse(c, _ref, p, comp, _closed):
+    c.resistor(p("1"), p("2"), POLYFUSE_R1MAX[comp.value])
 
 
 def _open_collector_hex(c, ref, p, _comp, _closed):
@@ -327,12 +365,12 @@ MODELS = {
     ("Device", "C"): _c,
     ("Device", "C_Polarized"): _c,
     ("Diode", "BAT85"): _diode(SCHOTTKY),
-    ("Diode", "1N5822"): _diode(SCHOTTKY),
     ("Device", "LED"): _diode(LED_VF),
     ("Transistor_BJT", "2N3904"): _bjt(False),
     ("Transistor_BJT", "2N3906"): _bjt(True),
     ("74xx", "74LS06"): _open_collector_hex,
     ("Switch", "SW_SPST"): _switch,
+    ("Switch", "SW_SPDT"): _spdt,
     ("Jumper", "Jumper_2_Open"): _switch,
     ("Device", "Polyfuse"): _fuse,
 }

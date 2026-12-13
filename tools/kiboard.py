@@ -10,6 +10,13 @@ from pathlib import Path
 from typing import NamedTuple
 
 import kinet
+import netsim
+
+# Sheet resistance of 1 oz (35 um) copper at 20 C, ohms per square.
+COPPER_OHMS_SQ = 1.72e-8 / 35e-6
+
+
+PAD_REACH = 1.5
 
 
 class Pad(NamedTuple):
@@ -98,6 +105,11 @@ class Board:
                     ]
                     self.edges.append((kind, tuple(pts)))
         self.vias = len(kinet.find(self.root, "via"))
+        self.net_names = {n[1]: n[2] for n in kinet.find(self.root, "net")}
+        self.segment_nets = [
+            self.net_names[kinet.value(s, "net")]
+            for s in kinet.find(self.root, "segment")
+        ]
         self.segments = [
             (
                 tuple(float(v) for v in kinet.find(s, "start")[0][1:3]),
@@ -125,6 +137,45 @@ class Board:
         xs = [fp.x + x for x, _ in pts]
         ys = [fp.y + y for _, y in pts]
         return min(xs), min(ys), max(xs), max(ys)
+
+    def net_circuit(self, net):
+        """The net's tracks as a netsim circuit of resistors.
+
+        Track ends within a pad's reach join the pad, named "ref.number";
+        other ends that meet (vias included) join each other.
+        """
+        pads = {
+            (fp.ref, p.number): (p.x, p.y)
+            for fp in self.footprints.values()
+            for p in fp.pads
+            if p.net == net
+        }
+
+        def node(pt):
+            near = min(pads, key=lambda k: math.dist(pads[k], pt))
+            if math.dist(pads[near], pt) < PAD_REACH:
+                return "{}.{}".format(*near)
+            return "{:.3f},{:.3f}".format(*pt)
+
+        circuit = netsim.Circuit()
+        for (start, end, width, _), name in zip(self.segments, self.segment_nets):
+            if name == net:
+                ohms = COPPER_OHMS_SQ * math.dist(start, end) / width
+                circuit.resistor(node(start), node(end), max(ohms, 1e-9))
+        return circuit
+
+    def resistance(self, net, a, b):
+        """Track resistance of net between pads a and b, each (ref, number);
+        infinite if the tracks do not join them."""
+        circuit = self.net_circuit(net)
+        a_node, b_node = "{}.{}".format(*a), "{}.{}".format(*b)
+        circuit.node(a_node)
+        circuit.node(b_node)
+        circuit.source(a_node, 1.0, 1e-6)
+        circuit.resistor(b_node, netsim.GND, 1e-6)
+        v = circuit.solve()
+        amps = v[b_node] / 1e-6
+        return (v[a_node] - v[b_node]) / amps if amps > 1e-9 else math.inf
 
     def track_length(self):
         """Total length of track segments, mm."""

@@ -894,7 +894,7 @@
               (font
                 (size 1.27 1.27))))))
       (embedded_fonts no))
-    (symbol "Connector:Conn_01x02_Pin"
+    (symbol "Connector:Conn_01x03_Pin"
       (pin_numbers
         (hide yes))
       (pin_names
@@ -907,7 +907,7 @@
         (effects
           (font
             (size 1.27 1.27))))
-      (property "Value" "Conn_01x02_Pin"
+      (property "Value" "Conn_01x03_Pin"
         (at 0 0 90)
         (effects
           (font
@@ -924,13 +924,21 @@
           (font
             (size 1.27 1.27))
           (hide yes)))
-      (property "Description" "Generic connector, single row, 01x02, script generated"
+      (property "Description" "Generic connector, single row, 01x03, script generated"
         (at 0 0 0)
         (effects
           (font
             (size 1.27 1.27))
           (hide yes)))
-      (symbol "Conn_01x02_Pin_1_1"
+      (symbol "Conn_01x03_Pin_1_1"
+        (rectangle
+          (start 0.8636 2.667)
+          (end 0 2.413)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type outline)))
         (rectangle
           (start 0.8636 0.127)
           (end 0 -0.127)
@@ -947,6 +955,15 @@
             (type default))
           (fill
             (type outline)))
+        (polyline
+          (pts
+            (xy 1.27 2.54)
+            (xy 0.8636 2.54))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
         (polyline
           (pts
             (xy 1.27 0)
@@ -966,7 +983,7 @@
           (fill
             (type none)))
         (pin passive line
-          (at 5.08 0 180)
+          (at 5.08 2.54 180)
           (length 3.81)
           (name "Pin_1"
             (effects
@@ -977,13 +994,24 @@
               (font
                 (size 1.27 1.27)))))
         (pin passive line
-          (at 5.08 -2.54 180)
+          (at 5.08 0 180)
           (length 3.81)
           (name "Pin_2"
             (effects
               (font
                 (size 1.27 1.27))))
           (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 5.08 -2.54 180)
+          (length 3.81)
+          (name "Pin_3"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
             (effects
               (font
                 (size 1.27 1.27))))))
@@ -1259,7 +1287,7 @@
       (embedded_fonts no)))
   (symbol
     (lib_id "Connector_Generic:Conn_02x22_Odd_Even")
-    (at 123.19 82.55 0)
+    (at 144.78 93.98 0)
     (unit 1)
     (exclude_from_sim no)
     (in_bom yes)
@@ -1268,31 +1296,31 @@
     (fields_autoplaced yes)
     (uuid 50d047f4-b1f2-5730-89da-ee0e391f53f7)
     (property "Reference" "J1"
-      (at 114.87 82.87 0)
+      (at 153.3 94.3 0)
       (effects
         (font
           (size 1.27 1.27))
-        (justify right)))
+        (justify left)))
     (property "Value" "PAL-II Application"
-      (at 114.87 84.77 0)
+      (at 153.3 96.2 0)
       (effects
         (font
           (size 1.27 1.27))
-        (justify right)))
+        (justify left)))
     (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_2x22_P2.54mm_Horizontal"
-      (at 123.19 82.55 0)
+      (at 144.78 93.98 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" "~"
-      (at 123.19 82.55 0)
+      (at 144.78 93.98 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Description" "Generic connector, double row, 02x22, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
-      (at 123.19 82.55 0)
+      (at 144.78 93.98 0)
       (effects
         (font
           (size 1.27 1.27))
@@ -1391,8 +1419,8 @@
           (reference "J1")
           (unit 1)))))
   (symbol
-    (lib_id "Connector:Conn_01x02_Pin")
-    (at 153.67 86.36 0)
+    (lib_id "Connector:Conn_01x03_Pin")
+    (at 127 50.8 270)
     (unit 1)
     (exclude_from_sim no)
     (in_bom yes)
@@ -1401,29 +1429,31 @@
     (fields_autoplaced yes)
     (uuid 8aa3c322-23ed-5914-9065-f272c20998aa)
     (property "Reference" "J6"
-      (at 153.01 81.74 0)
+      (at 133.21 49.19 90)
       (effects
         (font
-          (size 1.27 1.27))))
-    (property "Value" "E-6 NMI, E-7 RST"
-      (at 153.01 93.52 0)
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "E-6 NMI, E-7 RST, E-22 GND"
+      (at 133.21 51.09 90)
       (effects
         (font
-          (size 1.27 1.27))))
-    (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
-      (at 153.67 86.36 0)
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+      (at 127 50.8 270)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" "~"
-      (at 153.67 86.36 0)
+      (at 127 50.8 270)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Description" "Generic connector, single row, 01x02, script generated"
-      (at 153.67 86.36 0)
+    (property "Description" "Generic connector, single row, 01x03, script generated"
+      (at 127 50.8 270)
       (effects
         (font
           (size 1.27 1.27))
@@ -1432,6 +1462,8 @@
       (uuid fc961078-23cb-5b75-8a70-27e9d81d0961))
     (pin "2"
       (uuid 54c4d251-0042-570d-a6b7-d24068183a14))
+    (pin "3"
+      (uuid e15d41db-a86d-505b-b81e-5ce8ade233d5))
     (instances
       (project "kimdos-adapter"
         (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/ea162478-f603-568b-a0f7-ad929e9a3d66"
@@ -1439,7 +1471,7 @@
           (unit 1)))))
   (symbol
     (lib_id "Jumper:Jumper_2_Open")
-    (at 125.73 119.38 0)
+    (at 147.32 130.81 0)
     (unit 1)
     (exclude_from_sim no)
     (in_bom yes)
@@ -1448,29 +1480,29 @@
     (fields_autoplaced yes)
     (uuid be6d325c-3fed-5f25-ab3c-e298babcb19f)
     (property "Reference" "JP1"
-      (at 125.3 114.5 0)
+      (at 146.89 125.93 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Value" "TTY"
-      (at 125.3 123.75 0)
+      (at 146.89 135.18 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
-      (at 125.73 119.38 0)
+      (at 147.32 130.81 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" "~"
-      (at 125.73 119.38 0)
+      (at 147.32 130.81 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Description" "Jumper, 2-pole, open"
-      (at 125.73 119.38 0)
+      (at 147.32 130.81 0)
       (effects
         (font
           (size 1.27 1.27))
@@ -1486,312 +1518,352 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 110.49 119.38)
-      (xy 120.65 119.38))
+      (xy 132.08 130.81)
+      (xy 142.24 130.81))
     (stroke
       (width 0)
       (type default))
-    (uuid 875656bc-c502-5cb8-b60b-418467a9fbf3))
+    (uuid 01f3ce8e-948e-5c84-89b1-a2e029c6311f))
   (wire
     (pts
-      (xy 110.49 107.95)
-      (xy 118.11 107.95))
+      (xy 132.08 119.38)
+      (xy 139.7 119.38))
     (stroke
       (width 0)
       (type default))
-    (uuid 48d36ab9-e808-5a2e-8a90-90f7e06fc38a))
+    (uuid b94ce1fd-2af9-51cc-a5d8-f5aaa16dcb79))
   (wire
     (pts
-      (xy 110.49 119.38)
-      (xy 110.49 107.95))
+      (xy 132.08 130.81)
+      (xy 132.08 119.38))
     (stroke
       (width 0)
       (type default))
-    (uuid 4498c2fa-bdeb-5a8b-a25c-67a4c3f95c8c))
+    (uuid de1b05c8-0f5a-575c-8bbc-64ba19f1165e))
   (wire
     (pts
-      (xy 130.81 119.38)
-      (xy 143.51 119.38))
+      (xy 152.4 130.81)
+      (xy 165.1 130.81))
     (stroke
       (width 0)
       (type default))
-    (uuid 2d645821-dbb1-54f2-87f2-6b0dba444987))
+    (uuid 08f3c313-a664-56ab-a1f6-9c3e3d5727e0))
   (wire
     (pts
-      (xy 130.81 100.33)
-      (xy 143.51 100.33))
+      (xy 152.4 111.76)
+      (xy 165.1 111.76))
     (stroke
       (width 0)
       (type default))
-    (uuid 297822a2-2907-5d10-a63e-46b9a24140ab))
+    (uuid 0cb655e4-ec52-585c-b866-e20d0226df04))
   (wire
     (pts
-      (xy 143.51 119.38)
-      (xy 143.51 100.33))
+      (xy 165.1 130.81)
+      (xy 165.1 111.76))
     (stroke
       (width 0)
       (type default))
-    (uuid b9e6ad00-5ac0-5af0-90a6-c2d715251adf))
+    (uuid b284584d-e771-552a-8c61-4ccbe855108c))
   (symbol
     (lib_id "power:GND")
-    (at 118.11 57.15 270)
+    (at 139.7 68.58 270)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid b7508d82-5f32-5679-aff6-319d1325c085)
-    (property "Reference" "#PWR037"
-      (at 118.11 55.879999999999995 0)
+    (uuid f67351e2-4064-56cd-a384-fb09afc6578d)
+    (property "Reference" "#PWR048"
+      (at 139.7 67.31 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Value" "GND"
-      (at 114.3 57.15 0)
+      (at 135.89 68.58 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify right)))
     (property "Footprint" ""
-      (at 118.11 57.15 0)
+      (at 139.7 68.58 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" ""
-      (at 118.11 57.15 0)
+      (at 139.7 68.58 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (pin "1"
-      (uuid 8ae1f3fb-88ec-5447-adf7-251d765e8d9c))
+      (uuid 19299862-3ea2-50f2-b3d8-97e0f487d82f))
     (instances
       (project "kimdos-adapter"
         (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/ea162478-f603-568b-a0f7-ad929e9a3d66"
-          (reference "#PWR037")
+          (reference "#PWR048")
           (unit 1)))))
   (hierarchical_label "PA3"
     (shape bidirectional)
-    (at 118.11 59.69 180)
+    (at 139.7 71.12 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid 84de7e34-44e7-5218-859c-0ea379fe287d))
+    (uuid a42d7813-51b1-585e-b41d-ce9f80937bdb))
   (hierarchical_label "PA1"
     (shape bidirectional)
-    (at 118.11 64.77 180)
+    (at 139.7 76.2 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid 45ec8541-4c12-5a19-9652-cd1bc675b815))
+    (uuid 9bde8e79-4c51-5b90-af2c-023e69cc9524))
   (hierarchical_label "PA4"
     (shape bidirectional)
-    (at 118.11 67.31 180)
+    (at 139.7 78.74 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid 29b0bbcd-20b0-5ea8-b503-ed7f32dd530e))
+    (uuid 8c6c8418-388b-55df-a150-1aa83e0a809e))
   (hierarchical_label "PA5"
     (shape bidirectional)
-    (at 118.11 69.85 180)
+    (at 139.7 81.28 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid 27126f02-bfbf-57ff-a70f-0f9826e10759))
+    (uuid db84f1a4-1fc8-5610-ad13-8e2fcad02084))
   (global_label "CLK"
     (shape bidirectional)
-    (at 118.11 72.39 180)
+    (at 139.7 83.82 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid 2c0d76af-c00c-5658-b512-5451b13607e8))
+    (uuid d5309a5e-8f0e-5b42-af29-3d7b6b115738))
   (global_label "DATA"
     (shape bidirectional)
-    (at 118.11 74.93 180)
+    (at 139.7 86.36 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid d7b03876-3434-521b-9364-1c84c3bf3015))
+    (uuid 5f655167-1ca7-552d-8e92-814c2ff504e7))
   (hierarchical_label "PA0"
     (shape bidirectional)
-    (at 118.11 90.17 180)
+    (at 139.7 101.6 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid be966784-09f3-5568-835d-f929ed1e03ad))
+    (uuid 4b6420b8-1887-5ee3-aa0c-75404862dcf3))
   (symbol
     (lib_id "power:+5V")
-    (at 130.81 57.15 270)
+    (at 152.4 68.58 270)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid be27abef-030a-5b62-b6d3-27263c69e048)
-    (property "Reference" "#PWR038"
-      (at 130.81 55.879999999999995 0)
+    (uuid 1d4589b0-905e-5a19-9c6f-dd42e9c9e5fa)
+    (property "Reference" "#PWR049"
+      (at 152.4 67.31 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Value" "+5V"
-      (at 134.62 57.15 0)
+      (at 156.21 68.58 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" ""
-      (at 130.81 57.15 0)
+      (at 152.4 68.58 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" ""
-      (at 130.81 57.15 0)
+      (at 152.4 68.58 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (pin "1"
-      (uuid f4ca95c9-0e85-5c05-afce-f2d69d491e85))
+      (uuid cdf84bb3-8303-5aef-9d11-d120c91bdaa3))
     (instances
       (project "kimdos-adapter"
         (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/ea162478-f603-568b-a0f7-ad929e9a3d66"
-          (reference "#PWR038")
+          (reference "#PWR049")
           (unit 1)))))
   (hierarchical_label "TTY_KYBD"
     (shape bidirectional)
-    (at 130.81 95.25 0)
+    (at 152.4 106.68 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid 41662386-f8ee-53e5-91fa-1f009565b66c))
+    (uuid 70586ce8-4501-5304-97d6-79e5d4ae703f))
   (hierarchical_label "TTY_PTR"
     (shape bidirectional)
-    (at 130.81 97.79 0)
+    (at 152.4 109.22 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid 609d46bb-4440-5536-8c07-f70a9c49825b))
+    (uuid 7cb9544c-d37a-50e4-8495-95ca76ffbf12))
   (hierarchical_label "NMI"
     (shape bidirectional)
-    (at 158.75 86.36 0)
+    (at 129.54 55.88 270)
     (effects
       (font
         (size 1.27 1.27))
-      (justify left))
-    (uuid a411f162-b654-52ad-8615-a835f8cb89c8))
+      (justify right))
+    (uuid fbdca029-5d44-588b-a0ac-e79b966f756f))
   (hierarchical_label "RST"
     (shape bidirectional)
-    (at 158.75 88.9 0)
+    (at 127 55.88 270)
     (effects
       (font
         (size 1.27 1.27))
-      (justify left))
-    (uuid b956af27-1e37-5f6b-8f51-bd9c1a61b0fe))
+      (justify right))
+    (uuid a77645dc-75e5-5e4e-ad4d-7fc06f9f7f19))
+  (symbol
+    (lib_id "power:GND")
+    (at 124.46 55.88 0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 2153953e-9376-5c0f-b858-a489f4bd1b17)
+    (property "Reference" "#PWR050"
+      (at 124.46 54.61 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Value" "GND"
+      (at 124.46 60.89 90)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 124.46 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 124.46 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid c3c40335-a1a6-5a96-8ea7-38ebd476f94a))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/ea162478-f603-568b-a0f7-ad929e9a3d66"
+          (reference "#PWR050")
+          (unit 1)))))
   (no_connect
-    (at 118.11 62.23)
-    (uuid 1e84719c-fa52-5322-ba9d-79ef701261c8))
+    (at 139.7 73.66)
+    (uuid fa6c5b02-4891-544e-a6e4-4c7cf8c56ae8))
   (no_connect
-    (at 118.11 77.47)
-    (uuid 8db82a5b-e95a-5da4-98b8-7e301fff8f97))
+    (at 139.7 88.9)
+    (uuid b2cbbf25-5cf8-566d-9cb1-30404db85cbc))
   (no_connect
-    (at 118.11 80.01)
-    (uuid f9fb3358-52a8-5844-9d83-1dfd9e805e4c))
+    (at 139.7 91.44)
+    (uuid a73fed1f-2386-5d46-b2fc-1fcc3d16f47a))
   (no_connect
-    (at 118.11 82.55)
-    (uuid 9e5586ce-111b-5207-b0b4-9b3507c967ac))
+    (at 139.7 93.98)
+    (uuid 3976aada-b1c4-582f-9913-d6f78fcaef1d))
   (no_connect
-    (at 118.11 85.09)
-    (uuid cc6a913e-efba-50ff-b723-ccaf37a0eaf5))
+    (at 139.7 96.52)
+    (uuid 97428dfe-d278-58b5-b5d5-e74af5f43be7))
   (no_connect
-    (at 118.11 87.63)
-    (uuid 29c5fbf0-7603-501e-a7ec-bc187b1310a2))
+    (at 139.7 99.06)
+    (uuid aa1f3287-dc5c-5534-88de-1f9a24406f55))
   (no_connect
-    (at 118.11 92.71)
-    (uuid a6255a10-9496-5ca3-b86f-fd7b74436ad9))
+    (at 139.7 104.14)
+    (uuid e439f3f8-4854-545c-a2e0-2131a7173361))
   (no_connect
-    (at 118.11 95.25)
-    (uuid 87d1bd1f-6f3f-544b-a60a-76f2b9359ed4))
+    (at 139.7 106.68)
+    (uuid 41068832-c499-52c0-aa0b-99e3ad8d3e21))
   (no_connect
-    (at 118.11 97.79)
-    (uuid e4fa4ca1-29a1-5bb8-a2cb-a81e34137390))
+    (at 139.7 109.22)
+    (uuid 650a0253-1353-5bb9-94bc-e2a03a291b92))
   (no_connect
-    (at 118.11 100.33)
-    (uuid 833624bb-b795-5912-8a25-05c43f042940))
+    (at 139.7 111.76)
+    (uuid b57b6d92-b4de-5f67-b0fa-6a78b582ed39))
   (no_connect
-    (at 118.11 102.87)
-    (uuid 23e8d7d7-89ef-5703-870b-5f4e08407d4b))
+    (at 139.7 114.3)
+    (uuid e926508a-d27d-52a9-8741-f3b672556d92))
   (no_connect
-    (at 118.11 105.41)
-    (uuid 2c251153-7e8a-5e76-b72a-f6482cd9a427))
+    (at 139.7 116.84)
+    (uuid 6151fa9b-d59b-5fea-8320-47eef3c9a59e))
   (no_connect
-    (at 118.11 110.49)
-    (uuid 771de643-d976-589b-ad8a-5d5d1381799d))
+    (at 139.7 121.92)
+    (uuid c0d22a73-9977-5d05-8748-b732d5ed4c5b))
   (no_connect
-    (at 130.81 59.69)
-    (uuid a0d247b8-684b-5e2b-b3c1-10052f826bc2))
+    (at 152.4 71.12)
+    (uuid 76fb3694-33fd-5b9f-a6bb-7b7cc6774457))
   (no_connect
-    (at 130.81 62.23)
-    (uuid fe292066-2bda-5ca4-8434-87eb79485989))
+    (at 152.4 73.66)
+    (uuid a6f8829d-5106-5318-80ea-c80279bfddca))
   (no_connect
-    (at 130.81 64.77)
-    (uuid 288b104d-2108-598b-afc9-b5f0e4ba1ba6))
+    (at 152.4 76.2)
+    (uuid 8eb68bb2-74ea-5c3d-abb4-1b7b07acc0ea))
   (no_connect
-    (at 130.81 67.31)
-    (uuid 2e1996b3-43f2-594c-abe9-d53b98abbc75))
+    (at 152.4 78.74)
+    (uuid a0184c4f-9008-5ab7-a3f1-85a297005c2e))
   (no_connect
-    (at 130.81 69.85)
-    (uuid 09f7a162-0b24-5eb3-a618-90309846bf97))
+    (at 152.4 81.28)
+    (uuid 4b9ee18e-4d5c-5901-a163-0bee583f4fc5))
   (no_connect
-    (at 130.81 72.39)
-    (uuid 38645af7-5acc-5b0c-a433-e790e48af3a5))
+    (at 152.4 83.82)
+    (uuid 932aeabe-3434-5ff5-b124-75ac56cc81f6))
   (no_connect
-    (at 130.81 74.93)
-    (uuid b166744e-9d6f-5826-90fc-b04419f8d9d0))
+    (at 152.4 86.36)
+    (uuid 5814784d-75ed-58f7-9b5c-e86d8148c2d4))
   (no_connect
-    (at 130.81 77.47)
-    (uuid 77f61f2b-bd37-5335-9db6-fa9543aaeb67))
+    (at 152.4 88.9)
+    (uuid 1ff0f955-a8e0-5024-a4ca-ee7e40625852))
   (no_connect
-    (at 130.81 80.01)
-    (uuid 6ad94f0c-4268-5d03-9ade-51a6674252b8))
+    (at 152.4 91.44)
+    (uuid b719679b-8952-5d6a-b917-6c936af871e2))
   (no_connect
-    (at 130.81 82.55)
-    (uuid f5563e76-7dd6-5068-9920-bcf118d7b7b4))
+    (at 152.4 93.98)
+    (uuid 9698b12e-ea93-5de7-bd35-0a2e384154fc))
   (no_connect
-    (at 130.81 85.09)
-    (uuid 18fc5798-18d6-5e30-98e7-0f8e29978d09))
+    (at 152.4 96.52)
+    (uuid b2e5fb61-403c-5e5b-8103-b882d3b3c4c3))
   (no_connect
-    (at 130.81 87.63)
-    (uuid d91cf91c-5202-5400-856c-aa9fd4e9f7bf))
+    (at 152.4 99.06)
+    (uuid 62eb5fd6-d83b-5458-bd97-cb478e6af6eb))
   (no_connect
-    (at 130.81 90.17)
-    (uuid b16ac265-2292-5e06-9e35-390b42d89916))
+    (at 152.4 101.6)
+    (uuid 8a759c7f-c703-5406-8404-adbf9d3b3cac))
   (no_connect
-    (at 130.81 92.71)
-    (uuid b81f78d9-bd99-5666-8c7c-41727191c448))
+    (at 152.4 104.14)
+    (uuid dffe4c0a-c6bd-5020-b372-30c9cc49e860))
   (no_connect
-    (at 130.81 102.87)
-    (uuid d48ca2b3-6852-53fb-bef1-2a8ad766ad03))
+    (at 152.4 114.3)
+    (uuid 9b9d4c3f-a2c7-59bf-bdf7-ff81e95363c5))
   (no_connect
-    (at 130.81 105.41)
-    (uuid 00e0ab09-2896-51de-a28c-203fc85a6de9))
+    (at 152.4 116.84)
+    (uuid 74cd660a-e9f9-5f85-ae97-7c33506cbb0e))
   (no_connect
-    (at 130.81 107.95)
-    (uuid be1ef03f-f11a-5296-9834-42764fe439f0))
+    (at 152.4 119.38)
+    (uuid 93a3e6eb-3980-5758-b870-2ea3b7767d14))
   (no_connect
-    (at 130.81 110.49)
-    (uuid da94b1ff-5176-50a8-b8db-3d5fee6c4ca0)))
+    (at 152.4 121.92)
+    (uuid 92d63ce3-871f-5c81-b59a-be93c9bb99d2)))

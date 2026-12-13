@@ -1786,7 +1786,7 @@
       (embedded_fonts no)))
   (symbol
     (lib_id "Device:C")
-    (at 106.68 46.99 0)
+    (at 106.68 113.03 0)
     (unit 1)
     (exclude_from_sim no)
     (in_bom yes)
@@ -1795,31 +1795,31 @@
     (fields_autoplaced yes)
     (uuid 35934188-134a-5d6b-b26d-8654edb66eab)
     (property "Reference" "C2"
-      (at 109.61 46.04 0)
+      (at 109.61 112.08 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Value" "100nF"
-      (at 109.61 47.94 0)
+      (at 109.61 113.98 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
-      (at 106.68 46.99 0)
+      (at 106.68 113.03 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" "~"
-      (at 106.68 46.99 0)
+      (at 106.68 113.03 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Description" "Unpolarized capacitor"
-      (at 106.68 46.99 0)
+      (at 106.68 113.03 0)
       (effects
         (font
           (size 1.27 1.27))
@@ -1835,7 +1835,7 @@
           (unit 1)))))
   (symbol
     (lib_id "Diode:BAT85")
-    (at 161.29 97.79 180)
+    (at 161.29 57.15 180)
     (unit 1)
     (exclude_from_sim no)
     (in_bom yes)
@@ -1844,29 +1844,29 @@
     (fields_autoplaced yes)
     (uuid 961e37d2-782c-5520-9a1c-8c83a72f9c20)
     (property "Reference" "D7"
-      (at 161.29 91.26 0)
+      (at 161.29 50.62 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Value" "BAT85"
-      (at 161.29 93.17 0)
+      (at 161.29 52.53 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal"
-      (at 161.29 97.79 180)
+      (at 161.29 57.15 180)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAT85.pdf"
-      (at 161.29 97.79 180)
+      (at 161.29 57.15 180)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Description" "30V 0.2A Schottky barrier single diode, DO-35"
-      (at 161.29 97.79 180)
+      (at 161.29 57.15 180)
       (effects
         (font
           (size 1.27 1.27))
@@ -1882,7 +1882,7 @@
           (unit 1)))))
   (symbol
     (lib_id "Connector:Conn_01x13_Socket")
-    (at 157.48 121.92 180)
+    (at 157.48 81.28 180)
     (mirror x)
     (unit 1)
     (exclude_from_sim no)
@@ -1892,29 +1892,29 @@
     (fields_autoplaced yes)
     (uuid d8b63069-92b8-50ca-9e17-f2aa36fd9d06)
     (property "Reference" "J2"
-      (at 161.37 141.78 0)
+      (at 161.37 101.14 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Value" "uIEC/SD"
-      (at 161.37 143.69 0)
+      (at 161.37 103.05 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x13_P2.54mm_Vertical"
-      (at 157.48 121.92 180)
+      (at 157.48 81.28 180)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" "~"
-      (at 157.48 121.92 180)
+      (at 157.48 81.28 180)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Description" "Generic connector, single row, 01x13, script generated"
-      (at 157.48 121.92 180)
+      (at 157.48 81.28 180)
       (effects
         (font
           (size 1.27 1.27))
@@ -1952,7 +1952,7 @@
           (unit 1)))))
   (symbol
     (lib_id "Connector:DIN-6")
-    (at 144.78 114.3 0)
+    (at 144.78 73.66 0)
     (mirror x)
     (unit 1)
     (exclude_from_sim no)
@@ -1962,31 +1962,31 @@
     (fields_autoplaced yes)
     (uuid ab0150eb-247b-5c0f-9bb7-47bf79c77712)
     (property "Reference" "J3"
-      (at 137.16 104.83 0)
+      (at 137.16 64.19 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Value" "IEC"
-      (at 137.16 123.77 0)
+      (at 137.16 83.13 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "kimdos:DIN-6_240deg_Cliff_FM6726_Horizontal"
-      (at 144.78 114.3 0)
+      (at 144.78 73.66 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" "http://www.mouser.com/ds/2/18/40_c091_abd_e-75918.pdf"
-      (at 144.78 114.3 0)
+      (at 144.78 73.66 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Description" "6-pin DIN connector"
-      (at 144.78 114.3 0)
+      (at 144.78 73.66 0)
       (effects
         (font
           (size 1.27 1.27))
@@ -2010,7 +2010,7 @@
           (unit 1)))))
   (symbol
     (lib_id "Connector:Conn_01x03_Pin")
-    (at 184.15 129.54 270)
+    (at 184.15 88.9 270)
     (unit 1)
     (exclude_from_sim no)
     (in_bom yes)
@@ -2019,31 +2019,31 @@
     (fields_autoplaced yes)
     (uuid cc671b81-897a-5c2f-9c60-75c264b659dd)
     (property "Reference" "J7"
-      (at 190.36 127.93 90)
+      (at 190.36 87.29 90)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Value" "uIEC serial"
-      (at 190.36 129.83 90)
+      (at 190.36 89.19 90)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
-      (at 184.15 129.54 270)
+      (at 184.15 88.9 270)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" "~"
-      (at 184.15 129.54 270)
+      (at 184.15 88.9 270)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Description" "Generic connector, single row, 01x03, script generated"
-      (at 184.15 129.54 270)
+      (at 184.15 88.9 270)
       (effects
         (font
           (size 1.27 1.27))
@@ -2061,7 +2061,7 @@
           (unit 1)))))
   (symbol
     (lib_id "Jumper:Jumper_2_Open")
-    (at 149.86 97.79 0)
+    (at 149.86 57.15 0)
     (unit 1)
     (exclude_from_sim no)
     (in_bom yes)
@@ -2070,29 +2070,29 @@
     (fields_autoplaced yes)
     (uuid 2d67b02b-c0c1-5233-b872-1e74e58bcf65)
     (property "Reference" "JP4"
-      (at 149.43 91.01 0)
+      (at 149.43 50.37 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Value" "RST to IEC"
-      (at 149.43 92.91 0)
+      (at 149.43 52.27 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
-      (at 149.86 97.79 0)
+      (at 149.86 57.15 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" "~"
-      (at 149.86 97.79 0)
+      (at 149.86 57.15 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Description" "Jumper, 2-pole, open"
-      (at 149.86 97.79 0)
+      (at 149.86 57.15 0)
       (effects
         (font
           (size 1.27 1.27))
@@ -2108,7 +2108,7 @@
           (unit 1)))))
   (symbol
     (lib_id "Device:R")
-    (at 128.27 87.63 0)
+    (at 128.27 46.99 0)
     (unit 1)
     (exclude_from_sim no)
     (in_bom yes)
@@ -2117,31 +2117,31 @@
     (fields_autoplaced yes)
     (uuid 5f7d4b7d-9da7-5337-86e6-e59beceec804)
     (property "Reference" "R2"
-      (at 131.43 86.68 0)
+      (at 131.43 46.04 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Value" "1k"
-      (at 131.43 88.58 0)
+      (at 131.43 47.94 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-      (at 128.27 87.63 0)
+      (at 128.27 46.99 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" "~"
-      (at 128.27 87.63 0)
+      (at 128.27 46.99 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Description" "Resistor"
-      (at 128.27 87.63 0)
+      (at 128.27 46.99 0)
       (effects
         (font
           (size 1.27 1.27))
@@ -2157,7 +2157,7 @@
           (unit 1)))))
   (symbol
     (lib_id "Device:R")
-    (at 179.07 113.03 0)
+    (at 179.07 72.39 0)
     (unit 1)
     (exclude_from_sim no)
     (in_bom yes)
@@ -2166,31 +2166,31 @@
     (fields_autoplaced yes)
     (uuid 96cd8f58-872d-52b3-a9ee-41874ccf1ad6)
     (property "Reference" "R3"
-      (at 177.15 118.69 0)
+      (at 177.15 78.05 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify right)))
     (property "Value" "1k"
-      (at 177.15 120.6 0)
+      (at 177.15 79.96 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify right)))
     (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-      (at 179.07 113.03 0)
+      (at 179.07 72.39 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" "~"
-      (at 179.07 113.03 0)
+      (at 179.07 72.39 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Description" "Resistor"
-      (at 179.07 113.03 0)
+      (at 179.07 72.39 0)
       (effects
         (font
           (size 1.27 1.27))
@@ -2206,7 +2206,7 @@
           (unit 1)))))
   (symbol
     (lib_id "Device:R")
-    (at 138.43 87.63 180)
+    (at 138.43 46.99 180)
     (mirror x)
     (unit 1)
     (exclude_from_sim no)
@@ -2216,31 +2216,31 @@
     (fields_autoplaced yes)
     (uuid 8287fd36-c08b-5749-b528-95a6da9aab84)
     (property "Reference" "R4"
-      (at 140.35 86.68 0)
+      (at 140.35 46.04 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify right)))
     (property "Value" "1k"
-      (at 140.35 88.58 0)
+      (at 140.35 47.94 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify right)))
     (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-      (at 138.43 87.63 180)
+      (at 138.43 46.99 180)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" "~"
-      (at 138.43 87.63 180)
+      (at 138.43 46.99 180)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Description" "Resistor"
-      (at 138.43 87.63 180)
+      (at 138.43 46.99 180)
       (effects
         (font
           (size 1.27 1.27))
@@ -2256,7 +2256,7 @@
           (unit 1)))))
   (symbol
     (lib_id "Device:R")
-    (at 185.42 107.95 0)
+    (at 185.42 67.31 0)
     (unit 1)
     (exclude_from_sim no)
     (in_bom yes)
@@ -2265,31 +2265,31 @@
     (fields_autoplaced yes)
     (uuid 03cad314-b885-56d9-80e3-8381b69755c4)
     (property "Reference" "R5"
-      (at 188.58 107 0)
+      (at 188.58 66.36 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Value" "1k"
-      (at 188.58 108.9 0)
+      (at 188.58 68.26 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-      (at 185.42 107.95 0)
+      (at 185.42 67.31 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" "~"
-      (at 185.42 107.95 0)
+      (at 185.42 67.31 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Description" "Resistor"
-      (at 185.42 107.95 0)
+      (at 185.42 67.31 0)
       (effects
         (font
           (size 1.27 1.27))
@@ -2305,7 +2305,7 @@
           (unit 1)))))
   (symbol
     (lib_id "74xx:74LS06")
-    (at 120.65 121.92 0)
+    (at 120.65 81.28 0)
     (unit 1)
     (exclude_from_sim no)
     (in_bom yes)
@@ -2314,37 +2314,37 @@
     (fields_autoplaced yes)
     (uuid ffe0a19b-a794-5a89-bab5-29981e47faee)
     (property "Reference" "U1"
-      (at 120.65 116.26 0)
+      (at 120.65 75.62 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Value" "7406"
-      (at 120.65 127.58 0)
+      (at 120.65 86.94 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "Package_DIP:DIP-14_W7.62mm_Socket"
-      (at 120.65 121.92 0)
+      (at 120.65 81.28 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" "http://www.ti.com/lit/gpn/sn74LS06"
-      (at 120.65 121.92 0)
+      (at 120.65 81.28 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Description" "Inverter Open Collect"
-      (at 120.65 121.92 0)
+      (at 120.65 81.28 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (pin "2"
-      (uuid 08c35f48-c601-5640-8ea0-227a46a69df7))
     (pin "1"
       (uuid 178c054f-f064-5b29-a4cc-5c113c7d6a2a))
+    (pin "2"
+      (uuid 08c35f48-c601-5640-8ea0-227a46a69df7))
     (instances
       (project "kimdos-adapter"
         (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/8affb537-f7f9-5297-a523-2feea29ea737"
@@ -2352,7 +2352,7 @@
           (unit 1)))))
   (symbol
     (lib_id "74xx:74LS06")
-    (at 144.78 129.54 0)
+    (at 144.78 88.9 0)
     (unit 2)
     (exclude_from_sim no)
     (in_bom yes)
@@ -2361,29 +2361,29 @@
     (fields_autoplaced yes)
     (uuid a12fe92f-0616-51c6-9590-6203962f53c0)
     (property "Reference" "U1"
-      (at 144.78 135.2 0)
+      (at 144.78 94.56 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Value" "7406"
-      (at 144.78 137.11 0)
+      (at 144.78 96.47 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "Package_DIP:DIP-14_W7.62mm_Socket"
-      (at 144.78 129.54 0)
+      (at 144.78 88.9 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" "http://www.ti.com/lit/gpn/sn74LS06"
-      (at 144.78 129.54 0)
+      (at 144.78 88.9 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Description" "Inverter Open Collect"
-      (at 144.78 129.54 0)
+      (at 144.78 88.9 0)
       (effects
         (font
           (size 1.27 1.27))
@@ -2399,7 +2399,7 @@
           (unit 2)))))
   (symbol
     (lib_id "74xx:74LS06")
-    (at 130.81 99.06 0)
+    (at 130.81 58.42 0)
     (unit 3)
     (exclude_from_sim no)
     (in_bom yes)
@@ -2408,37 +2408,37 @@
     (fields_autoplaced yes)
     (uuid 9e8e16f2-5fa7-56f7-a46c-2c58edd775a7)
     (property "Reference" "U1"
-      (at 130.81 93.4 0)
+      (at 130.81 52.76 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Value" "7406"
-      (at 130.81 104.72 0)
+      (at 130.81 64.08 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "Package_DIP:DIP-14_W7.62mm_Socket"
-      (at 130.81 99.06 0)
+      (at 130.81 58.42 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" "http://www.ti.com/lit/gpn/sn74LS06"
-      (at 130.81 99.06 0)
+      (at 130.81 58.42 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Description" "Inverter Open Collect"
-      (at 130.81 99.06 0)
+      (at 130.81 58.42 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (pin "6"
-      (uuid 20b1f5b7-4244-5f54-93cc-ace60f213b5b))
     (pin "5"
       (uuid 9a2bff8c-34e1-5b64-bc05-6975a8d4c5a2))
+    (pin "6"
+      (uuid 20b1f5b7-4244-5f54-93cc-ace60f213b5b))
     (instances
       (project "kimdos-adapter"
         (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/8affb537-f7f9-5297-a523-2feea29ea737"
@@ -2446,7 +2446,7 @@
           (unit 3)))))
   (symbol
     (lib_id "74xx:74LS06")
-    (at 158.75 45.72 90)
+    (at 158.75 111.76 90)
     (unit 4)
     (exclude_from_sim no)
     (in_bom yes)
@@ -2455,39 +2455,39 @@
     (fields_autoplaced yes)
     (uuid a5385c29-cc29-5153-af17-f55195dfe74b)
     (property "Reference" "U1"
-      (at 163.46 44.77 90)
+      (at 163.46 110.81 90)
       (effects
         (font
           (size 1.27 1.27))
         (justify right)))
     (property "Value" "7406"
-      (at 163.46 46.67 90)
+      (at 163.46 112.71 90)
       (effects
         (font
           (size 1.27 1.27))
         (justify right)))
     (property "Footprint" "Package_DIP:DIP-14_W7.62mm_Socket"
-      (at 158.75 45.72 90)
+      (at 158.75 111.76 90)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" "http://www.ti.com/lit/gpn/sn74LS06"
-      (at 158.75 45.72 90)
+      (at 158.75 111.76 90)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Description" "Inverter Open Collect"
-      (at 158.75 45.72 90)
+      (at 158.75 111.76 90)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (pin "9"
-      (uuid 868f9f55-1430-5b75-95c2-9cb6f3db434d))
     (pin "8"
       (uuid 93cca04f-1cf2-53b4-ac40-56b1c0f94081))
+    (pin "9"
+      (uuid 868f9f55-1430-5b75-95c2-9cb6f3db434d))
     (instances
       (project "kimdos-adapter"
         (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/8affb537-f7f9-5297-a523-2feea29ea737"
@@ -2495,7 +2495,7 @@
           (unit 4)))))
   (symbol
     (lib_id "74xx:74LS06")
-    (at 172.72 45.72 90)
+    (at 172.72 111.76 90)
     (unit 5)
     (exclude_from_sim no)
     (in_bom yes)
@@ -2504,31 +2504,31 @@
     (fields_autoplaced yes)
     (uuid d3669375-040b-5599-a856-d22990ef8f53)
     (property "Reference" "U1"
-      (at 177.43 44.77 90)
+      (at 177.43 110.81 90)
       (effects
         (font
           (size 1.27 1.27))
         (justify right)))
     (property "Value" "7406"
-      (at 177.43 46.67 90)
+      (at 177.43 112.71 90)
       (effects
         (font
           (size 1.27 1.27))
         (justify right)))
     (property "Footprint" "Package_DIP:DIP-14_W7.62mm_Socket"
-      (at 172.72 45.72 90)
+      (at 172.72 111.76 90)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" "http://www.ti.com/lit/gpn/sn74LS06"
-      (at 172.72 45.72 90)
+      (at 172.72 111.76 90)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Description" "Inverter Open Collect"
-      (at 172.72 45.72 90)
+      (at 172.72 111.76 90)
       (effects
         (font
           (size 1.27 1.27))
@@ -2544,7 +2544,7 @@
           (unit 5)))))
   (symbol
     (lib_id "74xx:74LS06")
-    (at 187.96 45.72 90)
+    (at 187.96 111.76 90)
     (unit 6)
     (exclude_from_sim no)
     (in_bom yes)
@@ -2553,39 +2553,39 @@
     (fields_autoplaced yes)
     (uuid fa38dfe7-9605-58ea-a0d3-9f843d3f20d0)
     (property "Reference" "U1"
-      (at 192.67 44.77 90)
+      (at 192.67 110.81 90)
       (effects
         (font
           (size 1.27 1.27))
         (justify right)))
     (property "Value" "7406"
-      (at 192.67 46.67 90)
+      (at 192.67 112.71 90)
       (effects
         (font
           (size 1.27 1.27))
         (justify right)))
     (property "Footprint" "Package_DIP:DIP-14_W7.62mm_Socket"
-      (at 187.96 45.72 90)
+      (at 187.96 111.76 90)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" "http://www.ti.com/lit/gpn/sn74LS06"
-      (at 187.96 45.72 90)
+      (at 187.96 111.76 90)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Description" "Inverter Open Collect"
-      (at 187.96 45.72 90)
+      (at 187.96 111.76 90)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (pin "12"
-      (uuid 9de6bea9-3754-564e-912c-5da9d8b7cf12))
     (pin "13"
       (uuid 665eb310-a9ca-5c06-b668-abf5bae53136))
+    (pin "12"
+      (uuid 9de6bea9-3754-564e-912c-5da9d8b7cf12))
     (instances
       (project "kimdos-adapter"
         (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/8affb537-f7f9-5297-a523-2feea29ea737"
@@ -2593,7 +2593,7 @@
           (unit 6)))))
   (symbol
     (lib_id "74xx:74LS06")
-    (at 120.65 55.88 0)
+    (at 120.65 121.92 0)
     (unit 7)
     (exclude_from_sim no)
     (in_bom yes)
@@ -2602,31 +2602,31 @@
     (fields_autoplaced yes)
     (uuid 7f2640b9-5ead-5383-9267-942ae665440f)
     (property "Reference" "U1"
-      (at 126.63 54.93 0)
+      (at 126.63 120.97 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Value" "7406"
-      (at 126.63 56.83 0)
+      (at 126.63 122.87 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "Package_DIP:DIP-14_W7.62mm_Socket"
-      (at 120.65 55.88 0)
+      (at 120.65 121.92 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" "http://www.ti.com/lit/gpn/sn74LS06"
-      (at 120.65 55.88 0)
+      (at 120.65 121.92 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Description" "Inverter Open Collect"
-      (at 120.65 55.88 0)
+      (at 120.65 121.92 0)
       (effects
         (font
           (size 1.27 1.27))
@@ -2642,714 +2642,674 @@
           (unit 7)))))
   (wire
     (pts
-      (xy 162.56 132.08)
-      (xy 170.18 132.08))
+      (xy 162.56 91.44)
+      (xy 170.18 91.44))
     (stroke
       (width 0)
       (type default))
-    (uuid 61956bd5-c223-5ce7-bdfc-6efae0e061ff))
+    (uuid a5466a74-aea8-5bf7-81d6-67c701b3e7bd))
   (wire
     (pts
-      (xy 170.18 140.97)
-      (xy 184.15 140.97))
+      (xy 170.18 100.33)
+      (xy 184.15 100.33))
     (stroke
       (width 0)
       (type default))
-    (uuid 36353c1f-2583-5309-9263-6a1b0a56679c))
+    (uuid aa1097fa-ee66-5a97-a64a-e6daca16e635))
   (wire
     (pts
-      (xy 170.18 140.97)
-      (xy 170.18 132.08))
+      (xy 170.18 100.33)
+      (xy 170.18 91.44))
     (stroke
       (width 0)
       (type default))
-    (uuid 4ae34d48-2b24-50ea-9bc9-5f0c710da6e2))
+    (uuid 8c9fcbd5-bd9f-59a5-9d8c-df175e710453))
   (wire
     (pts
-      (xy 184.15 140.97)
-      (xy 184.15 134.62))
+      (xy 184.15 100.33)
+      (xy 184.15 93.98))
     (stroke
       (width 0)
       (type default))
-    (uuid e2d76f82-26f3-5058-ba63-18a547e36655))
+    (uuid 36892764-73eb-5f46-974a-89c8f4150851))
   (wire
     (pts
-      (xy 162.56 134.62)
-      (xy 168.91 134.62))
+      (xy 162.56 93.98)
+      (xy 168.91 93.98))
     (stroke
       (width 0)
       (type default))
-    (uuid 61c6c2aa-988d-567c-9e90-e560a72e6d23))
+    (uuid 1a142b50-be15-5bc2-861a-0c38570d4599))
   (wire
     (pts
-      (xy 168.91 142.24)
-      (xy 181.61 142.24))
+      (xy 168.91 101.6)
+      (xy 181.61 101.6))
     (stroke
       (width 0)
       (type default))
-    (uuid 8f52a010-584d-590d-8fec-c635650305a7))
+    (uuid 47230271-7a7a-53ef-b7e6-11b5ffadc110))
   (wire
     (pts
-      (xy 168.91 142.24)
-      (xy 168.91 134.62))
+      (xy 168.91 101.6)
+      (xy 168.91 93.98))
     (stroke
       (width 0)
       (type default))
-    (uuid c74009f3-92c5-5ac6-969c-68d11afa2b38))
+    (uuid e4db7a3b-9841-51fc-84bd-492535ed638a))
   (wire
     (pts
-      (xy 181.61 142.24)
-      (xy 181.61 134.62))
+      (xy 181.61 101.6)
+      (xy 181.61 93.98))
     (stroke
       (width 0)
       (type default))
-    (uuid 8460f39a-4dc3-593c-8029-1978bf640349))
+    (uuid 48b107dd-dcd5-5010-b007-e2c1f8299ba0))
   (wire
     (pts
-      (xy 154.94 97.79)
-      (xy 157.48 97.79))
+      (xy 154.94 57.15)
+      (xy 157.48 57.15))
     (stroke
       (width 0)
       (type default))
-    (uuid 9a09a8c5-e886-55ca-8b74-2c0424f3f491))
+    (uuid 0527977b-8413-5ebc-ab9a-52e21da1d11e))
   (symbol
     (lib_id "power:+5V")
-    (at 106.68 43.18 0)
+    (at 106.68 109.22 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 947948f2-66f1-5717-873d-318da071b631)
-    (property "Reference" "#PWR009"
-      (at 106.68 41.91 0)
+    (uuid 12a6fd43-426c-5bb1-9e6e-0e928b16efa8)
+    (property "Reference" "#PWR010"
+      (at 106.68 107.95 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Value" "+5V"
-      (at 106.68 39.37 0)
+      (at 106.68 105.41 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" ""
-      (at 106.68 43.18 0)
+      (at 106.68 109.22 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" ""
-      (at 106.68 43.18 0)
+      (at 106.68 109.22 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (pin "1"
-      (uuid 09c5ab38-b082-59be-8c6a-79d4f502be5e))
-    (instances
-      (project "kimdos-adapter"
-        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/8affb537-f7f9-5297-a523-2feea29ea737"
-          (reference "#PWR009")
-          (unit 1)))))
-  (symbol
-    (lib_id "power:GND")
-    (at 106.68 50.8 0)
-    (unit 1)
-    (exclude_from_sim yes)
-    (in_bom no)
-    (on_board yes)
-    (dnp no)
-    (fields_autoplaced yes)
-    (uuid 2e76a692-df80-5acc-9a4b-cd32e5e3eb79)
-    (property "Reference" "#PWR010"
-      (at 106.68 49.529999999999994 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (hide yes)))
-    (property "Value" "GND"
-      (at 106.68 54.61 0)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Footprint" ""
-      (at 106.68 50.8 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (hide yes)))
-    (property "Datasheet" ""
-      (at 106.68 50.8 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (hide yes)))
-    (pin "1"
-      (uuid 0226fcc4-20db-59b7-9a8b-bab0596cb326))
+      (uuid c4299363-3da9-5ce7-b6b1-933a61b1e024))
     (instances
       (project "kimdos-adapter"
         (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/8affb537-f7f9-5297-a523-2feea29ea737"
           (reference "#PWR010")
           (unit 1)))))
-  (hierarchical_label "RST"
-    (shape bidirectional)
-    (at 165.1 97.79 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left))
-    (uuid e8a0434d-e3c3-5573-89c4-1c771049be5b))
   (symbol
     (lib_id "power:GND")
-    (at 162.56 106.68 90)
+    (at 106.68 116.84 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 429b1cc0-666b-518e-8b9d-c23866127b20)
+    (uuid 2594aa80-3b85-521b-b024-a9d985254cbc)
     (property "Reference" "#PWR011"
-      (at 162.56 105.41000000000001 0)
+      (at 106.68 115.57000000000001 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Value" "GND"
-      (at 166.37 106.68 0)
+      (at 106.68 120.65 0)
       (effects
         (font
-          (size 1.27 1.27))
-        (justify left)))
+          (size 1.27 1.27))))
     (property "Footprint" ""
-      (at 162.56 106.68 0)
+      (at 106.68 116.84 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" ""
-      (at 162.56 106.68 0)
+      (at 106.68 116.84 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (pin "1"
-      (uuid ad4e9260-ee6e-505a-910c-42ee76cbfe18))
+      (uuid c142a5dd-9062-5c80-bc5b-ec5701ec0b03))
     (instances
       (project "kimdos-adapter"
         (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/8affb537-f7f9-5297-a523-2feea29ea737"
           (reference "#PWR011")
           (unit 1)))))
+  (hierarchical_label "RST"
+    (shape bidirectional)
+    (at 165.1 57.15 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid f571dfe4-2d68-5989-a536-1ed78ec204b8))
   (symbol
-    (lib_id "power:+5V")
-    (at 162.56 109.22 270)
+    (lib_id "power:GND")
+    (at 162.56 66.04 90)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid edf53a66-c36c-5df9-a7f0-e7da45c7a0b0)
+    (uuid e9de69e1-6195-521d-a5ab-665f3e9071f5)
     (property "Reference" "#PWR012"
-      (at 162.56 107.95 0)
+      (at 162.56 64.77000000000001 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Value" "+5V"
-      (at 166.37 109.22 0)
+    (property "Value" "GND"
+      (at 166.37 66.04 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" ""
-      (at 162.56 109.22 0)
+      (at 162.56 66.04 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" ""
-      (at 162.56 109.22 0)
+      (at 162.56 66.04 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (pin "1"
-      (uuid fe16f5e3-a989-5c84-b8c1-5748e606831f))
+      (uuid 330c75e2-c36f-5f80-8f93-c3ce35e9cf15))
     (instances
       (project "kimdos-adapter"
         (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/8affb537-f7f9-5297-a523-2feea29ea737"
           (reference "#PWR012")
           (unit 1)))))
-  (global_label "IEC_RESET"
-    (shape bidirectional)
-    (at 162.56 111.76 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left))
-    (uuid 3b59e132-3276-579f-a3d3-d09349fca3af))
-  (global_label "CLK"
-    (shape bidirectional)
-    (at 162.56 116.84 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left))
-    (uuid da848d67-b572-5040-b562-d17f7dd465ea))
-  (global_label "DATA"
-    (shape bidirectional)
-    (at 162.56 119.38 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left))
-    (uuid ddb0b39d-0dbe-5034-8ccc-dcb3a45dca54))
-  (global_label "ATN"
-    (shape bidirectional)
-    (at 162.56 121.92 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left))
-    (uuid 777d6bb1-3812-5057-8421-81c7b7ed2ca2))
   (symbol
-    (lib_id "power:GND")
-    (at 137.16 116.84 270)
+    (lib_id "power:+5V")
+    (at 162.56 68.58 270)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid cf318b90-9dde-54f1-83b1-fc90745fe82f)
+    (uuid b5a4a4f9-d25f-51c4-bad5-c5faa4ab4ba7)
     (property "Reference" "#PWR013"
-      (at 137.16 115.57000000000001 0)
+      (at 162.56 67.31 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Value" "GND"
-      (at 133.35 116.84 0)
+    (property "Value" "+5V"
+      (at 166.37 68.58 0)
       (effects
         (font
           (size 1.27 1.27))
-        (justify right)))
+        (justify left)))
     (property "Footprint" ""
-      (at 137.16 116.84 0)
+      (at 162.56 68.58 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" ""
-      (at 137.16 116.84 0)
+      (at 162.56 68.58 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (pin "1"
-      (uuid 2e809d3f-7c76-5ef5-9ed1-5869b0825360))
+      (uuid e0cbac68-a64f-5fc0-94cb-5dbb719929b5))
     (instances
       (project "kimdos-adapter"
         (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/8affb537-f7f9-5297-a523-2feea29ea737"
           (reference "#PWR013")
           (unit 1)))))
-  (global_label "ATN"
-    (shape bidirectional)
-    (at 144.78 121.92 270)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right))
-    (uuid bac0a730-c507-5ebb-ad17-0262c4e0fec2))
   (global_label "IEC_RESET"
     (shape bidirectional)
-    (at 144.78 106.68 90)
+    (at 162.56 71.12 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid 6746f9b4-e66d-547d-a424-1cac6a5a070f))
+    (uuid c49fbd24-2367-5bdb-a417-3dfef7dae704))
   (global_label "CLK"
     (shape bidirectional)
-    (at 152.4 116.84 0)
+    (at 162.56 76.2 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid 21a3d531-a2db-5dd6-bf92-77132599ea95))
+    (uuid a7b902f4-f5f9-5820-ae14-3ebbc76c2fa2))
   (global_label "DATA"
     (shape bidirectional)
-    (at 152.4 111.76 0)
+    (at 162.56 78.74 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid 47a4edd1-aff9-5547-8db3-f957d38c0698))
+    (uuid b229d493-c4bb-542f-9b89-7e295b2255e8))
+  (global_label "ATN"
+    (shape bidirectional)
+    (at 162.56 81.28 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid c6605af2-2032-5e37-87f6-be3d2c72c04c))
   (symbol
     (lib_id "power:GND")
-    (at 186.69 134.62 0)
+    (at 137.16 76.2 270)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 7fff5b66-47b3-5a0f-be88-e6857787a859)
+    (uuid f8d62a2e-796d-5e6a-9bee-6ab2e47cc0c4)
     (property "Reference" "#PWR014"
-      (at 186.69 133.35 0)
+      (at 137.16 74.93 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Value" "GND"
-      (at 186.69 138.43 0)
+      (at 133.35 76.2 0)
       (effects
         (font
-          (size 1.27 1.27))))
+          (size 1.27 1.27))
+        (justify right)))
     (property "Footprint" ""
-      (at 186.69 134.62 0)
+      (at 137.16 76.2 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" ""
-      (at 186.69 134.62 0)
+      (at 137.16 76.2 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (pin "1"
-      (uuid a2f81b32-bf79-578f-83da-29c5c8792b83))
+      (uuid 1b0292a3-e9cd-52fb-8b5e-a5299de7e00f))
     (instances
       (project "kimdos-adapter"
         (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/8affb537-f7f9-5297-a523-2feea29ea737"
           (reference "#PWR014")
           (unit 1)))))
-  (global_label "IEC_RESET"
+  (global_label "ATN"
     (shape bidirectional)
-    (at 144.78 97.79 180)
+    (at 144.78 81.28 270)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid 3e0558d3-3584-5e33-a1cc-c4023c40d67b))
+    (uuid d187c5d8-c0b7-5c84-9a2b-736ef59524ad))
+  (global_label "IEC_RESET"
+    (shape bidirectional)
+    (at 144.78 66.04 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid 43dc96ea-8101-5229-8658-27729006e48c))
+  (global_label "CLK"
+    (shape bidirectional)
+    (at 152.4 76.2 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid a56fbc13-563e-5b47-b775-329dfbf6ac75))
+  (global_label "DATA"
+    (shape bidirectional)
+    (at 152.4 71.12 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid 2a1e643e-bce2-5f87-bbcf-1cd3a52b9cac))
   (symbol
-    (lib_id "power:+5V")
-    (at 128.27 83.82 0)
+    (lib_id "power:GND")
+    (at 186.69 93.98 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 23ef5a1a-67ba-52e3-9c51-991a14fe60ff)
+    (uuid eb87446f-214f-5512-b892-d7740c29ed06)
     (property "Reference" "#PWR015"
-      (at 128.27 82.55 0)
+      (at 186.69 92.71000000000001 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Value" "+5V"
-      (at 128.27 80.01 0)
+    (property "Value" "GND"
+      (at 186.69 97.79 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" ""
-      (at 128.27 83.82 0)
+      (at 186.69 93.98 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" ""
-      (at 128.27 83.82 0)
+      (at 186.69 93.98 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (pin "1"
-      (uuid 6ea20cdc-6214-5241-8cf2-29549d11cd2a))
+      (uuid 0661b02e-f195-5216-b28c-26c30fc706f2))
     (instances
       (project "kimdos-adapter"
         (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/8affb537-f7f9-5297-a523-2feea29ea737"
           (reference "#PWR015")
           (unit 1)))))
-  (global_label "ATN"
+  (global_label "IEC_RESET"
     (shape bidirectional)
-    (at 128.27 91.44 270)
+    (at 144.78 57.15 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid 9e446fd2-961c-56fe-b3bb-27a07459fa4d))
+    (uuid 5072411d-d812-56e7-a56d-6ef1e38a2b04))
   (symbol
     (lib_id "power:+5V")
-    (at 179.07 109.22 0)
+    (at 128.27 43.18 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 18264fb1-e9a0-5f20-a741-92846a22406d)
+    (uuid 4bd725fb-ec44-5e88-bf81-9182fcc377e0)
     (property "Reference" "#PWR016"
-      (at 179.07 107.95 0)
+      (at 128.27 41.91 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Value" "+5V"
-      (at 179.07 105.41 0)
+      (at 128.27 39.37 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" ""
-      (at 179.07 109.22 0)
+      (at 128.27 43.18 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" ""
-      (at 179.07 109.22 0)
+      (at 128.27 43.18 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (pin "1"
-      (uuid ebfa5a4c-0275-57d1-a83a-b9a543a8da41))
+      (uuid ac513ddf-58bb-5a4f-b1e6-f2a8b3f41ee2))
     (instances
       (project "kimdos-adapter"
         (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/8affb537-f7f9-5297-a523-2feea29ea737"
           (reference "#PWR016")
           (unit 1)))))
-  (global_label "CLK"
+  (global_label "ATN"
     (shape bidirectional)
-    (at 179.07 116.84 270)
+    (at 128.27 50.8 270)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid a20079ca-679c-568c-bbd5-dab9ee3dc3cb))
+    (uuid 55c7e7d3-28ec-50b9-9249-faddd163f70d))
   (symbol
     (lib_id "power:+5V")
-    (at 138.43 83.82 0)
+    (at 179.07 68.58 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 734263d5-2071-57d8-b8aa-0a91c675852c)
+    (uuid dca4bcd8-3ea6-5b44-be2c-6a3f0e8a8474)
     (property "Reference" "#PWR017"
-      (at 138.43 82.55 0)
+      (at 179.07 67.31 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Value" "+5V"
-      (at 138.43 80.01 0)
+      (at 179.07 64.77 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" ""
-      (at 138.43 83.82 0)
+      (at 179.07 68.58 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" ""
-      (at 138.43 83.82 0)
+      (at 179.07 68.58 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (pin "1"
-      (uuid 754561c8-fc3c-5c8a-b566-6e356b5c87fc))
+      (uuid 0e220ce4-f0c5-54fe-98b8-d752590db26e))
     (instances
       (project "kimdos-adapter"
         (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/8affb537-f7f9-5297-a523-2feea29ea737"
           (reference "#PWR017")
           (unit 1)))))
-  (global_label "DATA"
+  (global_label "CLK"
     (shape bidirectional)
-    (at 138.43 91.44 270)
+    (at 179.07 76.2 270)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid f9b7b449-144f-5fc7-8498-f397bead1345))
+    (uuid d5e1eb2b-26e9-58bf-b44f-e62c160bbbac))
   (symbol
     (lib_id "power:+5V")
-    (at 185.42 104.14 0)
+    (at 138.43 43.18 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid b03c2ad4-3bc0-5f72-923e-a0d1423d6977)
+    (uuid b4f9d679-77fd-5520-834c-02c99b86a100)
     (property "Reference" "#PWR018"
-      (at 185.42 102.87 0)
+      (at 138.43 41.91 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Value" "+5V"
-      (at 185.42 100.33 0)
+      (at 138.43 39.37 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" ""
-      (at 185.42 104.14 0)
+      (at 138.43 43.18 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" ""
-      (at 185.42 104.14 0)
+      (at 138.43 43.18 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (pin "1"
-      (uuid 01fdfa20-37df-5231-a014-b16b74367315))
+      (uuid 07bdb07c-a39a-5828-8786-571b9e787b3d))
     (instances
       (project "kimdos-adapter"
         (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/8affb537-f7f9-5297-a523-2feea29ea737"
           (reference "#PWR018")
           (unit 1)))))
-  (global_label "IEC_RESET"
-    (shape bidirectional)
-    (at 185.42 111.76 270)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right))
-    (uuid 31f332b4-6de1-5890-9639-84b3dde057bf))
-  (global_label "ATN"
-    (shape bidirectional)
-    (at 128.27 121.92 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left))
-    (uuid c6e0e17e-c171-5fbe-ae31-b1c7ec7669e8))
-  (hierarchical_label "PA3"
-    (shape bidirectional)
-    (at 113.03 121.92 180)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right))
-    (uuid d8c62f38-0a1e-5a2f-ad7b-ced223e28476))
-  (hierarchical_label "PA4"
-    (shape bidirectional)
-    (at 137.16 129.54 180)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right))
-    (uuid d42b4107-014d-5287-b0e1-2f377397d66a))
-  (global_label "CLK"
-    (shape bidirectional)
-    (at 152.4 129.54 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left))
-    (uuid bd97b580-959b-59b0-98ec-5ecc2cdf4426))
   (global_label "DATA"
     (shape bidirectional)
-    (at 138.43 99.06 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left))
-    (uuid 571a42b1-ecf8-5dd0-809e-eabadd26102d))
-  (hierarchical_label "PA5"
-    (shape bidirectional)
-    (at 123.19 99.06 180)
+    (at 138.43 50.8 270)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid 572d136f-b2da-54e3-ac22-7a51a6272c11))
+    (uuid 19672f6a-8e3b-586e-8e4e-956ce436e6c5))
   (symbol
-    (lib_id "power:GND")
-    (at 158.75 53.34 0)
+    (lib_id "power:+5V")
+    (at 185.42 63.5 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 5e0f430d-422f-578f-88d6-b952ca6b43eb)
+    (uuid 624f5f31-2fb4-5db4-93db-ce3fd6528ead)
     (property "Reference" "#PWR019"
-      (at 158.75 52.07 0)
+      (at 185.42 62.23 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Value" "GND"
-      (at 158.75 57.15 0)
+    (property "Value" "+5V"
+      (at 185.42 59.69 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" ""
-      (at 158.75 53.34 0)
+      (at 185.42 63.5 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" ""
-      (at 158.75 53.34 0)
+      (at 185.42 63.5 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (pin "1"
-      (uuid bc2e9074-33f4-5d2d-91f0-bdbadf10dbbb))
+      (uuid 903df92d-d164-5020-a704-810ca2acbf5c))
     (instances
       (project "kimdos-adapter"
         (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/8affb537-f7f9-5297-a523-2feea29ea737"
           (reference "#PWR019")
           (unit 1)))))
+  (global_label "IEC_RESET"
+    (shape bidirectional)
+    (at 185.42 71.12 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid 4ab61a69-e212-5fcf-819f-33ba937c9c58))
+  (hierarchical_label "PA3"
+    (shape bidirectional)
+    (at 113.03 81.28 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid e7227b26-d282-596f-8389-1614d38031cd))
+  (global_label "ATN"
+    (shape bidirectional)
+    (at 128.27 81.28 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid 9759dd29-3edb-58d9-9790-18260fb07841))
+  (hierarchical_label "PA4"
+    (shape bidirectional)
+    (at 137.16 88.9 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid 71300f0a-6a7e-557b-8557-4944f39a0bd6))
+  (global_label "CLK"
+    (shape bidirectional)
+    (at 152.4 88.9 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid 15e5af68-de31-5cc8-a7f5-dd5539b0bfcb))
+  (hierarchical_label "PA5"
+    (shape bidirectional)
+    (at 123.19 58.42 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid dce707a5-74ac-5251-8c95-a63ff44ef71a))
+  (global_label "DATA"
+    (shape bidirectional)
+    (at 138.43 58.42 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid 4703c5aa-e85d-5b0b-8fbe-750e0e4f2d91))
   (symbol
     (lib_id "power:GND")
-    (at 172.72 53.34 0)
+    (at 158.75 119.38 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 389e905f-dd4e-5435-ac95-40520f5cb75f)
+    (uuid 9db8415c-dae4-50e2-a056-75f1ca130509)
     (property "Reference" "#PWR020"
-      (at 172.72 52.07 0)
+      (at 158.75 118.11 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Value" "GND"
-      (at 172.72 57.15 0)
+      (at 158.75 123.19 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" ""
-      (at 172.72 53.34 0)
+      (at 158.75 119.38 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" ""
-      (at 172.72 53.34 0)
+      (at 158.75 119.38 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (pin "1"
-      (uuid ffa3f1b2-87ed-544b-8ee5-b78d4ee89989))
+      (uuid cae1e6ce-55b7-5235-a151-bff9c695adbc))
     (instances
       (project "kimdos-adapter"
         (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/8affb537-f7f9-5297-a523-2feea29ea737"
@@ -3357,39 +3317,39 @@
           (unit 1)))))
   (symbol
     (lib_id "power:GND")
-    (at 187.96 53.34 0)
+    (at 172.72 119.38 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 4cb9d954-37fa-563f-b1a5-f14c44433bd5)
+    (uuid 75476bd0-9238-5dee-99c1-18b668e078a4)
     (property "Reference" "#PWR021"
-      (at 187.96 52.07 0)
+      (at 172.72 118.11 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Value" "GND"
-      (at 187.96 57.15 0)
+      (at 172.72 123.19 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" ""
-      (at 187.96 53.34 0)
+      (at 172.72 119.38 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" ""
-      (at 187.96 53.34 0)
+      (at 172.72 119.38 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (pin "1"
-      (uuid c65c3db8-99cd-59cd-b72e-74cacf9605e7))
+      (uuid 698d8ec6-8b16-5694-968a-4ee6f43e9364))
     (instances
       (project "kimdos-adapter"
         (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/8affb537-f7f9-5297-a523-2feea29ea737"
@@ -3397,108 +3357,148 @@
           (unit 1)))))
   (symbol
     (lib_id "power:GND")
-    (at 120.65 68.58 0)
+    (at 187.96 119.38 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid b360dd33-e4b6-5204-b7f0-87866c39a02e)
+    (uuid 662cc66c-b95e-584b-a520-cf9ef1305177)
     (property "Reference" "#PWR022"
-      (at 120.65 67.31 0)
+      (at 187.96 118.11 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Value" "GND"
-      (at 120.65 72.39 0)
+      (at 187.96 123.19 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" ""
-      (at 120.65 68.58 0)
+      (at 187.96 119.38 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" ""
-      (at 120.65 68.58 0)
+      (at 187.96 119.38 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (pin "1"
-      (uuid dff2e0de-5391-5890-a0cf-aa3ce6d6f61f))
+      (uuid ca83e25c-af49-5159-950c-0909153ec4e6))
     (instances
       (project "kimdos-adapter"
         (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/8affb537-f7f9-5297-a523-2feea29ea737"
           (reference "#PWR022")
           (unit 1)))))
   (symbol
-    (lib_id "power:+5V")
-    (at 120.65 43.18 0)
+    (lib_id "power:GND")
+    (at 120.65 134.62 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 9ca4e071-53ea-52a7-b31e-c7834eb37189)
+    (uuid b11c4c73-88dc-5bde-b3eb-2ddc53ce17d3)
     (property "Reference" "#PWR023"
-      (at 120.65 41.91 0)
+      (at 120.65 133.35 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Value" "+5V"
-      (at 120.65 39.37 0)
+    (property "Value" "GND"
+      (at 120.65 138.43 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" ""
-      (at 120.65 43.18 0)
+      (at 120.65 134.62 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" ""
-      (at 120.65 43.18 0)
+      (at 120.65 134.62 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (pin "1"
-      (uuid 1b2a9ef4-a38a-5ed9-b9ca-d95c93e34f92))
+      (uuid 8bef4cb8-a46f-5109-a480-b9816a3dea62))
     (instances
       (project "kimdos-adapter"
         (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/8affb537-f7f9-5297-a523-2feea29ea737"
           (reference "#PWR023")
           (unit 1)))))
+  (symbol
+    (lib_id "power:+5V")
+    (at 120.65 109.22 0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid d15c3dd2-2c17-56b6-a801-96b7ea43e501)
+    (property "Reference" "#PWR024"
+      (at 120.65 107.95 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Value" "+5V"
+      (at 120.65 105.41 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 120.65 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 120.65 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 762e5fa4-a4cf-53b6-b930-8fa47bfc383c))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/8affb537-f7f9-5297-a523-2feea29ea737"
+          (reference "#PWR024")
+          (unit 1)))))
   (no_connect
-    (at 162.56 114.3)
-    (uuid 42233fe7-81ac-51b2-a823-c0eff60acf97))
+    (at 162.56 73.66)
+    (uuid d32123be-e612-52af-97c2-0ac46dab3e53))
   (no_connect
-    (at 162.56 124.46)
-    (uuid 49db4496-7e69-54f9-a397-bb67bec13e13))
+    (at 162.56 83.82)
+    (uuid 59560aaf-6a8e-5949-9c55-12f971af5d52))
   (no_connect
-    (at 162.56 127)
-    (uuid fb573438-6b14-558f-ad49-3169b943c868))
+    (at 162.56 86.36)
+    (uuid 37506006-f8c8-5dbb-b563-dadc4a369360))
   (no_connect
-    (at 162.56 129.54)
-    (uuid d173db03-b501-538f-ae2b-e7d48711ba92))
+    (at 162.56 88.9)
+    (uuid a448295f-bfa0-5842-9038-402b5b4becbb))
   (no_connect
-    (at 162.56 137.16)
-    (uuid 49e83063-3568-5f51-a7bb-1f1e3545b933))
+    (at 162.56 96.52)
+    (uuid 692a2b5f-fab0-5932-9659-a3c1980aab0c))
   (no_connect
-    (at 137.16 111.76)
-    (uuid 6e41b2a7-8d78-5172-99a0-2a986b8560eb))
+    (at 137.16 71.12)
+    (uuid cfa08e48-444a-51d1-b477-f3dfcb9cb818))
   (no_connect
-    (at 158.75 38.1)
-    (uuid 53f8556e-8f34-521d-9e77-b209fe4cd3d6))
+    (at 158.75 104.14)
+    (uuid 626586a9-eae6-53cb-8e58-a8d8ff8027ae))
   (no_connect
-    (at 172.72 38.1)
-    (uuid ed443838-c9bf-518d-99ae-59523ad7f284))
+    (at 172.72 104.14)
+    (uuid a6d42237-cad4-5ecc-b9e3-8e283df08c66))
   (no_connect
-    (at 187.96 38.1)
-    (uuid e0e98db8-b13e-57b4-9585-54f143deecfc)))
+    (at 187.96 104.14)
+    (uuid 0ef871c2-c5d7-58d3-84c7-952aa1b09ee8)))

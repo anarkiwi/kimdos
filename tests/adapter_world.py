@@ -11,6 +11,7 @@ from pathlib import Path
 from kimulator.iec import ATN, CLK, DATA
 from kimulator.sim import Wiring
 
+import kiboard
 import kinet
 import netsim
 
@@ -31,9 +32,18 @@ CP_VIL, CP_VIH = 0.6, V3 - 0.6
 MODEM = ("CTS", "RTS", "RXD", "TXD", "DSR", "DTR", "DCD", "RI")
 CONTROL = ("VBUS", "3V3", "GND", "RST", "GPIO3", "GPIO2", "nSUSPEND", "SUSPEND")
 DRIVE_LOW_OHMS = 10.0
-LEAD = {"NMI": ("J6", "1"), "RST": ("J6", "2")}  # to E-6 and E-7
+LEAD = {"NMI": ("J6", "1"), "RST": ("J6", "2"), "GND": ("J6", "3")}  # E-6, E-7, E-22
 UIEC = {"GND": "1", "+5V": "2", "RESET": "3", "CLK": "5", "DATA": "6", "ATN": "7"}
 LINES = ((ATN, "ATN"), (CLK, "CLK"), (DATA, "DATA"))
+# USB 2.0 Standard-B receptacle pins; Same Sky UJ2-BH-TH contact resistance
+# 30 mOhm max per contact.
+USB_B = {"VBUS": "1", "D-": "2", "D+": "3", "GND": "4", "Shield": "5"}
+USB_CONTACT_OHMS = 0.030
+# Sullins PBC..DBAN header: contact resistance 20 mOhm max per mated pin.
+HEADER_CONTACT_OHMS = 0.020
+# Both GND pours from J5 to J1 A-1: about 90 mm by 40 mm of 1 oz copper
+# per layer, two layers in parallel, rounded up.
+GND_POUR_OHMS = 0.002
 
 
 @lru_cache(maxsize=1)
@@ -50,6 +60,37 @@ def footprint(board_text, ref):
         if props.get("Reference") == ref:
             return fp
     raise KeyError(ref)
+
+
+@lru_cache(maxsize=1)
+def board():
+    """The committed routed board."""
+    return kiboard.read(BOARD)
+
+
+def power_path():
+    """(net, pad, pad) runs of the supply from J5 VBUS to J1 A-A."""
+    net = netlist()
+    vbus = net.net("J5", USB_B["VBUS"])
+    (sw,) = {r for r, _ in net.nets[vbus]} - {"J5"}
+    (sw_out,) = [p for r, p in net.nets[vbus] if r == sw]
+    out = [(vbus, ("J5", USB_B["VBUS"]), (sw, sw_out))]
+    (here,) = [(sw, p) for p in ("1", "2", "3") if net.net(sw, p) not in (None, vbus)]
+    while True:
+        name = net.net(*here)
+        others = [(r, p) for r, p in net.nets[name] if (r, p) != here]
+        if name == net.net("J1", pal_pads()["A"]):
+            out.append((name, here, ("J1", pal_pads()["A"])))
+            return out
+        (nxt,) = [(r, p) for r, p in others if r.startswith("F")]
+        out.append((name, here, nxt))
+        here = (nxt[0], "2" if nxt[1] == "1" else "1")
+
+
+def track_ohms():
+    """Track resistance along the supply path on the routed board."""
+    b = board()
+    return sum(b.resistance(b.pad(*a).net, a, z) for _, a, z in power_path())
 
 
 @lru_cache(maxsize=1)
@@ -106,10 +147,19 @@ class Pal:
 class World:
     """One circuit: the adapter netlist plus its surroundings."""
 
-    def __init__(self, pal=None, module=None, bus_low=0, closed=("SW1", "JP1")):
+    def __init__(  # pylint: disable=too-many-arguments,too-many-positional-arguments
+        self,
+        pal=None,
+        module=None,
+        bus_low=0,
+        closed=("SW1", "JP1"),
+        load=None,
+        models=None,
+    ):
         self.net = netlist()
-        self.c = netsim.from_netlist(self.net, closed=set(closed))
+        self.c = netsim.from_netlist(self.net, closed=set(closed), models=models)
         self.pal, self.module = pal or Pal(), module or Module()
+        self.load = load
         self.module_sources = {}
         self.supply()
         self.palii()
@@ -133,13 +183,23 @@ class World:
         return self.pin("J8", str(CONTROL.index(name) + 1))
 
     def supply(self):
-        """5 V at the barrel jack, centre positive."""
-        self.c.source(self.pin("J5", "1"), V5, 0.05)
-        self.c.resistor(self.pin("J5", "2"), netsim.GND, 0.01)
+        """5 V into the USB-B receptacle; the GND contact is lumped into VBUS."""
+        self.c.source(self.pin("J5", USB_B["VBUS"]), V5, 2 * USB_CONTACT_OHMS)
+
+    def pal_vcc(self):
+        """The PAL-II's VCC: A-A, or with a load, beyond the board's copper
+        and both header contacts (A-A, A-1) lumped in series."""
+        if self.load is None:
+            return self.pal_pin("A")
+        return "PAL_VCC"
 
     def palii(self):
         """Port A, RST and NMI pull-ups and the TTY gates."""
-        vcc = self.pal_pin("A")
+        vcc = self.pal_vcc()
+        if self.load is not None:
+            series = 2 * HEADER_CONTACT_OHMS + GND_POUR_OHMS + track_ohms()
+            self.c.resistor(self.pal_pin("A"), vcc, series)
+            self.c.sink(vcc, netsim.GND, self.load)
         self.c.resistor(self.pal_pin("1"), netsim.GND, 0.01)
         for bit, name in enumerate(("14", "4", None, "2", "5", "6", "7", "8")):
             if name is None:

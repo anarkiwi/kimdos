@@ -19,7 +19,7 @@ LETTERS = [c for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ" if c not in "GIOQ"]
 FP_R = "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 FP_C = "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
 FP_C_FILTER = "Capacitor_THT:C_Disc_D4.7mm_W2.5mm_P5.00mm"
-FP_Q = "Package_TO_SOT_THT:TO-92_Inline"
+FP_Q = "Package_TO_SOT_THT:TO-92_Inline_Wide"
 FP_SCHOTTKY = "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal"
 FP_PIN = "Connector_PinHeader_2.54mm:PinHeader_1x{:02d}_P2.54mm_Vertical"
 FP_SOCKET = "Connector_PinSocket_2.54mm:PinSocket_1x{:02d}_P2.54mm_Vertical"
@@ -77,44 +77,39 @@ class Board:  # pylint: disable=too-many-instance-attributes
         return r
 
     def power(self):
-        """Barrel jack, switch, polyfuse, reverse polarity shunt, bulk cap, LED."""
-        vin, vsw = self.net("VIN"), self.net("VIN_SW")
-        jack = self.part(
+        """USB-B for 5 V only, switch, polyfuse, bulk cap, LED."""
+        vbus, vsw = self.net("VBUS"), self.net("VIN_SW")
+        usb = self.part(
             "Connector",
-            "Barrel_Jack",
+            "USB_B",
             "J5",
-            "5V 5.5/2.1mm",
-            "Connector_BarrelJack:BarrelJack_CUI_PJ-063AH_Horizontal",
+            "USB-B 5V power",
+            "Connector_USB:USB_B_OST_USB-B1HSxx_Horizontal",
         )
-        jack[1] += vin
-        jack[2] += self.gnd
+        usb["VBUS"] += vbus
+        usb["GND"] += self.gnd
+        usb["Shield"] += self.gnd
+        usb["D-"] += NC
+        usb["D+"] += NC
         sw = self.part(
             "Switch",
-            "SW_SPST",
+            "SW_SPDT",
             "SW1",
             "Power",
-            "Button_Switch_THT:SW_CW_GPTS203211B",
+            "kimdos:SW_E-Switch_100SP1T1B4M2QE",
         )
-        sw[1] += vin
-        sw[2] += vsw
+        sw["B"] += vbus
+        sw["A"] += NC
+        sw["C"] += vsw
         fuse = self.part(
             "Device",
             "Polyfuse",
             "F1",
-            "1.0A hold",
-            "Fuse:Fuse_Bourns_MF-RHT100",
+            "MF-RHT500",
+            "Fuse:Fuse_Bourns_MF-RHT500",
         )
         fuse[1] += vsw
         fuse[2] += self.vcc
-        shunt = self.part(
-            "Diode",
-            "1N5822",
-            "D1",
-            "1N5822",
-            "Diode_THT:D_DO-201AD_P15.24mm_Horizontal",
-        )
-        shunt["K"] += self.vcc
-        shunt["A"] += self.gnd
         bulk = self.part(
             "Device",
             "C_Polarized",
@@ -165,10 +160,15 @@ class Board:  # pylint: disable=too-many-instance-attributes
         tty[1] += self.net("TTY_COL")
         tty[2] += self.net("TTY_ROW")
         lead = self.part(
-            "Connector", "Conn_01x02_Pin", "J6", "E-6 NMI, E-7 RST", FP_PIN.format(2)
+            "Connector",
+            "Conn_01x03_Pin",
+            "J6",
+            "E-6 NMI, E-7 RST, E-22 GND",
+            FP_PIN.format(3),
         )
         lead[1] += self.net("NMI")
         lead[2] += self.net("RST")
+        lead[3] += self.gnd
 
     def iec(self):
         """7406 driver, pull-ups, uIEC header, DIN socket, RST jumper."""
@@ -321,19 +321,18 @@ class Board:  # pylint: disable=too-many-instance-attributes
         cap[2] += self.net("DEC_F")
 
     def inputs(self):
-        """5 V lines to module inputs through Schottkys, pulled up to 3.3 V;
-        DCD pulled low by an NPN while the board has 5 V."""
+        """5 V lines to module inputs through 2N3904s, collectors pulled up to
+        3.3 V: DSR, CTS and RI inverted, RXD through two stages; DCD pulled
+        low while the board has 5 V."""
         rows = (
-            ("D4", "R71", "DSR", "PA0_JP"),
-            ("D5", "R72", "CTS", "PA1_JP"),
-            ("D6", "R73", "RI", "ATN"),
-            ("D8", "R74", "RXD", "TTY_PTR"),
+            ("Q71", "R71", "R77", "R78", "DSR", "PA0_JP"),
+            ("Q72", "R72", "R79", "R80", "CTS", "PA1_JP"),
+            ("Q73", "R73", "R81", "R82", "RI", "ATN"),
+            ("Q74", "R74", "R83", "R84", "RXD", "RXD_N"),
         )
-        for dref, rref, inp, line in rows:
-            d = self.part("Diode", "BAT85", dref, "BAT85", FP_SCHOTTKY)
-            d["A"] += self.net(inp)
-            d["K"] += self.net(line)
-            self.resistor(rref, "10k", self.v3, self.net(inp))
+        for qref, up, rb, rbe, inp, line in rows:
+            self.inverter(qref, (up, rb, rbe), inp, line)
+        self.inverter("Q75", ("R85", "R86", "R87"), "RXD_N", "TTY_PTR")
         self.resistor("R70", "10k", self.v3, self.net("DCD"))
         self.resistor("R75", "10k", self.vcc, self.net("DCD_B"))
         self.resistor("R76", "10k", self.net("DCD_B"), self.gnd)
@@ -346,9 +345,23 @@ class Board:  # pylint: disable=too-many-instance-attributes
             jp[1] += self.net(pa)
             jp[2] += self.net(pa + "_JP")
 
+    def inverter(self, qref, refs, out, line):
+        """out, pulled up to 3.3 V, low while line is high: a 2N3904 with a
+        47K/47K base divider from line."""
+        up, rb, rbe = refs
+        base = self.net(f"{out}_B")
+        self.resistor(up, "10k", self.v3, self.net(out))
+        self.resistor(rb, "47k", self.net(line), base)
+        self.resistor(rbe, "47k", base, self.gnd)
+        q = self.part("Transistor_BJT", "2N3904", qref, "2N3904", FP_Q)
+        q["B"] += base
+        q["E"] += self.gnd
+        q["C"] += self.net(out)
+
     def flags(self):
-        """Power flags for ERC on nets fed from connectors."""
-        for i, net in enumerate(("GND", "VIN", "+5V", "+3V3_USB"), 1):
+        """Power flags for ERC on nets fed through passive parts; the USB-B
+        symbol drives VBUS and GND."""
+        for i, net in enumerate(("+5V", "+3V3_USB"), 1):
             flag = self.part("power", "PWR_FLAG", f"#FLG0{i}")
             flag[1] += self.net(net)
 
