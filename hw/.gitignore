@@ -1,0 +1,6 @@
+*.kicad_prl
+build/
+*-backups/
+*.erc
+*.log
+*_sklib.py

@@ -19,18 +19,18 @@ TIMINGS = [
 ]
 
 
-def machine(image, files=None, **kw):
+def machine(image, files=None, wiring=None, **kw):
     """A simulated KIM-1 running the image, with one drive."""
     drive = Drive(files=dict(files or {}), **kw)
-    kim = Kim(image.binary, image.org, drives=drive)
+    kim = Kim(image.binary, image.org, drives=drive, wiring=wiring)
     bss = random.Random(image.org).randbytes(image["__BSS_SIZE__"])
     kim.write(image["__BSS_RUN__"], bss)
     return kim, drive
 
 
-def shell(image, *lines, files=None, **kw):
+def shell(image, *lines, files=None, wiring=None, **kw):
     """Type lines into the shell; return each reply and the drive."""
-    kim, drive = machine(image, files, **kw)
+    kim, drive = machine(image, files, wiring, **kw)
     kim.mpu.pc = image.org
     kim.type("".join(line + "\r" for line in lines) + "Q\r")
     assert kim.run(200_000_000) == MONITOR

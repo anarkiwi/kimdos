@@ -1,0 +1,4830 @@
+(kicad_sch
+  (version 20250114)
+  (generator "skidl")
+  (generator_version "0.3.0")
+  (uuid 0a531979-905f-54e6-8925-e14145ec246d)
+  (paper "A4")
+  (title_block
+    (title "KIMDOS PAL-II adapter")
+    (company "")
+    (comment 1 "Generated with SKiDL")
+    (comment 2 "")
+    (comment 3 "")
+    (comment 4 ""))
+  (lib_symbols
+    (symbol "Device:C"
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 0))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "C"
+        (at 2.032 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "C"
+        (at 0 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Unpolarized capacitor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "C_0_1"
+        (polyline
+          (pts
+            (xy -2.032 0.762)
+            (xy 2.032 0.762))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -2.032 -0.762)
+            (xy 2.032 -0.762))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "C_1_1"
+        (polyline
+          (pts
+            (xy -2.032 0.762)
+            (xy 2.032 0.762))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -2.032 -0.762)
+            (xy 2.032 -0.762))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none)))
+        (pin passive line
+          (at 0 3.81 270)
+          (length 2.794)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -3.81 90)
+          (length 2.794)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "Diode:BAT85"
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 0))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "D"
+        (at 2.032 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "BAT85"
+        (at 0 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAT85.pdf"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "30V 0.2A Schottky barrier single diode, DO-35"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "BAT85_0_1"
+        (polyline
+          (pts
+            (xy -1.905 0.635)
+            (xy -1.905 1.27)
+            (xy -1.27 1.27)
+            (xy -1.27 -1.27)
+            (xy -0.635 -1.27)
+            (xy -0.635 -0.635))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 1.27 1.27)
+            (xy 1.27 -1.27)
+            (xy -1.27 0)
+            (xy 1.27 1.27))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 1.27 0)
+            (xy -1.27 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "BAT85_1_1"
+        (polyline
+          (pts
+            (xy -1.905 0.635)
+            (xy -1.905 1.27)
+            (xy -1.27 1.27)
+            (xy -1.27 -1.27)
+            (xy -0.635 -1.27)
+            (xy -0.635 -0.635))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 1.27 1.27)
+            (xy 1.27 -1.27)
+            (xy -1.27 0)
+            (xy 1.27 1.27))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 1.27 0)
+            (xy -1.27 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (pin passive line
+          (at -3.81 0 0)
+          (length 2.54)
+          (name "K"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 3.81 0 180)
+          (length 2.54)
+          (name "A"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "Connector:Conn_01x08_Socket"
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 0))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "J"
+        (at 2.032 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "Conn_01x08_Socket"
+        (at 0 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Generic connector, single row, 01x08, script generated"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "Conn_01x08_Socket_1_1"
+        (polyline
+          (pts
+            (xy -1.27 7.62)
+            (xy -0.508 7.62))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -1.27 5.08)
+            (xy -0.508 5.08))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -1.27 2.54)
+            (xy -0.508 2.54))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -1.27 0)
+            (xy -0.508 0))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -1.27 -2.54)
+            (xy -0.508 -2.54))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -1.27 -5.08)
+            (xy -0.508 -5.08))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -1.27 -7.62)
+            (xy -0.508 -7.62))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -1.27 -10.16)
+            (xy -0.508 -10.16))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (arc
+          (start 0 7.112)
+          (mid -0.5058 7.62)
+          (end 0 8.128)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (arc
+          (start 0 4.572)
+          (mid -0.5058 5.08)
+          (end 0 5.588)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (arc
+          (start 0 2.032)
+          (mid -0.5058 2.54)
+          (end 0 3.048)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (arc
+          (start 0 -0.508)
+          (mid -0.5058 0)
+          (end 0 0.508)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (arc
+          (start 0 -3.048)
+          (mid -0.5058 -2.54)
+          (end 0 -2.032)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (arc
+          (start 0 -5.588)
+          (mid -0.5058 -5.08)
+          (end 0 -4.572)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (arc
+          (start 0 -8.128)
+          (mid -0.5058 -7.62)
+          (end 0 -7.112)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (arc
+          (start 0 -10.668)
+          (mid -0.5058 -10.16)
+          (end 0 -9.652)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (pin passive line
+          (at -5.08 7.62 0)
+          (length 3.81)
+          (name "Pin_1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 5.08 0)
+          (length 3.81)
+          (name "Pin_2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 2.54 0)
+          (length 3.81)
+          (name "Pin_3"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 0 0)
+          (length 3.81)
+          (name "Pin_4"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -2.54 0)
+          (length 3.81)
+          (name "Pin_5"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "5"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -5.08 0)
+          (length 3.81)
+          (name "Pin_6"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "6"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -7.62 0)
+          (length 3.81)
+          (name "Pin_7"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "7"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -10.16 0)
+          (length 3.81)
+          (name "Pin_8"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "8"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "Jumper:Jumper_2_Open"
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 0))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "JP"
+        (at 2.032 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "Jumper_2_Open"
+        (at 0 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Jumper, 2-pole, open"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "Jumper_2_Open_0_1"
+        (circle
+          (center -2.032 0)
+          (radius 0.508)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 2.032 0)
+          (radius 0.508)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (arc
+          (start -1.524 1.27)
+          (mid 0 1.778)
+          (end 1.524 1.27)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "Jumper_2_Open_1_1"
+        (circle
+          (center -2.032 0)
+          (radius 0.508)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 2.032 0)
+          (radius 0.508)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (arc
+          (start -1.524 1.27)
+          (mid 0 1.778)
+          (end 1.524 1.27)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (pin passive line
+          (at -5.08 0 0)
+          (length 2.54)
+          (name "A"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 5.08 0 180)
+          (length 2.54)
+          (name "B"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "Transistor_BJT:2N3906"
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 0))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "Q"
+        (at 2.032 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "2N3906"
+        (at 0 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "https://www.onsemi.com/pub/Collateral/2N3906-D.PDF"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "-0.2A Ic, -40V Vce, Small Signal PNP Transistor, TO-92"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "2N3906_0_1"
+        (polyline
+          (pts
+            (xy -2.54 0)
+            (xy 0.635 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.635 1.905)
+            (xy 0.635 -1.905))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.635 0.635)
+            (xy 2.54 2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.635 -0.635)
+            (xy 2.54 -2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 1.27 0)
+          (radius 2.8194)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 2.286 -1.778)
+            (xy 1.778 -2.286)
+            (xy 1.27 -1.27)
+            (xy 2.286 -1.778))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type outline))))
+      (symbol "2N3906_1_1"
+        (polyline
+          (pts
+            (xy -2.54 0)
+            (xy 0.635 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.635 1.905)
+            (xy 0.635 -1.905))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.635 0.635)
+            (xy 2.54 2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.635 -0.635)
+            (xy 2.54 -2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 1.27 0)
+          (radius 2.8194)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 2.286 -1.778)
+            (xy 1.778 -2.286)
+            (xy 1.27 -1.27)
+            (xy 2.286 -1.778))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type outline)))
+        (pin input line
+          (at -5.08 0 0)
+          (length 2.54)
+          (name "B"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 2.54 5.08 270)
+          (length 2.54)
+          (name "C"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 2.54 -5.08 90)
+          (length 2.54)
+          (name "E"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "Transistor_BJT:2N3904"
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 0))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "Q"
+        (at 2.032 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "2N3904"
+        (at 0 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "https://www.onsemi.com/pub/Collateral/2N3903-D.PDF"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "0.2A Ic, 40V Vce, Small Signal NPN Transistor, TO-92"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "2N3904_0_1"
+        (polyline
+          (pts
+            (xy -2.54 0)
+            (xy 0.635 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.635 1.905)
+            (xy 0.635 -1.905))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 1.27 0)
+          (radius 2.8194)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "2N3904_1_1"
+        (polyline
+          (pts
+            (xy 0.635 0.635)
+            (xy 2.54 2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.635 -0.635)
+            (xy 2.54 -2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 1.27 -1.778)
+            (xy 1.778 -1.27)
+            (xy 2.286 -2.286)
+            (xy 1.27 -1.778))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type outline)))
+        (polyline
+          (pts
+            (xy -2.54 0)
+            (xy 0.635 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.635 1.905)
+            (xy 0.635 -1.905))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 1.27 0)
+          (radius 2.8194)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (pin input line
+          (at -5.08 0 0)
+          (length 2.54)
+          (name "B"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 2.54 5.08 270)
+          (length 2.54)
+          (name "C"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 2.54 -5.08 90)
+          (length 2.54)
+          (name "E"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "Device:R"
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 0))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "R"
+        (at 2.032 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "R"
+        (at 0 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Resistor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "R_0_1"
+        (rectangle
+          (start -1.016 -2.54)
+          (end 1.016 2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "R_1_1"
+        (rectangle
+          (start -1.016 -2.54)
+          (end 1.016 2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (pin passive line
+          (at 0 3.81 270)
+          (length 1.27)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -3.81 90)
+          (length 1.27)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "power:+5V"
+      (power)
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 0)
+        (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "#PWR"
+        (at 0 -3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Value" "+5V"
+        (at 0 3.556 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Power symbol creates a global label with name \"+5V\""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_keywords" "global power"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "+5V_0_1"
+        (polyline
+          (pts
+            (xy -0.762 1.27)
+            (xy 0 2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0 2.54)
+            (xy 0.762 1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0 0)
+            (xy 0 2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "+5V_1_1"
+        (pin power_in line
+          (at 0 0 90)
+          (length 0)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "power:GND"
+      (power)
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 0)
+        (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "#PWR"
+        (at 0 -6.35 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Value" "GND"
+        (at 0 -3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_keywords" "global power"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "GND_0_1"
+        (polyline
+          (pts
+            (xy 0 0)
+            (xy 0 -1.27)
+            (xy 1.27 -1.27)
+            (xy 0 -2.54)
+            (xy -1.27 -1.27)
+            (xy 0 -1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "GND_1_1"
+        (pin power_in line
+          (at 0 0 270)
+          (length 0)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no)))
+  (symbol
+    (lib_id "Device:C")
+    (at 162.56 44.45 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 71e8b30e-aee9-5e69-8533-37a7d4d20d09)
+    (property "Reference" "C3"
+      (at 159.63 43.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right)))
+    (property "Value" "4.7uF"
+      (at 159.63 45.4 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right)))
+    (property "Footprint" "Capacitor_THT:C_Disc_D4.7mm_W2.5mm_P5.00mm"
+      (at 162.56 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 162.56 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Unpolarized capacitor"
+      (at 162.56 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 9fc5eb0a-da12-5010-a40a-1b1addac193b))
+    (pin "2"
+      (uuid 1d813293-26d1-5eb5-8ae1-7e4399ec6c4d))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "C3")
+          (unit 1)))))
+  (symbol
+    (lib_id "Diode:BAT85")
+    (at 228.6 73.66 180)
+    (mirror x)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid d514f974-e06f-559c-9de2-1358eeb4f4e3)
+    (property "Reference" "D4"
+      (at 228.6 78.28 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "BAT85"
+      (at 228.6 80.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal"
+      (at 228.6 73.66 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAT85.pdf"
+      (at 228.6 73.66 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "30V 0.2A Schottky barrier single diode, DO-35"
+      (at 228.6 73.66 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 5c1570bb-7c56-56d0-99ab-227e84571a9d))
+    (pin "2"
+      (uuid bbaf32af-e74b-5ff5-af41-d7e91826fd29))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "D4")
+          (unit 1)))))
+  (symbol
+    (lib_id "Diode:BAT85")
+    (at 214.63 62.23 180)
+    (mirror x)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 540c1758-5a9c-586d-a954-4c3fe69801f3)
+    (property "Reference" "D5"
+      (at 214.63 55.7 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "BAT85"
+      (at 214.63 57.61 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal"
+      (at 214.63 62.23 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAT85.pdf"
+      (at 214.63 62.23 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "30V 0.2A Schottky barrier single diode, DO-35"
+      (at 214.63 62.23 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 0f9bbe19-96ea-517c-af6b-79d5802301f6))
+    (pin "2"
+      (uuid 3b633655-40d2-5bcc-b280-aae0db9e564e))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "D5")
+          (unit 1)))))
+  (symbol
+    (lib_id "Diode:BAT85")
+    (at 214.63 81.28 180)
+    (mirror x)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 1bdef98f-718c-5f31-be16-c88e3d7119d3)
+    (property "Reference" "D6"
+      (at 214.63 85.9 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "BAT85"
+      (at 214.63 87.81 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal"
+      (at 214.63 81.28 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAT85.pdf"
+      (at 214.63 81.28 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "30V 0.2A Schottky barrier single diode, DO-35"
+      (at 214.63 81.28 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 3eb857f4-9767-5947-a320-b83d89497b75))
+    (pin "2"
+      (uuid de7f648e-a923-5686-9a3f-025e0b7dc0a4))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "D6")
+          (unit 1)))))
+  (symbol
+    (lib_id "Diode:BAT85")
+    (at 237.49 68.58 180)
+    (mirror x)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid b3dc8698-389b-55a0-a83f-f27f4afe7ca0)
+    (property "Reference" "D8"
+      (at 237.49 62.05 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "BAT85"
+      (at 237.49 63.96 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal"
+      (at 237.49 68.58 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAT85.pdf"
+      (at 237.49 68.58 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "30V 0.2A Schottky barrier single diode, DO-35"
+      (at 237.49 68.58 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 7bfb527c-1490-5a1a-bb34-5477f27b2f44))
+    (pin "2"
+      (uuid a6266a10-3167-5ce2-a61c-1a61b564bd44))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "D8")
+          (unit 1)))))
+  (symbol
+    (lib_id "Connector:Conn_01x08_Socket")
+    (at 200.66 71.12 180)
+    (mirror x)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid d14f09fe-028d-5861-bcd5-5f25d837a470)
+    (property "Reference" "J4"
+      (at 199.76 71.44 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "CP2102N modem"
+      (at 199.76 73.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical"
+      (at 200.66 71.12 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 200.66 71.12 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Generic connector, single row, 01x08, script generated"
+      (at 200.66 71.12 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 6eedaff4-c76d-5fbf-a8eb-ba74b7d83853))
+    (pin "2"
+      (uuid d4e12bb0-a6b1-5ac2-9674-0ace793b2817))
+    (pin "3"
+      (uuid 9b9ce376-ca69-566b-a04c-0659aa6ce16e))
+    (pin "4"
+      (uuid 51dea538-835b-56c9-84c7-5a13700ca3b0))
+    (pin "5"
+      (uuid fcd3abdb-c458-532b-bc5c-34e1270c6621))
+    (pin "6"
+      (uuid 673aed9c-90b3-5d14-892b-858fe8b9ba69))
+    (pin "7"
+      (uuid c27ce39e-2d74-59b6-9bd4-f9e224d12a9b))
+    (pin "8"
+      (uuid 65397602-9d97-5418-a772-388462c0600b))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "J4")
+          (unit 1)))))
+  (symbol
+    (lib_id "Connector:Conn_01x08_Socket")
+    (at 128.27 50.8 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid abb9d438-70dd-5132-b57f-40826af24fd7)
+    (property "Reference" "J8"
+      (at 124.38 36.65 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "CP2102N control"
+      (at 124.38 38.56 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical"
+      (at 128.27 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 128.27 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Generic connector, single row, 01x08, script generated"
+      (at 128.27 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 8507ebc6-c9af-5281-8ef7-25d2d0859dde))
+    (pin "2"
+      (uuid 5f32983f-afa6-517b-ba54-8259ef3c3dbb))
+    (pin "3"
+      (uuid 03301406-a51f-5521-95ed-62979c2a97b5))
+    (pin "4"
+      (uuid a25d078c-bf78-56e4-bb4e-d417a25f73d2))
+    (pin "5"
+      (uuid 4bab631f-a2fb-5821-82cc-1fd81d71ff0f))
+    (pin "6"
+      (uuid 59102eff-fb7e-5254-bb5d-f0bcd60d9c7b))
+    (pin "7"
+      (uuid 3dc4aaa9-df28-5bc2-aeaa-8e32c55270e5))
+    (pin "8"
+      (uuid 5e40aaf2-0fc7-5b4f-b93e-cf66b890478d))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "J8")
+          (unit 1)))))
+  (symbol
+    (lib_id "Jumper:Jumper_2_Open")
+    (at 236.22 80.01 270)
+    (mirror x)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid f0b3347d-11ea-520b-974e-a90eeb0319e6)
+    (property "Reference" "JP2"
+      (at 240.14 79.49 90)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "PA0"
+      (at 240.14 81.39 90)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+      (at 236.22 80.01 270)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 236.22 80.01 270)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Jumper, 2-pole, open"
+      (at 236.22 80.01 270)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 015a5cc2-1d72-5689-a8c1-aba300c10ac4))
+    (pin "2"
+      (uuid 8366794f-37b5-51bc-8f75-5016d23dd3d1))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "JP2")
+          (unit 1)))))
+  (symbol
+    (lib_id "Jumper:Jumper_2_Open")
+    (at 222.25 55.88 270)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 49daaddf-7c81-57c2-be51-3ac8ddbb9991)
+    (property "Reference" "JP3"
+      (at 226.17 54.5 90)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "PA1"
+      (at 226.17 56.4 90)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+      (at 222.25 55.88 270)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 222.25 55.88 270)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Jumper, 2-pole, open"
+      (at 222.25 55.88 270)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid f633df76-85c3-5a46-b680-3ddc39b0876f))
+    (pin "2"
+      (uuid 959750ad-3069-599a-9408-7ac65eae49c4))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "JP3")
+          (unit 1)))))
+  (symbol
+    (lib_id "Transistor_BJT:2N3906")
+    (at 113.03 90.17 0)
+    (mirror x)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 3373d524-fadc-52ef-81f5-7229651def40)
+    (property "Reference" "Q10"
+      (at 107.05 97.1 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right)))
+    (property "Value" "2N3906"
+      (at 107.05 99.01 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right)))
+    (property "Footprint" "Package_TO_SOT_THT:TO-92_Inline"
+      (at 113.03 90.17 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "https://www.onsemi.com/pub/Collateral/2N3906-D.PDF"
+      (at 113.03 90.17 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "-0.2A Ic, -40V Vce, Small Signal PNP Transistor, TO-92"
+      (at 113.03 90.17 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "2"
+      (uuid bbb1cdf0-78ba-5aa9-bc8e-1bae8cbe3935))
+    (pin "3"
+      (uuid fbf4bbe9-6bf4-59da-a115-b0a4dd454e3a))
+    (pin "1"
+      (uuid fc96d2f1-840d-5475-84ed-80930b64a46a))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "Q10")
+          (unit 1)))))
+  (symbol
+    (lib_id "Transistor_BJT:2N3904")
+    (at 120.65 121.92 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 4c683760-5b16-5e81-b965-1abb0190abae)
+    (property "Reference" "Q11"
+      (at 130.74 113.08 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "2N3904"
+      (at 130.74 114.99 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Package_TO_SOT_THT:TO-92_Inline"
+      (at 120.65 121.92 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "https://www.onsemi.com/pub/Collateral/2N3903-D.PDF"
+      (at 120.65 121.92 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "0.2A Ic, 40V Vce, Small Signal NPN Transistor, TO-92"
+      (at 120.65 121.92 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "2"
+      (uuid ecaf83a4-b2c2-5139-a0ec-d074233cf969))
+    (pin "3"
+      (uuid be91f145-202d-5128-a989-992c1ae09702))
+    (pin "1"
+      (uuid 87399975-1c9c-5ef9-a237-082baef5bdc2))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "Q11")
+          (unit 1)))))
+  (symbol
+    (lib_id "Transistor_BJT:2N3906")
+    (at 135.89 87.63 0)
+    (mirror x)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid d061a9d9-7f4e-5fab-bc1b-243fbacfef9c)
+    (property "Reference" "Q20"
+      (at 145.98 86.68 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "2N3906"
+      (at 145.98 88.58 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Package_TO_SOT_THT:TO-92_Inline"
+      (at 135.89 87.63 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "https://www.onsemi.com/pub/Collateral/2N3906-D.PDF"
+      (at 135.89 87.63 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "-0.2A Ic, -40V Vce, Small Signal PNP Transistor, TO-92"
+      (at 135.89 87.63 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "2"
+      (uuid 62f9efc5-c860-5573-8954-29749974a38e))
+    (pin "3"
+      (uuid c673908f-ef7c-5afc-8dc5-022f2b8f799c))
+    (pin "1"
+      (uuid 497536f4-f812-511a-b3b6-a740ffd6d1d5))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "Q20")
+          (unit 1)))))
+  (symbol
+    (lib_id "Transistor_BJT:2N3904")
+    (at 143.51 119.38 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 795882ad-fb8c-51e6-aa31-bda0e9fc7ef6)
+    (property "Reference" "Q21"
+      (at 153.6 118.43 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "2N3904"
+      (at 153.6 120.33 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Package_TO_SOT_THT:TO-92_Inline"
+      (at 143.51 119.38 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "https://www.onsemi.com/pub/Collateral/2N3903-D.PDF"
+      (at 143.51 119.38 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "0.2A Ic, 40V Vce, Small Signal NPN Transistor, TO-92"
+      (at 143.51 119.38 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "2"
+      (uuid a6c15cf2-5642-50e0-9f6f-2199cf8fbbbc))
+    (pin "3"
+      (uuid de1b0d11-8d70-53d2-9593-432516e23d8a))
+    (pin "1"
+      (uuid 5a80b5ee-599b-5cdc-8945-569ca13716ca))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "Q21")
+          (unit 1)))))
+  (symbol
+    (lib_id "Transistor_BJT:2N3906")
+    (at 173.99 87.63 0)
+    (mirror x)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 4147f705-90c2-585f-92b7-0b482d94a355)
+    (property "Reference" "Q30"
+      (at 184.08 94.56 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "2N3906"
+      (at 184.08 96.47 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Package_TO_SOT_THT:TO-92_Inline"
+      (at 173.99 87.63 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "https://www.onsemi.com/pub/Collateral/2N3906-D.PDF"
+      (at 173.99 87.63 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "-0.2A Ic, -40V Vce, Small Signal PNP Transistor, TO-92"
+      (at 173.99 87.63 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "2"
+      (uuid a8ca51d9-76b1-5342-b69b-4d147cc3679a))
+    (pin "3"
+      (uuid 16dbd40c-6544-5fbb-b68d-1a8a9fc239b7))
+    (pin "1"
+      (uuid a0192f20-e339-5b78-82b2-2711abe8415d))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "Q30")
+          (unit 1)))))
+  (symbol
+    (lib_id "Transistor_BJT:2N3904")
+    (at 212.09 113.03 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 69d9a14a-77e9-5eb9-9555-e56d17bf8b75)
+    (property "Reference" "Q31"
+      (at 222.18 112.08 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "2N3904"
+      (at 222.18 113.98 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Package_TO_SOT_THT:TO-92_Inline"
+      (at 212.09 113.03 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "https://www.onsemi.com/pub/Collateral/2N3903-D.PDF"
+      (at 212.09 113.03 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "0.2A Ic, 40V Vce, Small Signal NPN Transistor, TO-92"
+      (at 212.09 113.03 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "2"
+      (uuid 51403b4d-b3c8-55be-b189-a5ac35574625))
+    (pin "3"
+      (uuid 841e87fe-a428-5aea-aff8-ec4dd56fb128))
+    (pin "1"
+      (uuid 471a7ff3-9849-538d-b1f1-857655f6ab4f))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "Q31")
+          (unit 1)))))
+  (symbol
+    (lib_id "Transistor_BJT:2N3906")
+    (at 189.23 118.11 0)
+    (mirror x)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid cda465fe-276d-5e1a-bd50-48d50a29cf97)
+    (property "Reference" "Q40"
+      (at 199.32 109.27 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "2N3906"
+      (at 199.32 111.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Package_TO_SOT_THT:TO-92_Inline"
+      (at 189.23 118.11 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "https://www.onsemi.com/pub/Collateral/2N3906-D.PDF"
+      (at 189.23 118.11 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "-0.2A Ic, -40V Vce, Small Signal PNP Transistor, TO-92"
+      (at 189.23 118.11 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "2"
+      (uuid c47bee04-9afe-513a-a08c-295dfdadb252))
+    (pin "3"
+      (uuid ab9c1e97-fb07-5306-82fc-7bddb335d2be))
+    (pin "1"
+      (uuid b67ff026-13b9-5f88-8075-d83c033eb6d6))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "Q40")
+          (unit 1)))))
+  (symbol
+    (lib_id "Transistor_BJT:2N3904")
+    (at 207.01 147.32 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 35dde496-52cb-5c0e-8f57-17cc5a0fab86)
+    (property "Reference" "Q41"
+      (at 217.1 146.37 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "2N3904"
+      (at 217.1 148.27 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Package_TO_SOT_THT:TO-92_Inline"
+      (at 207.01 147.32 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "https://www.onsemi.com/pub/Collateral/2N3903-D.PDF"
+      (at 207.01 147.32 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "0.2A Ic, 40V Vce, Small Signal NPN Transistor, TO-92"
+      (at 207.01 147.32 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "2"
+      (uuid 55ef1f05-65cc-5a4d-9d1b-21a5d2e31d2f))
+    (pin "3"
+      (uuid 9ddea42e-1a0d-528d-b6ce-e0de5f5fb0d6))
+    (pin "1"
+      (uuid f25e6467-bdbe-52e9-866f-d0cd1c2f2fd0))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "Q41")
+          (unit 1)))))
+  (symbol
+    (lib_id "Transistor_BJT:2N3904")
+    (at 173.99 58.42 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid c0e7f59b-46cb-5a2c-a596-64806792fac6)
+    (property "Reference" "Q60"
+      (at 184.08 57.47 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "2N3904"
+      (at 184.08 59.37 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Package_TO_SOT_THT:TO-92_Inline"
+      (at 173.99 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "https://www.onsemi.com/pub/Collateral/2N3903-D.PDF"
+      (at 173.99 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "0.2A Ic, 40V Vce, Small Signal NPN Transistor, TO-92"
+      (at 173.99 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "2"
+      (uuid 4656ce62-aaac-531a-91b9-9aab92fc7cca))
+    (pin "3"
+      (uuid be70edbe-1ab4-533c-833e-b6f3014aafd9))
+    (pin "1"
+      (uuid 5c96732a-a115-519f-99de-e2e7675c0215))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "Q60")
+          (unit 1)))))
+  (symbol
+    (lib_id "Transistor_BJT:2N3904")
+    (at 88.9 88.9 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 1a2d9e13-4935-5b0a-ad26-db44b14b8342)
+    (property "Reference" "Q70"
+      (at 79.11 87.95 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right)))
+    (property "Value" "2N3904"
+      (at 79.11 89.85 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right)))
+    (property "Footprint" "Package_TO_SOT_THT:TO-92_Inline"
+      (at 88.9 88.9 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "https://www.onsemi.com/pub/Collateral/2N3903-D.PDF"
+      (at 88.9 88.9 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "0.2A Ic, 40V Vce, Small Signal NPN Transistor, TO-92"
+      (at 88.9 88.9 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "2"
+      (uuid f738122a-3828-545c-9154-4ca06ceeaa7a))
+    (pin "3"
+      (uuid ee4a6847-019a-57ce-ac9f-db84e175e5aa))
+    (pin "1"
+      (uuid 5fe03367-ec73-5eb1-b411-1de0390ad619))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "Q70")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R")
+    (at 105.41 59.69 180)
+    (mirror x)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid c39917bf-765c-5a68-9344-d85eed9f27d0)
+    (property "Reference" "R10"
+      (at 104.79 54.03 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10k"
+      (at 104.79 65.35 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+      (at 105.41 59.69 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 105.41 59.69 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Resistor"
+      (at 105.41 59.69 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 3985793b-d6b3-507c-bad5-55cd43ea03da))
+    (pin "2"
+      (uuid 88968501-c6a5-57f4-b5b3-8099d5d73fb1))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "R10")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R")
+    (at 105.41 85.09 180)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 9b67376c-6963-55b5-9ffd-6fd0c49501ff)
+    (property "Reference" "R11"
+      (at 102.25 84.14 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "10k"
+      (at 102.25 86.04 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+      (at 105.41 85.09 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 105.41 85.09 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Resistor"
+      (at 105.41 85.09 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid fcd2e7b0-052b-59e2-980c-714c6a179c8e))
+    (pin "2"
+      (uuid a1773713-1e8b-57ee-92c5-2e08e835a8e6))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "R11")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R")
+    (at 115.57 104.14 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 8ea6115b-ed3d-5790-b22c-27b3b6453a40)
+    (property "Reference" "R12"
+      (at 118.73 103.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "4k7"
+      (at 118.73 105.09 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+      (at 115.57 104.14 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 115.57 104.14 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Resistor"
+      (at 115.57 104.14 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 79fdfe2c-c7d0-5372-a7d4-bed11eace408))
+    (pin "2"
+      (uuid 41ebd194-1c07-561f-bcf5-6f3e5c8db2ae))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "R12")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R")
+    (at 113.03 127 180)
+    (mirror x)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 2d10a626-06fd-5136-b799-966a7ccd821e)
+    (property "Reference" "R13"
+      (at 109.87 126.05 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "10k"
+      (at 109.87 127.95 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+      (at 113.03 127 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 113.03 127 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Resistor"
+      (at 113.03 127 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid ce1c9dd4-dfb2-5799-890f-c5637f1775c9))
+    (pin "2"
+      (uuid bf640598-c73f-518a-90ed-d5020d64ef6b))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "R13")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R")
+    (at 127 100.33 90)
+    (mirror x)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 88156fcb-68ed-501d-9516-8fe2b33566b7)
+    (property "Reference" "R20"
+      (at 127 97.46 90)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10k"
+      (at 127 104.44 90)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+      (at 127 100.33 90)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 127 100.33 90)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Resistor"
+      (at 127 100.33 90)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 240e7506-bf4a-55a8-bdc8-38fd91fb4963))
+    (pin "2"
+      (uuid 0e689100-8fff-51a5-be06-55f89acee661))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "R20")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R")
+    (at 128.27 82.55 180)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 694cac74-4286-5aef-8308-b31d9160793d)
+    (property "Reference" "R21"
+      (at 130.19 74.98 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right)))
+    (property "Value" "10k"
+      (at 130.19 76.89 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right)))
+    (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+      (at 128.27 82.55 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 128.27 82.55 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Resistor"
+      (at 128.27 82.55 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid aa03bbd1-20c5-5085-8ab7-7932530308a2))
+    (pin "2"
+      (uuid 49226859-6a6d-55c6-87af-290d9a25ae1d))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "R21")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R")
+    (at 138.43 101.6 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 801d15e5-43c4-5426-850b-dd43bcae0f63)
+    (property "Reference" "R22"
+      (at 141.59 100.65 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "4k7"
+      (at 141.59 102.55 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+      (at 138.43 101.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 138.43 101.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Resistor"
+      (at 138.43 101.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 61f2fe46-6f4b-5049-8df9-39f9efceff53))
+    (pin "2"
+      (uuid b72d9177-4151-55d0-bf31-296aa8bcebd9))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "R22")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R")
+    (at 135.89 124.46 180)
+    (mirror x)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 445e30eb-fd71-5e0c-b5d2-f0c74999d2bc)
+    (property "Reference" "R23"
+      (at 137.81 130.12 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right)))
+    (property "Value" "10k"
+      (at 137.81 132.03 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right)))
+    (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+      (at 135.89 124.46 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 135.89 124.46 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Resistor"
+      (at 135.89 124.46 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 86e767d7-889b-56d7-ba14-518194f92033))
+    (pin "2"
+      (uuid f13f5104-4fbd-56e2-966b-97370de45ea9))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "R23")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R")
+    (at 160.02 83.82 180)
+    (mirror x)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid e34503b2-abfd-5231-b68f-620aafd7e9b5)
+    (property "Reference" "R30"
+      (at 159.4 89.48 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10k"
+      (at 159.4 91.39 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+      (at 160.02 83.82 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 160.02 83.82 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Resistor"
+      (at 160.02 83.82 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 49095ba8-ae87-517d-9132-0f1ddfc1dd1f))
+    (pin "2"
+      (uuid 0cb32a7d-744b-5011-9d97-e9687ae2d164))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "R30")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R")
+    (at 166.37 82.55 180)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid f25b4bee-6534-5e6e-a244-fb077231d7e3)
+    (property "Reference" "R31"
+      (at 168.29 74.98 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right)))
+    (property "Value" "10k"
+      (at 168.29 76.89 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right)))
+    (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+      (at 166.37 82.55 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 166.37 82.55 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Resistor"
+      (at 166.37 82.55 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 6e443566-b23d-5dc4-a01a-06b0f3f49049))
+    (pin "2"
+      (uuid 36497183-9631-502c-867a-1cfd9f0437c4))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "R31")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R")
+    (at 175.26 109.22 180)
+    (mirror x)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 28251204-9683-5ee3-a07b-b781a159a16e)
+    (property "Reference" "R32"
+      (at 172.1 101.65 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "4k7"
+      (at 168.29 101.65 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+      (at 175.26 109.22 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 175.26 109.22 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Resistor"
+      (at 175.26 109.22 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 3a35c869-ea64-5a3a-816d-6bb73090c432))
+    (pin "2"
+      (uuid 6c541213-21a0-534e-b498-0633ed684889))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "R32")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R")
+    (at 204.47 118.11 180)
+    (mirror x)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid a65b1138-5ee3-5c8c-9164-90659a6ec6ca)
+    (property "Reference" "R33"
+      (at 206.39 123.77 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right)))
+    (property "Value" "10k"
+      (at 206.39 125.68 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right)))
+    (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+      (at 204.47 118.11 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 204.47 118.11 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Resistor"
+      (at 204.47 118.11 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 451e7c10-22e5-57e7-8747-d2b99d50775d))
+    (pin "2"
+      (uuid 44071e48-0d50-5be1-b7cf-c21a269a46a0))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "R33")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R")
+    (at 168.91 114.3 180)
+    (mirror x)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid ba8798a2-8b08-5068-8e5c-bd9c09bade8a)
+    (property "Reference" "R40"
+      (at 168.29 119.96 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10k"
+      (at 168.29 121.87 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+      (at 168.91 114.3 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 168.91 114.3 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Resistor"
+      (at 168.91 114.3 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 1a507ba7-c00f-53e3-9f43-37efcca46eee))
+    (pin "2"
+      (uuid 12467283-17d2-53b3-b098-695d15494985))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "R40")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R")
+    (at 181.61 113.03 180)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 0635efaf-e154-5981-ace8-5e6b69a8f122)
+    (property "Reference" "R41"
+      (at 183.53 105.46 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right)))
+    (property "Value" "4k7"
+      (at 183.53 107.37 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right)))
+    (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+      (at 181.61 113.03 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 181.61 113.03 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Resistor"
+      (at 181.61 113.03 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 25be360b-cace-5256-8637-80c9b18ad932))
+    (pin "2"
+      (uuid d2039fe8-a702-5814-baa5-cf50084f15ab))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "R41")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R")
+    (at 191.77 143.51 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 313a8585-c825-5f73-a228-cb3d45cdb4ca)
+    (property "Reference" "R42"
+      (at 194.93 142.56 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "4k7"
+      (at 194.93 144.46 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+      (at 191.77 143.51 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 191.77 143.51 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Resistor"
+      (at 191.77 143.51 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid c9fe1df2-3672-502b-925b-d0e8351f672c))
+    (pin "2"
+      (uuid 303d9cc8-8b56-5470-85f3-878e487ef80c))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "R42")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R")
+    (at 199.39 152.4 180)
+    (mirror x)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid d97d39fb-a992-560d-8cfc-0601b43fd15e)
+    (property "Reference" "R43"
+      (at 196.23 151.45 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "10k"
+      (at 196.23 153.35 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+      (at 199.39 152.4 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 199.39 152.4 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Resistor"
+      (at 199.39 152.4 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 09ec6847-43d7-517d-b488-ccf447b405fa))
+    (pin "2"
+      (uuid 05767ef9-0284-51b3-be4d-4876d5b5d3b8))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "R43")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R")
+    (at 214.63 101.6 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 0450142d-b0a2-5e22-938b-99731888d0a8)
+    (property "Reference" "R50"
+      (at 212.71 100.65 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right)))
+    (property "Value" "4k7"
+      (at 212.71 102.55 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right)))
+    (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+      (at 214.63 101.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 214.63 101.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Resistor"
+      (at 214.63 101.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid f06c105e-3a38-5efa-9d9c-26b3a4c8ceaf))
+    (pin "2"
+      (uuid 20ea8d4a-ea0e-5f9d-94d8-37ae567e633d))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "R50")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R")
+    (at 228.6 66.04 90)
+    (mirror x)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 4927db40-0148-5b0b-b5e3-7a67060dbce0)
+    (property "Reference" "R60"
+      (at 228.6 61.27 90)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10k"
+      (at 228.6 63.17 90)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+      (at 228.6 66.04 90)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 228.6 66.04 90)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Resistor"
+      (at 228.6 66.04 90)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 61088512-a4f8-5ba8-a0b4-f8c55e9e6954))
+    (pin "2"
+      (uuid 7fd7bedc-5246-5d67-b640-e55800709831))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "R60")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R")
+    (at 172.72 48.26 270)
+    (mirror x)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 54ebd421-9301-5da0-b9d2-166b5d69de81)
+    (property "Reference" "R61"
+      (at 172.72 44.15 90)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "4k7"
+      (at 172.72 51.13 90)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+      (at 172.72 48.26 270)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 172.72 48.26 270)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Resistor"
+      (at 172.72 48.26 270)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid fa6addce-9c9b-5605-a57e-47353a7dae30))
+    (pin "2"
+      (uuid f8b97ffe-8ce3-5849-a6d6-ee15b23c9e1e))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "R61")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R")
+    (at 46.99 90.17 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid e0efba2c-7b00-5dee-b72d-d93f80ec8e83)
+    (property "Reference" "R70"
+      (at 50.15 89.22 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "10k"
+      (at 50.15 91.12 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+      (at 46.99 90.17 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 46.99 90.17 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Resistor"
+      (at 46.99 90.17 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 8da5c60a-f37b-5b20-8a92-e7b635a8b8a2))
+    (pin "2"
+      (uuid c19d9c19-657a-561a-8883-935509137bfe))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "R70")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R")
+    (at 160.02 69.85 180)
+    (mirror x)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 0f024249-6008-548b-8369-9409de4e2840)
+    (property "Reference" "R71"
+      (at 156.86 68.9 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "10k"
+      (at 156.86 70.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+      (at 160.02 69.85 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 160.02 69.85 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Resistor"
+      (at 160.02 69.85 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 5a4e2758-611e-55a1-9af7-9f69382628ea))
+    (pin "2"
+      (uuid fab45334-ad89-5872-af8e-aff6c052925e))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "R71")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R")
+    (at 207.01 54.61 180)
+    (mirror x)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid b3b01805-064f-53ff-b686-567b6a82bf2e)
+    (property "Reference" "R72"
+      (at 208.93 53.66 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right)))
+    (property "Value" "10k"
+      (at 208.93 55.56 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right)))
+    (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+      (at 207.01 54.61 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 207.01 54.61 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Resistor"
+      (at 207.01 54.61 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 06435bdb-8db0-5014-bd92-cba8e0b4a7b3))
+    (pin "2"
+      (uuid c6d4ab68-b40f-5852-a137-ca080afda696))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "R72")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R")
+    (at 201.93 86.36 90)
+    (mirror x)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 8cba6be4-b9bc-5371-928a-313ce4ee322b)
+    (property "Reference" "R73"
+      (at 201.93 90.47 90)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10k"
+      (at 201.93 92.38 90)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+      (at 201.93 86.36 90)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 201.93 86.36 90)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Resistor"
+      (at 201.93 86.36 90)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 3ea346d0-2c24-5393-b0a0-e9fde5c29865))
+    (pin "2"
+      (uuid 6cc7c4ab-46c3-584e-bd2e-2523850fb20f))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "R73")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R")
+    (at 205.74 31.75 180)
+    (mirror x)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 0bbb631f-c4a1-532f-a7a8-04e666a89a8f)
+    (property "Reference" "R74"
+      (at 207.66 30.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right)))
+    (property "Value" "10k"
+      (at 207.66 32.7 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right)))
+    (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+      (at 205.74 31.75 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 205.74 31.75 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Resistor"
+      (at 205.74 31.75 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid b3d5a015-bc45-58e6-bac8-78f50f8cfd15))
+    (pin "2"
+      (uuid 97bc0a58-e91f-53cf-af8f-3f9f8c2f0d5f))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "R74")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R")
+    (at 81.28 83.82 180)
+    (mirror x)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid cb464ac0-cd7d-5e8b-a03a-ddeca1edb41c)
+    (property "Reference" "R75"
+      (at 78.12 82.87 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "10k"
+      (at 78.12 84.77 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+      (at 81.28 83.82 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 81.28 83.82 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Resistor"
+      (at 81.28 83.82 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid f8994a55-9737-54c3-ba61-1a5a3e482b1e))
+    (pin "2"
+      (uuid 15c76cb4-e777-58c4-801b-bf0dac621020))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "R75")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R")
+    (at 81.28 93.98 180)
+    (mirror x)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 2977cee4-bc22-5ac0-9523-bd702a7c21f8)
+    (property "Reference" "R76"
+      (at 78.12 93.03 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "10k"
+      (at 78.12 94.93 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+      (at 81.28 93.98 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 81.28 93.98 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Resistor"
+      (at 81.28 93.98 180)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid cac669f0-925d-555f-81e9-e65e80c89e23))
+    (pin "2"
+      (uuid cb5ac8e3-db5e-5ff6-a6f1-c9f1d693f1c8))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "R76")
+          (unit 1)))))
+  (hierarchical_label "TTY_KYBD"
+    (shape bidirectional)
+    (at 222.25 101.6 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid c6b34bdc-7cb2-583c-8da9-8ce01d507253))
+  (wire
+    (pts
+      (xy 205.74 63.5)
+      (xy 209.55 63.5))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 0912132f-90de-5f69-9990-38bb78f5e84b))
+  (wire
+    (pts
+      (xy 207.01 58.42)
+      (xy 209.55 58.42))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 7b176ae3-a746-5ab8-9d84-361997613d29))
+  (wire
+    (pts
+      (xy 209.55 62.23)
+      (xy 210.82 62.23))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 65bdbb6c-a851-50e8-93f0-1942cb5afddb))
+  (wire
+    (pts
+      (xy 209.55 63.5)
+      (xy 209.55 62.23))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 9322e479-2cb0-531b-9e1a-4830610dda89))
+  (wire
+    (pts
+      (xy 209.55 62.23)
+      (xy 209.55 58.42))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 8029e4d1-4889-5320-883b-5100e62e6491))
+  (wire
+    (pts
+      (xy 205.74 86.36)
+      (xy 209.55 86.36))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid dfcbdfdb-f09a-5c4d-a323-e774e9370456))
+  (wire
+    (pts
+      (xy 205.74 81.28)
+      (xy 209.55 81.28))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 4ce6ac2c-8bb7-5017-9a38-bb46c913e8be))
+  (wire
+    (pts
+      (xy 209.55 81.28)
+      (xy 210.82 81.28))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 9bcbd6ea-62e1-5eb0-b8e5-2aebc1e23356))
+  (wire
+    (pts
+      (xy 209.55 86.36)
+      (xy 209.55 81.28))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 715e85df-75c5-5bbe-87da-28bafd82d7c7))
+  (wire
+    (pts
+      (xy 205.74 66.04)
+      (xy 224.79 66.04))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 76d06654-7f06-5191-9955-bdf82c1335f3))
+  (wire
+    (pts
+      (xy 176.53 63.5)
+      (xy 186.69 63.5))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 82234732-0e7a-5ccc-8d39-516c0a968602))
+  (wire
+    (pts
+      (xy 186.69 88.9)
+      (xy 224.79 88.9))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 14a56f74-3d8a-5ef3-af92-7b2d030d9e58))
+  (wire
+    (pts
+      (xy 205.74 76.2)
+      (xy 224.79 76.2))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 3316c621-c1cf-5b2f-b4d1-cb48299b6638))
+  (wire
+    (pts
+      (xy 186.69 88.9)
+      (xy 186.69 63.5))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 5fdcb6ef-47dd-5cc0-92fc-05ca9f68a458))
+  (wire
+    (pts
+      (xy 224.79 88.9)
+      (xy 224.79 76.2))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 006feea8-186f-5f71-999c-84a58aba202b))
+  (wire
+    (pts
+      (xy 110.49 64.77)
+      (xy 123.19 64.77))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid d9cae9d7-8b61-50c0-8fce-246e6208d5dd))
+  (wire
+    (pts
+      (xy 110.49 53.34)
+      (xy 123.19 53.34))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid edb2abdd-fb18-540d-b2ba-13ee4450464c))
+  (wire
+    (pts
+      (xy 110.49 64.77)
+      (xy 110.49 53.34))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 819d37e8-a9eb-557f-8230-6a14d5e778ae))
+  (wire
+    (pts
+      (xy 123.19 100.33)
+      (xy 123.19 64.77))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 09cf8f44-0808-512c-acf2-17fea9a24e35))
+  (wire
+    (pts
+      (xy 105.41 55.88)
+      (xy 123.19 55.88))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 1892e38d-f155-5212-a976-fdddd684505d))
+  (wire
+    (pts
+      (xy 214.63 106.68)
+      (xy 222.25 106.68))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid e27204d9-5184-5b3b-8685-2cc69cc8f33f))
+  (wire
+    (pts
+      (xy 214.63 107.95)
+      (xy 214.63 106.68))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 7a4f5636-2949-5a06-93a6-6fa8ffe63de6))
+  (wire
+    (pts
+      (xy 222.25 106.68)
+      (xy 222.25 101.6))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 81b4f369-b067-55c7-a946-acca52df5112))
+  (wire
+    (pts
+      (xy 214.63 106.68)
+      (xy 214.63 105.41))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 871038ff-e06c-57d8-ba80-4ca1ca203ceb))
+  (wire
+    (pts
+      (xy 113.03 121.92)
+      (xy 114.3 121.92))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 85a7b1db-6a8a-5c5c-86ec-33fb8ead94ef))
+  (wire
+    (pts
+      (xy 114.3 107.95)
+      (xy 115.57 107.95))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 4add3a1b-47ff-5765-a6c8-2669c7b6c2e6))
+  (wire
+    (pts
+      (xy 114.3 121.92)
+      (xy 115.57 121.92))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid e906ff50-6404-53d4-9d10-ca3e23bfde60))
+  (wire
+    (pts
+      (xy 113.03 123.19)
+      (xy 113.03 121.92))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid e447ad43-827d-5ff5-95d7-4cf3c28fd91a))
+  (wire
+    (pts
+      (xy 114.3 121.92)
+      (xy 114.3 107.95))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 1d1a9990-5924-58ba-932b-04460d83e632))
+  (wire
+    (pts
+      (xy 115.57 100.33)
+      (xy 115.57 95.25))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 3ddc49f9-9407-5d6e-89e4-fcfc4ac8570b))
+  (wire
+    (pts
+      (xy 135.89 119.38)
+      (xy 138.43 119.38))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid f42ed725-da23-5ac7-83a8-11d4fd653b85))
+  (wire
+    (pts
+      (xy 135.89 120.65)
+      (xy 135.89 119.38))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 7037f719-76ff-5203-b58b-770b6575627b))
+  (wire
+    (pts
+      (xy 138.43 119.38)
+      (xy 138.43 105.41))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid ece97326-36a7-5f63-8ea1-3e2167eb8c10))
+  (wire
+    (pts
+      (xy 168.91 118.11)
+      (xy 181.61 118.11))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid d028737e-7840-531a-bfee-2071176df0df))
+  (wire
+    (pts
+      (xy 181.61 118.11)
+      (xy 184.15 118.11))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 45df92a7-40ab-536d-b209-0f9af319898f))
+  (wire
+    (pts
+      (xy 181.61 118.11)
+      (xy 181.61 116.84))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid d1ef3a39-9c99-56fc-9857-cd169e172719))
+  (wire
+    (pts
+      (xy 175.26 124.46)
+      (xy 201.93 124.46))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 2ca9ab97-c1ee-545b-aef7-2f2754969656))
+  (wire
+    (pts
+      (xy 201.93 113.03)
+      (xy 204.47 113.03))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid bbe990d9-7f6e-57f3-9896-c0b3ece950b1))
+  (wire
+    (pts
+      (xy 204.47 113.03)
+      (xy 207.01 113.03))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 9d6c2e2d-46e4-5b25-9336-1c072bf27295))
+  (wire
+    (pts
+      (xy 175.26 124.46)
+      (xy 175.26 113.03))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 25cc78f3-5504-5f95-b1a0-ad81c93d0938))
+  (wire
+    (pts
+      (xy 201.93 124.46)
+      (xy 201.93 113.03))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 18e9310e-563c-5723-bfdc-51e7aece0614))
+  (wire
+    (pts
+      (xy 204.47 114.3)
+      (xy 204.47 113.03))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid ba11329e-5b52-5eff-80f0-a22018762bdc))
+  (wire
+    (pts
+      (xy 160.02 87.63)
+      (xy 166.37 87.63))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid f6dee9b9-63c1-53b5-8265-b91113e24f14))
+  (wire
+    (pts
+      (xy 166.37 87.63)
+      (xy 168.91 87.63))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid f5db6444-98e7-5628-8044-7ce8f227f9b3))
+  (wire
+    (pts
+      (xy 166.37 87.63)
+      (xy 166.37 86.36))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 054be9b5-3aa6-5f9f-97ac-ead60dd5aa63))
+  (wire
+    (pts
+      (xy 191.77 147.32)
+      (xy 199.39 147.32))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 50053074-8dd5-57f7-8f14-a4ce4f3d197d))
+  (wire
+    (pts
+      (xy 199.39 147.32)
+      (xy 201.93 147.32))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 99af58b6-8713-5be9-9750-107aef25da13))
+  (wire
+    (pts
+      (xy 199.39 148.59)
+      (xy 199.39 147.32))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 1e6e4b0a-0bb8-54dc-8034-b1649f2f4ccd))
+  (wire
+    (pts
+      (xy 128.27 87.63)
+      (xy 130.81 87.63))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid a5749421-33b8-5fc3-9483-aba476cdd4b1))
+  (wire
+    (pts
+      (xy 128.27 87.63)
+      (xy 128.27 86.36))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid eee79fd6-bfff-519c-aea6-efcbb512acac))
+  (wire
+    (pts
+      (xy 130.81 100.33)
+      (xy 130.81 87.63))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid bd22cc14-e818-5675-a611-e66a28e23749))
+  (wire
+    (pts
+      (xy 105.41 90.17)
+      (xy 106.68 90.17))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 114d87d0-bae5-5a61-947e-3056aba50316))
+  (wire
+    (pts
+      (xy 105.41 63.5)
+      (xy 106.68 63.5))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 4622d9d3-8f29-51bd-87d6-96efd703d7bc))
+  (wire
+    (pts
+      (xy 106.68 90.17)
+      (xy 107.95 90.17))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid d69a2442-d098-50ab-82d0-53dea31a250b))
+  (wire
+    (pts
+      (xy 105.41 90.17)
+      (xy 105.41 88.9))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 07579d90-15f3-568e-b7e8-592730a0aa86))
+  (wire
+    (pts
+      (xy 106.68 90.17)
+      (xy 106.68 63.5))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 6192779c-fd5f-5e1d-849c-b61927e40093))
+  (wire
+    (pts
+      (xy 232.41 73.66)
+      (xy 236.22 73.66))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid daa27429-e0e6-5903-92a5-d7c685cc8fcd))
+  (wire
+    (pts
+      (xy 236.22 74.93)
+      (xy 236.22 73.66))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 3865309c-4f56-5717-a837-cc7760f5292b))
+  (wire
+    (pts
+      (xy 81.28 88.9)
+      (xy 83.82 88.9))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid d414bb1b-5db4-5c05-931f-c66e3715a58b))
+  (wire
+    (pts
+      (xy 81.28 90.17)
+      (xy 81.28 88.9))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid db00c3e5-688e-5bc4-8c78-9079929a8d09))
+  (wire
+    (pts
+      (xy 81.28 88.9)
+      (xy 81.28 87.63))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 727b8f8d-485e-5407-843a-10b055a4e325))
+  (wire
+    (pts
+      (xy 191.77 139.7)
+      (xy 191.77 123.19))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 2fa41d99-feb7-5bfe-bd17-104cd6146c9b))
+  (wire
+    (pts
+      (xy 218.44 62.23)
+      (xy 222.25 62.23))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 197f2ccf-1077-57c5-ad9e-6ce308e63e30))
+  (wire
+    (pts
+      (xy 222.25 62.23)
+      (xy 222.25 60.96))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 570caf03-87fb-5b60-b5d7-1c617235f43f))
+  (wire
+    (pts
+      (xy 175.26 92.71)
+      (xy 176.53 92.71))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 836c6c18-1f6f-5772-aadb-64246327e982))
+  (wire
+    (pts
+      (xy 175.26 105.41)
+      (xy 175.26 92.71))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 368ca6df-f7b4-5213-a3d6-5c92fc6b6407))
+  (wire
+    (pts
+      (xy 138.43 97.79)
+      (xy 138.43 92.71))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid aaccf439-4c10-5636-89bb-59c3317da2d4))
+  (wire
+    (pts
+      (xy 176.53 53.34)
+      (xy 176.53 48.26))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 47a34866-fdc5-5d1d-8922-0295f38fc0f0))
+  (global_label "+3V3_USB"
+    (shape bidirectional)
+    (at 162.56 40.64 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid b88b6e64-e230-5b48-978b-e3fc190a438d))
+  (global_label "DEC_F"
+    (shape bidirectional)
+    (at 162.56 48.26 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid 316e300f-ae7c-54f9-8dd6-f565dc9207b5))
+  (global_label "DSR"
+    (shape bidirectional)
+    (at 224.79 73.66 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid fbc4a74a-29bf-508a-ba74-c456bfb69748))
+  (global_label "ATN"
+    (shape bidirectional)
+    (at 218.44 81.28 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid 8175f523-59c3-55f1-ad55-70dcd8cb21a8))
+  (hierarchical_label "TTY_PTR"
+    (shape bidirectional)
+    (at 241.3 68.58 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid 64af41bf-81a8-5863-a74e-42a878bda728))
+  (global_label "RXD"
+    (shape bidirectional)
+    (at 233.68 68.58 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid b0a89884-467c-5693-9b6c-293c7761df77))
+  (global_label "RXD"
+    (shape bidirectional)
+    (at 205.74 68.58 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid 20517996-ae79-5b6a-baff-bb7243309c30))
+  (global_label "TXD"
+    (shape bidirectional)
+    (at 205.74 71.12 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid 6a86dc98-171c-53d8-9756-6bf0f431be15))
+  (global_label "DSR"
+    (shape bidirectional)
+    (at 205.74 73.66 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid b9a61119-7cca-5f31-8ed9-016decdd4b28))
+  (global_label "DCD"
+    (shape bidirectional)
+    (at 205.74 78.74 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid b605d1d2-be75-5ffe-bb87-2fcdedc581c5))
+  (global_label "+3V3_USB"
+    (shape bidirectional)
+    (at 123.19 45.72 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid 0814cfa4-0a2d-523f-86df-27a5e412ebdc))
+  (symbol
+    (lib_id "power:GND")
+    (at 123.19 48.26 270)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 3b712fa3-95b5-57c7-a963-db24b18abab2)
+    (property "Reference" "#PWR024"
+      (at 123.19 46.989999999999995 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Value" "GND"
+      (at 119.38 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right)))
+    (property "Footprint" ""
+      (at 123.19 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 123.19 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 6c2306d7-dd11-5cbc-91fd-3b020c819694))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "#PWR024")
+          (unit 1)))))
+  (hierarchical_label "PA0"
+    (shape bidirectional)
+    (at 236.22 85.09 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid 6c9c9d75-fb83-54ef-a760-b8454c444a50))
+  (hierarchical_label "PA1"
+    (shape bidirectional)
+    (at 222.25 50.8 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid a899733d-b776-52c5-83ee-1c37197c2324))
+  (global_label "+3V3_USB"
+    (shape bidirectional)
+    (at 115.57 85.09 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid 11174e90-dd71-5e0c-bf04-69dd43745605))
+  (hierarchical_label "RST"
+    (shape bidirectional)
+    (at 123.19 116.84 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid 2acb07fc-f98f-54a5-8995-17ad20f9387e))
+  (symbol
+    (lib_id "power:GND")
+    (at 123.19 127 0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 4ccd0f07-b466-542a-bda3-ff35ff4ff249)
+    (property "Reference" "#PWR025"
+      (at 123.19 125.73 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Value" "GND"
+      (at 123.19 130.81 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 123.19 127 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 123.19 127 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 6c1268c4-eb79-5679-bbdb-c53784877ac5))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "#PWR025")
+          (unit 1)))))
+  (global_label "+3V3_USB"
+    (shape bidirectional)
+    (at 138.43 82.55 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid 05cbee00-ee67-53af-9465-2a4e2575aa17))
+  (hierarchical_label "NMI"
+    (shape bidirectional)
+    (at 146.05 114.3 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid 13383199-61c3-5930-a294-4d1832148593))
+  (symbol
+    (lib_id "power:GND")
+    (at 146.05 124.46 0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid c6f23e08-2749-5588-9eff-d7edc8b4a36b)
+    (property "Reference" "#PWR026"
+      (at 146.05 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Value" "GND"
+      (at 146.05 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 146.05 124.46 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 146.05 124.46 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid b65d0a98-079f-5877-9e05-9ab66bd8f244))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "#PWR026")
+          (unit 1)))))
+  (global_label "+3V3_USB"
+    (shape bidirectional)
+    (at 176.53 82.55 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid b5e97267-f2a0-5cf3-82b3-f751a8f79a6e))
+  (symbol
+    (lib_id "power:GND")
+    (at 214.63 118.11 0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 3f603973-d07e-5ee3-b26e-994ce49ad78b)
+    (property "Reference" "#PWR027"
+      (at 214.63 116.84 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Value" "GND"
+      (at 214.63 121.92 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 214.63 118.11 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 214.63 118.11 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid cb21614d-318a-587a-9f26-83c04ecbf516))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "#PWR027")
+          (unit 1)))))
+  (global_label "+3V3_USB"
+    (shape bidirectional)
+    (at 191.77 113.03 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid 214ea912-80d5-58c5-95f6-3fb13dab75e3))
+  (global_label "IEC_RESET"
+    (shape bidirectional)
+    (at 209.55 142.24 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid 7eae328d-ad13-5e01-af81-13e55e286f80))
+  (symbol
+    (lib_id "power:GND")
+    (at 209.55 152.4 0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid abe0b7b3-770d-5816-8f02-798df6f1c2cc)
+    (property "Reference" "#PWR028"
+      (at 209.55 151.13 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Value" "GND"
+      (at 209.55 156.21 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 209.55 152.4 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 209.55 152.4 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 2d6c4e06-0bac-5912-aee1-ba94ea3324a5))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "#PWR028")
+          (unit 1)))))
+  (global_label "DEC_B"
+    (shape bidirectional)
+    (at 168.91 58.42 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid 28736659-aa95-51ad-828b-e38835e9f812))
+  (global_label "DCD"
+    (shape bidirectional)
+    (at 91.44 83.82 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid 3e667ed5-3a4e-56b1-a7e4-7bb742e91201))
+  (symbol
+    (lib_id "power:GND")
+    (at 91.44 93.98 0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid c8e68f1d-49e3-5b65-9102-085bb33b417e)
+    (property "Reference" "#PWR029"
+      (at 91.44 92.71000000000001 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Value" "GND"
+      (at 91.44 97.79 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 91.44 93.98 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 91.44 93.98 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid a54928b3-d181-54aa-82d5-fbee77c522e3))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "#PWR029")
+          (unit 1)))))
+  (global_label "+3V3_USB"
+    (shape bidirectional)
+    (at 105.41 81.28 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid 8831d49c-29a5-5b5f-858b-722d60660086))
+  (symbol
+    (lib_id "power:GND")
+    (at 113.03 130.81 0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid b98e8712-7bc2-5b39-8d62-c48623050144)
+    (property "Reference" "#PWR030"
+      (at 113.03 129.54 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Value" "GND"
+      (at 113.03 134.62 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 113.03 130.81 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 113.03 130.81 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid e416f619-41b0-5dff-bf32-02a793def5e1))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "#PWR030")
+          (unit 1)))))
+  (global_label "+3V3_USB"
+    (shape bidirectional)
+    (at 128.27 78.74 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid e1bd391f-0822-5402-8985-20b21302f127))
+  (symbol
+    (lib_id "power:GND")
+    (at 135.89 128.27 0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 26eb80f7-2782-59e2-a001-19861be32be1)
+    (property "Reference" "#PWR031"
+      (at 135.89 127.00000000000001 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Value" "GND"
+      (at 135.89 132.08 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 135.89 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 135.89 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 3a0ef2ed-ad37-53a7-9a66-146d94a646a7))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "#PWR031")
+          (unit 1)))))
+  (global_label "TXD"
+    (shape bidirectional)
+    (at 160.02 80.01 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid ac78e164-acdf-525d-8c18-4c842d712663))
+  (global_label "+3V3_USB"
+    (shape bidirectional)
+    (at 166.37 78.74 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid 7f0074a3-a5d9-5c00-9696-904e6c27f50d))
+  (symbol
+    (lib_id "power:GND")
+    (at 204.47 121.92 0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 48cd9bdb-cced-54a5-ae5c-36408f654c88)
+    (property "Reference" "#PWR032"
+      (at 204.47 120.65 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Value" "GND"
+      (at 204.47 125.73 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 204.47 121.92 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 204.47 121.92 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid aa029825-4a0d-5028-ad4a-9436b7043d65))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "#PWR032")
+          (unit 1)))))
+  (global_label "DEC_F"
+    (shape bidirectional)
+    (at 168.91 110.49 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid 68d83cbf-373e-5544-9261-02b777591853))
+  (global_label "+3V3_USB"
+    (shape bidirectional)
+    (at 181.61 109.22 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid da4ac4d9-a163-5a97-8251-00c62a993cbd))
+  (symbol
+    (lib_id "power:GND")
+    (at 199.39 156.21 0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 16920c8d-afd6-5a68-af88-13d8235501ff)
+    (property "Reference" "#PWR033"
+      (at 199.39 154.94 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Value" "GND"
+      (at 199.39 160.02 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 199.39 156.21 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 199.39 156.21 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid f62f2a33-d1cc-59b0-aeb7-b53ba40d2ef6))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "#PWR033")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:+5V")
+    (at 214.63 97.79 0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 677c0ac6-d2b2-524b-b728-25f7728ef38e)
+    (property "Reference" "#PWR034"
+      (at 214.63 96.52000000000001 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Value" "+5V"
+      (at 214.63 93.98 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 214.63 97.79 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 214.63 97.79 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 0353875c-6080-50d8-9e30-13d9daf97ec4))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "#PWR034")
+          (unit 1)))))
+  (global_label "DEC_B"
+    (shape bidirectional)
+    (at 232.41 66.04 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid 775db84b-c10f-5725-b24e-d0b4a5ff70a8))
+  (global_label "DEC_F"
+    (shape bidirectional)
+    (at 168.91 48.26 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid 0360d136-3bae-57a1-84cc-d3af8b47718e))
+  (global_label "+3V3_USB"
+    (shape bidirectional)
+    (at 46.99 86.36 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid 0e694a2b-4bcd-5367-ae27-f3df22bb962f))
+  (global_label "DCD"
+    (shape bidirectional)
+    (at 46.99 93.98 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid df3a8da2-55a5-51a8-a714-7a405580b96a))
+  (global_label "+3V3_USB"
+    (shape bidirectional)
+    (at 160.02 66.04 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid 1870e0d1-2556-5eef-9dce-020ebe81fbc4))
+  (global_label "DSR"
+    (shape bidirectional)
+    (at 160.02 73.66 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid 18b5f188-2ea7-5c7d-89a0-2cbd02af3f15))
+  (global_label "+3V3_USB"
+    (shape bidirectional)
+    (at 207.01 50.8 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid a04eea87-6194-5f2f-bcc5-b6950a09b579))
+  (global_label "+3V3_USB"
+    (shape bidirectional)
+    (at 198.12 86.36 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid fcb8fbba-3f7e-50f2-ae79-6f512eedd4cf))
+  (global_label "+3V3_USB"
+    (shape bidirectional)
+    (at 205.74 27.94 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid 25d59a11-3938-5b5f-a358-563dcc5201a8))
+  (global_label "RXD"
+    (shape bidirectional)
+    (at 205.74 35.56 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid e5054bbf-4cdc-5ef6-ba56-c99406815dcf))
+  (symbol
+    (lib_id "power:+5V")
+    (at 81.28 80.01 0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 1d995672-4230-588b-8b5f-dd4946e3cf1b)
+    (property "Reference" "#PWR035"
+      (at 81.28 78.74000000000001 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Value" "+5V"
+      (at 81.28 76.2 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 81.28 80.01 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 81.28 80.01 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 8e0ed9d2-da09-5e25-93e4-f379fadc7686))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "#PWR035")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 81.28 97.79 0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid eaa1f0ea-f4ea-55d1-8b84-69ff01a8ae6f)
+    (property "Reference" "#PWR036"
+      (at 81.28 96.52000000000001 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Value" "GND"
+      (at 81.28 101.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 81.28 97.79 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 81.28 97.79 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid dd477a4c-8407-5ef0-820e-d93bce77373a))
+    (instances
+      (project "kimdos-adapter"
+        (path "/ddcc4086-d1ea-5cf3-9454-a28a5c46e57f/0a531979-905f-54e6-8925-e14145ec246d"
+          (reference "#PWR036")
+          (unit 1)))))
+  (no_connect
+    (at 123.19 43.18)
+    (uuid 395a397c-d5cd-506c-8d7f-65595a8f7759))
+  (no_connect
+    (at 123.19 50.8)
+    (uuid cd6bee9f-42ad-5383-8616-81ea90a15145))
+  (no_connect
+    (at 123.19 58.42)
+    (uuid 6b11692a-de6a-569b-a8c1-5f770487f6ac))
+  (no_connect
+    (at 123.19 60.96)
+    (uuid 79ee7b63-54cb-5649-864b-340f105e9aa4)))

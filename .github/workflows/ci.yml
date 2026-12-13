@@ -19,11 +19,13 @@ jobs:
           python-version: "3.13"
       - run: pip install -e ".[dev]"
       - name: black
-        run: black --check --diff src tests tools
+        run: black --check --diff src tests tools hw
       - name: pylint
-        run: pylint src/kimdos tests tools
+        run: |
+          pylint src/kimdos tests tools
+          pylint --disable=import-error hw
       - name: pysayme
-        run: pysayme check --behaviour src tests tools
+        run: pysayme check --behaviour src tests tools hw
       - name: clang-format
         run: clang-format --dry-run --Werror --style=LLVM src/kimdos/c/include/*.h src/kimdos/c/src/*.[ch] src/kimdos/c/test/*.c
 
@@ -48,6 +50,30 @@ jobs:
           key: pal2-schematic-2167cef5076e1ca3
       - name: pytest
         run: pytest -q
+
+  hw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/build-push-action@v7
+        with:
+          context: hw
+          tags: kimdos-hw
+          load: true
+          cache-from: type=gha,scope=hw
+          cache-to: type=gha,mode=max,scope=hw
+      - name: ERC, render and check the adapter schematic
+        run: docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/work" kimdos-hw make
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: adapter
+          path: |
+            hw/build/kimdos-adapter.pdf
+            hw/build/svg/
+            hw/build/erc.rpt
+            hw/bom.csv
 
   package:
     runs-on: ubuntu-latest

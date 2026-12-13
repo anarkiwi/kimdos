@@ -7,8 +7,9 @@ make ORG=2000
 make images                     # the packaged images
 make clib                       # llvm-mos, in docker
 pytest                          # xdist, coverage
-black src tests tools
+black src tests tools hw
 pylint src/kimdos tests tools
+pylint --disable=import-error hw     # skidl and pcbnew are in the hw image
 ```
 
 ## Layout
@@ -30,6 +31,8 @@ pylint src/kimdos tests tools
 | `src/kimdos/images/` | `make images`: the shell at $0400, $2000 and $C000, packaged in the wheel (`kimdos.build.packaged`) |
 | `tools/check_dist.py` | checks a built sdist and wheel carry the C library and images |
 | `tools/pdfnet.py` | netlist from a KiCad schematic PDF ([pdfnet.md](pdfnet.md)) |
+| `tools/kinet.py`, `tools/netsim.py` | KiCad netlist reader, switch-level circuit evaluator ([adapter.md](adapter.md)) |
+| `hw/` | the PAL-II adapter schematic as code, KiCad project and BOM ([adapter.md](adapter.md)) |
 | `tests/kicadpdf.py` | synthetic KiCad-style schematic PDFs for its tests |
 
 ## The simulator

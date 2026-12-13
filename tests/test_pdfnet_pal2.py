@@ -32,7 +32,8 @@ RIOT_RES = "34"
 LETTERS = [c for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ" if c not in "GIOQ"]
 
 
-def _fetch():
+def fetch():
+    """The pinned PAL-II schematic, from the cache or fetched into it."""
     if CACHE.exists() and hashlib.sha256(CACHE.read_bytes()).hexdigest() == SHA256:
         return CACHE
     try:
@@ -54,7 +55,7 @@ def _fetch():
 @pytest.fixture(scope="module", name="net")
 def net_fixture():
     """The extracted PAL-II netlist."""
-    return pdfnet.extract(str(_fetch()))
+    return pdfnet.extract(str(fetch()))
 
 
 def pins_of(net, ref, pin):

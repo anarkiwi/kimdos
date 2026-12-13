@@ -12,3 +12,11 @@ updates:
     directory: /src/kimdos/c
     schedule:
       interval: weekly
+  - package-ecosystem: docker
+    directory: /hw
+    schedule:
+      interval: weekly
+  - package-ecosystem: pip
+    directory: /hw
+    schedule:
+      interval: weekly
