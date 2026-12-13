@@ -28,11 +28,15 @@ class Board:
             raise RuntimeError("image did not verify")
         self.start(org)
 
-    def start(self, org):
-        """Run the shell at org and wait for its prompt."""
+    def go(self, org):
+        """Run the shell at org without waiting for its prompt."""
         self.mon.sync()
         self.port.take()
         self.mon.go(org)
+
+    def start(self, org):
+        """Run the shell at org and wait for its prompt."""
+        self.go(org)
         self.wait_prompt(10)
 
     def wait_prompt(self, timeout):
