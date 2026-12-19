@@ -76,7 +76,7 @@ the top side.
 | 2 | D7 BAT85 | cathode band to the K mark |
 | 3 | U1 socket | notch towards the top of the board, matching the silkscreen |
 | 4 | C2, C3 | any way round |
-| 5 | Q10-Q75 2N3904 / 2N3906 | flat face to the silkscreen flat. These are TO-92 wide, pads E-B-C. Check the value: the 2N3906s are Q10, Q20, Q30 and Q40 only |
+| 5 | Q10-Q75 2N3904 / 2N3906 | flat face to the silkscreen flat. These are TO-92 wide, pads E-B-C. Check the value: the 2N3906s are Q10, Q20, Q30 and Q40 only. A substitute must be E-B-C too, or be fitted turned round: TO-92 2N2222A, P2N2222A and many PN2222A are C-B-E |
 | 6 | D2 LED | long lead (anode) to the round pad; the square pad is the cathode |
 | 7 | JP1-JP4, J6, J7 | short pins down |
 | 8 | J4, J8 sockets; J2 socket | vertical, flush |
@@ -154,6 +154,31 @@ both lines in one `TIOCMSET` each time, so DTR is alone only for the pulse.
 way before loading, and ask for RS only if that fails or the monitor does
 not answer ([remote.md](remote.md#from-the-pc)).
 
+### TTY path
+
+If the monitor does not answer at step 9, follow the line with a meter
+while the host toggles TXD slowly (for example, a break held 5 s on, 5 s
+off). Every point is a component lead reachable with the boards mated; GND
+is Q31 pad 1. On the TO-92s pad 1 is the emitter and pad 3 the collector.
+
+| Point | Net | Expect |
+| --- | --- | --- |
+| R74 pad 1 | +3V3_USB | the module's supply, steady |
+| R30 pad 1 | TXD (J4 pin 4) | follows the host: high idle, low on a break |
+| R50 pad 2 | A-T, TTY KYBD | inverted from R30 pad 1: 5 V idle, under 0.4 V on a break |
+| R86 pad 2 | Q75 base | 0.6-0.7 V while A-U is high, 0 V while it is low |
+| R85 pad 2 | Q75 collector | the inverse of A-U |
+| R74 pad 2 | RXD (J4 pin 3) | follows A-U: the module's supply idle, under 0.4 V low, with the module connected |
+
+The PAL-II's TTY gate passes A-T to A-U in hardware while the monitor
+idles, so A-U follows the toggle and every character the host sends comes
+straight back. No echo at all means the return path (Q75, Q74, R74 or the
+RXD wire) is open or stuck; an echo with no monitor prompt means the
+monitor has not seen RS then a RUBOUT or carriage return at the host's rate.
+A low on RXD that only reaches 1-3 V with the module connected, and 0 V
+without it, means Q74 cannot sink the module's RX pin: most likely a C-B-E
+substitute fitted to the silkscreen ([Other serial modules](#other-serial-modules)).
+
 ### Power supply
 
 | Need | Why |
@@ -219,6 +244,26 @@ check with `gpioinfo` (bring-up step 4). If they are not:
    alternate functions), drive mode open-drain, reset latch 1.
 3. Program the device, unplug and replug it, and check `gpioinfo` again.
 
+### Other serial modules
+
+Another USB serial module, such as a CH340 board, works for the TTY line
+with four wires:
+
+| Module | Adapter |
+| --- | --- |
+| TXD | J4 pin 4 |
+| RXD | J4 pin 3 |
+| VCC (3.3 V or 5 V) | J8 pin 2 |
+| GND | J8 pin 3 |
+
+J8 pins 2 and 3 are required: the TXD stage and the RXD inverters run from
+the module's supply, and the adapter's own supply shares no ground with the
+host. A 5 V module is fine. Some boards load their RX pin with an LED or
+a strong pull-up, which a correctly fitted Q74 sinks and a reversed one does
+not; check that RXD goes under 0.4 V ([TTY path](#tty-path)). Without the
+CP2102N's GPIOs, DTR and RTS there is no RST, NMI or drive reset: use
+`--no-auto-reset` and press RS when asked.
+
 ## Known risks
 
 - **IEC lines held low until KIMDOS runs.** From reset, the 6532's pull-ups
@@ -239,6 +284,10 @@ check with `gpioinfo` (bring-up step 4). If they are not:
   with no other support. Support it before moving the boards.
 - **Insertion force.** 22 pairs of posts need a firm, straight push. Support
   both boards on their standoffs, and never lever the adapter.
+- **Transistor pinout.** The board is laid out for E-B-C (2N3904,
+  2N3906). A C-B-E part fitted to the silkscreen still switches, with a
+  gain of a few, and fails only under load: Q74 then cannot pull RXD low
+  against a module's RX pin. Fit substitutes turned round.
 - **Edge-triggered NMI.** NMI is edge triggered. A loose flying lead can
   bounce and give a spurious NMI. Seat the housings fully.
 
