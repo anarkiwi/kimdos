@@ -39,7 +39,9 @@ request is refused, or if the monitor does not answer after the pulse, it
 prints `Press RS on the KIM-1, then Enter` and waits; `--no-auto-reset`
 goes straight to that prompt. `reset`, `nmi` and `drive-reset` pulse RST
 (GPIO2), NMI (GPIO3) and the drive's IEC RESET (DTR without RTS, 100 ms)
-on their own and print what they did or why they could not.
+on their own and print what they did or why they could not. A module
+other than the CP2102N needs its supply and ground wired as well as TXD and
+RXD ([build.md](build.md#other-serial-modules)).
 [build.md](build.md#host-setup-linux) covers the CP2102N GPIO configuration
 and the udev rule that gives the gpiochip to the `dialout` group.
 
@@ -74,7 +76,12 @@ answer after the retries.
 The shell itself takes the handoff when started at `ORG` by the loader, and
 then runs over the fast line too. A `Q` request leaves remote mode: from the
 shell's `R` back to the shell, from `ORG+81` to the monitor (which speaks at
-the rate it measured at reset).
+the rate it measured at reset). The shell keeps the rate remote mode ran at:
+after `R 38400` and `Q` it is at 38400, and its own `Q` then reaches the
+monitor at the rate it measured at reset.
+
+The shell reads typed lines through fastlink too, so a terminal on it at
+38400 must send two stop bits (8N2), or commands come back as `?SYNTAX`.
 
 ## Frames
 

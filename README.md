@@ -34,8 +34,10 @@ kimtape load --port /dev/ttyUSB0 https://github.com/anarkiwi/kimdos/releases/lat
 Each release has the shell at $0400, $2000 and $C000 (`kimdos-<org>.ptp`,
 `.bin`, `.lbl`), also in the package (`kimdos.build.packaged`); it needs
 about 3.9K of RAM there, 5K with remote mode, which the $0400 image leaves
-out. Loaded with `kimtape load --handoff`, the shell runs at the loader's
-38400 baud. The package ships the llvm-mos C library:
+out. `kimtape load` picks the fastest rate itself: 38400, then 19200 and
+9600, then the monitor's hex records. Loaded with `kimtape load --handoff`,
+the shell runs at the loader's rate, where a terminal must send two stop
+bits at 38400. The package ships the llvm-mos C library:
 `python -m kimdos.clib` prints its directory. The adapter board's Gerbers,
 BOMs and drawings are release assets too (`kimdos-adapter-<tag>-*`,
 [docs/build.md](docs/build.md)).
