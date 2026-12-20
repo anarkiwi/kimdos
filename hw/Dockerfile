@@ -1,6 +1,6 @@
 # KiCad 9 with SKiDL and Freerouting: builds, routes, checks and renders the
 # adapter (hw/Makefile).
-FROM kicad/kicad:9.0 AS kicad
+FROM kicad/kicad:10.0 AS kicad
 USER root
 RUN apt-get update \
     && apt-get install -y --no-install-recommends python3-venv python3-pip make curl zip \
