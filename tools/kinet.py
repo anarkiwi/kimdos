@@ -52,6 +52,8 @@ class Component(NamedTuple):
     lib: str
     part: str
     path: str = ""
+    description: str = ""
+    datasheet: str = ""
 
 
 class Netlist:
@@ -88,6 +90,8 @@ def from_text(text):
             value(src, "part"),
             (value(sheet[0], "tstamps", "/") if sheet else "/")
             + value(comp, "tstamps", ""),
+            value(comp, "description", ""),
+            value(comp, "datasheet", ""),
         )
     nets = {}
     for net in find(find(root, "nets")[0], "net"):

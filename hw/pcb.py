@@ -14,8 +14,7 @@ from pathlib import Path
 
 import kinet
 import pcbnew
-
-MM = pcbnew.FromMM
+from pcbnew import FromMM as MM
 
 # PCBWay standard PCB limits, and the default netclass laid out with.
 RULES = {
@@ -290,6 +289,9 @@ def build(net, names, libraries):
         fp.SetFPIDAsString(comp.footprint)
         fp.SetReference(ref)
         fp.SetValue(comp.value)
+        symbol = names.components[ref]
+        fp.GetField("Description").SetText(symbol.description)
+        fp.GetField("Datasheet").SetText(symbol.datasheet)
         fp.SetPath(pcbnew.KIID_PATH(comp.path))
         for pad in fp.Pads():
             name = names.net(ref, pad.GetNumber())
@@ -648,17 +650,18 @@ def fill(board):
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
 
 
-def project(path, fresh=None):
+def project(path, fresh):
     """Set the project's ERC severities, text variables, and board settings
     from fresh."""
-    data = json.loads(path.read_text())
+    data = fresh
+    if path.exists():
+        data = json.loads(path.read_text())
+        data["net_settings"] = fresh["net_settings"]
+        data["board"]["design_settings"] = fresh["board"]["design_settings"]
     data["text_variables"] = dict(TEXT_VARIABLES)
     severities = data.setdefault("erc", {}).setdefault("rule_severities", {})
     for rule in ERC_IGNORE:
         severities[rule] = "ignore"
-    if fresh is not None:
-        data["net_settings"] = fresh["net_settings"]
-        data["board"]["design_settings"] = fresh["board"]["design_settings"]
     drc = data.setdefault("board", {}).setdefault("design_settings", {})
     for rule in DRC_ERRORS:
         drc.setdefault("rule_severities", {})[rule] = "error"
@@ -668,10 +671,10 @@ def project(path, fresh=None):
 def save(board, path):
     """Write the board; its project keeps ERC settings and takes the board's."""
     with tempfile.TemporaryDirectory() as tmp:
-        scratch = Path(tmp) / path.name
-        pcbnew.SaveBoard(str(scratch), board)
-        fresh = json.loads(scratch.with_suffix(".kicad_pro").read_text())
-    pcbnew.SaveBoard(str(path), board)
+        scratch = Path(tmp) / path.with_suffix(".kicad_pro").name
+        pcbnew.GetSettingsManager().SaveProjectCopy(str(scratch), board.GetProject())
+        fresh = json.loads(scratch.read_text())
+    pcbnew.SaveBoard(str(path), board, aSkipSettings=True)
     project(path.with_suffix(".kicad_pro"), fresh)
 
 
@@ -806,6 +809,8 @@ def main(argv=None):  # pylint: disable=too-many-return-statements
         write_models(args.directory)
         return 0
     if args.cmd == "build":
+        project_path = args.board.with_suffix(".kicad_pro").resolve()
+        pcbnew.GetSettingsManager().LoadProject(str(project_path))
         net, names = kinet.read(args.netlist), kinet.read(args.names)
         save(make(net, names, args.libraries), args.board)
         return 0
