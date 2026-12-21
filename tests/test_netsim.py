@@ -9,6 +9,7 @@ NET = """(export (version "E")
   (components
     (comp (ref "R1") (value "10k") (footprint "R:R") (libsource (lib "Device") (part "R")))
     (comp (ref "Q1") (value "2N3904") (footprint "T:T")
+      (datasheet "https://example.org/2N3904.pdf") (description "NPN transistor")
       (libsource (lib "Transistor_BJT") (part "2N3904")))
     (comp (ref "#PWR01") (value "GND") (libsource (lib "power") (part "GND"))))
   (nets
@@ -33,6 +34,13 @@ def test_parse_and_read(tmp_path):
             kinet.parse(bad)
 
 
+def test_component_fields():
+    parts = kinet.from_text(NET).components
+    assert parts["Q1"].description == "NPN transistor"
+    assert parts["Q1"].datasheet == "https://example.org/2N3904.pdf"
+    assert parts["R1"].description == parts["R1"].datasheet == ""
+
+
 def test_differences_and_cli(tmp_path, capsys):
     a, b = tmp_path / "a.net", tmp_path / "b.net"
     a.write_text(NET)
@@ -42,10 +50,10 @@ def test_differences_and_cli(tmp_path, capsys):
     assert "only in first" in capsys.readouterr().out
     c = tmp_path / "c.net"
     c.write_text(NET.replace('(value "10k")', '(value "4k7")'))
+    before = kinet.Component("10k", "R:R", "Device", "R", "/")
+    after = before._replace(value="4k7")
     assert kinet.differences(kinet.read(a), kinet.read(c)) == [
-        "R1: Component(value='10k', footprint='R:R', lib='Device', part='R', "
-        "path='/') != "
-        "Component(value='4k7', footprint='R:R', lib='Device', part='R', path='/')"
+        f"R1: {before} != {after}"
     ]
 
 

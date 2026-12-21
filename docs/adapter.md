@@ -17,7 +17,7 @@ with its BOM, routed board and checks. The layout is described in
 | `hw/Makefile`, `hw/preview.sh`, `hw/drcsummary.py` | the targets below; a placement preview; DRC JSON counts by type |
 | `hw/models.txt` | KiCad 3D models fetched into the image, with checksums |
 | `hw/bom.csv` | preliminary BOM, DigiKey part numbers |
-| `hw/Dockerfile`, `hw/requirements.txt` | KiCad 9 (`kicad/kicad:9.0`) with SKiDL, schematizer, Freerouting 2.6.0 and its JRE, pinned |
+| `hw/Dockerfile`, `hw/requirements.txt` | KiCad 10 (`kicad/kicad:10.0`) and KiCad 9 libraries (`kicad/kicad:9.0`) with SKiDL, schematizer, Freerouting 2.6.0 and its JRE, pinned |
 | `tools/kiboard.py` | KiCad board reader: footprints, pads, outline, tracks, and its netlist |
 | `tools/mate.py` | the board mated to the PAL-II: offsets, clearances, the SVG drawing |
 | `tools/kinet.py` | KiCad netlist reader and comparison |
@@ -26,6 +26,7 @@ with its BOM, routed board and checks. The layout is described in
 | `tests/test_board.py` | the routed board: connectivity, mating, connector placement, the DIN-6 drawing |
 
 All symbols and footprints are KiCad 9's own except the DIN-6 socket.
+The USB-B shield uses pad `5` in these libraries and pad `SH` in KiCad 10.
 
 ## Building
 

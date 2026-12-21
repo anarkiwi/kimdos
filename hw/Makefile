@@ -6,7 +6,7 @@ NET = $(KICAD)/$(NAME).net
 SCHNET = $(OUT)/$(NAME)-sch.net
 SCH = $(KICAD)/$(NAME).kicad_sch
 BOARD = $(KICAD)/$(NAME).kicad_pcb
-LIBS = /usr/share/kicad/footprints $(KICAD)
+LIBS = $(KICAD_FOOTPRINT_DIR) $(KICAD)
 SAME = python3 ../tools/kinet.py same
 PCB = PYTHONPATH=../tools python3 pcb.py
 SKIDL_FILES = adapter.erc adapter.log adapter_sklib.py

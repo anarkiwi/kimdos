@@ -1,14 +1,21 @@
-# KiCad 9 with SKiDL and Freerouting: builds, routes, checks and renders the
+# KiCad 10 with SKiDL and Freerouting: builds, routes, checks and renders the
 # adapter (hw/Makefile).
+# The adapter uses KiCad 9 pad numbers and footprint geometry.
+ARG ADAPTER_LIBRARIES=kicad/kicad:9.0
+FROM ${ADAPTER_LIBRARIES} AS libraries
+
 FROM kicad/kicad:10.0 AS kicad
 USER root
 RUN apt-get update \
     && apt-get install -y --no-install-recommends python3-venv python3-pip make curl zip \
     && rm -rf /var/lib/apt/lists/*
+COPY --from=libraries /usr/share/kicad/symbols /opt/kicad9/symbols
+COPY --from=libraries /usr/share/kicad/footprints /opt/kicad9/footprints
+COPY --from=libraries /usr/share/kicad/template /opt/kicad9/template
 ENV KICAD_CONFIG_HOME=/opt/kicad-config
-RUN mkdir -p $KICAD_CONFIG_HOME/9.0 \
-    && cp /usr/share/kicad/template/sym-lib-table /usr/share/kicad/template/fp-lib-table \
-        $KICAD_CONFIG_HOME/9.0/ \
+RUN mkdir -p $KICAD_CONFIG_HOME/10.0 \
+    && cp /opt/kicad9/template/sym-lib-table /opt/kicad9/template/fp-lib-table \
+        $KICAD_CONFIG_HOME/10.0/ \
     && chmod -R a+rwX $KICAD_CONFIG_HOME
 
 # The 3D models the board's footprints use, for renders.
@@ -41,11 +48,12 @@ RUN chmod a+r /opt/freerouting/freerouting.jar
 ENV PATH=/opt/venv/bin:/opt/java/openjdk/bin:$PATH \
     JAVA_HOME=/opt/java/openjdk \
     FREEROUTING_JAR=/opt/freerouting/freerouting.jar \
-    KICAD_SYMBOL_DIR=/usr/share/kicad/symbols \
-    KICAD9_SYMBOL_DIR=/usr/share/kicad/symbols \
-    KICAD9_FOOTPRINT_DIR=/usr/share/kicad/footprints \
-    KICAD_FOOTPRINT_DIR=/usr/share/kicad/footprints \
+    KICAD_SYMBOL_DIR=/opt/kicad9/symbols \
+    KICAD9_SYMBOL_DIR=/opt/kicad9/symbols \
+    KICAD9_FOOTPRINT_DIR=/opt/kicad9/footprints \
+    KICAD_FOOTPRINT_DIR=/opt/kicad9/footprints \
     KICAD9_3DMODEL_DIR=/opt/3dmodels \
+    KICAD10_3DMODEL_DIR=/opt/3dmodels \
     HOME=/tmp \
     PYTHONHASHSEED=0
 USER kicad
