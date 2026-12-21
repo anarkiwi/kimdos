@@ -6,6 +6,8 @@ files on a 1541, an SD2IEC/uIEC or anything else that speaks the bus, with
 JiffyDOS for devices that have it. Written from the protocol, not from
 Commodore's code.
 
+![KIMDOS adapter connected to a PAL-II single-board computer](docs/kimdos-and-palii.jpg)
+
 The library uses no zero page, preserves the user port's spare bits, and links
 anywhere with ld65; an llvm-mos C version comes with a KIM-1 platform for that
 compiler. The shell runs over the monitor's TTY:
