@@ -28,8 +28,13 @@ jobs:
         run: |
           pylint src/kimdos tests tools
           pylint --disable=import-error hw
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/pysayme
+          key: pysayme-${{ runner.os }}-${{ hashFiles('pyproject.toml') }}
+          restore-keys: pysayme-${{ runner.os }}-
       - name: pysayme
-        run: pysayme check --behaviour src tests tools hw
+        run: pysayme check --behaviour
       - name: actionlint
         run: actionlint
       - name: clang-format
