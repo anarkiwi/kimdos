@@ -53,6 +53,12 @@ pythonpath = ["tools", "tests"]
 # needs a board on a serial line
 omit = ["*/board.py"]
 
+[tool.pysayme]
+roots = ["src", "tests", "tools", "hw"]
+strict-roots = true
+strict-reasons = true
+vectorize = true
+
 [tool.black]
 line-length = 88
 target-version = ["py312"]
