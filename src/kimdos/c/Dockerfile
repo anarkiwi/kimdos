@@ -1,1 +1,1 @@
-FROM ghcr.io/anarkiwi/docker-mos-llvm-sdk:23.4.0
+FROM ghcr.io/anarkiwi/docker-mos-llvm-sdk:23.5.0
