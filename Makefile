@@ -23,10 +23,14 @@ MOS_CFLAGS = -Os -flto -Wall -Wextra -Werror -I $(C)/include
 CBUILD = $(BUILD)/c
 CLIBOBJ = $(addprefix $(CBUILD)/,iec.o con.o dos.o dir.o)
 
-.PHONY: all clean clib images
+# The KIM-1's addresses, from retrochipmap; KIM1_ARGS=--check compares them.
+KIM1_EXPORT = $(PYTHON) -m retrochipmap.export kim1 --labels ram,monitor --prefix KIM_
+KIM1_C = START GETCH OUTCH USER_PAD USER_PADD
+
+.PHONY: all clean clib images kim1
 all: $(BUILD)/kimdos-$(ORG).bin $(BUILD)/kimdos-$(ORG).ptp
 
-$(BUILD)/lib/%.o: asm/lib/%.s asm/include/kimdos.inc
+$(BUILD)/lib/%.o: asm/lib/%.s $(wildcard asm/include/*.inc)
 	@mkdir -p $(@D)
 	$(AS) $(AFLAGS) -o $@ $<
 
@@ -39,7 +43,7 @@ $(BUILD)/app/fastlink.o: $(FASTLINK)/fastlink.s $(FASTLINK)/fastlink.inc
 	@mkdir -p $(@D)
 	$(AS) $(AFLAGS) -D FL_OWNSEG=1 -o $@ $<
 
-$(BUILD)/app/shell-r$(REMOTE).o: asm/app/shell.s asm/include/kimdos.inc
+$(BUILD)/app/shell-r$(REMOTE).o: asm/app/shell.s $(wildcard asm/include/*.inc)
 	@mkdir -p $(@D)
 	$(AS) $(AFLAGS) -D REMOTE=$(REMOTE) -o $@ $<
 
@@ -47,7 +51,7 @@ $(LIB): $(LIBOBJ)
 	rm -f $@
 	ar65 a $@ $^
 
-$(BUILD)/app/%.o: asm/app/%.s asm/include/kimdos.inc
+$(BUILD)/app/%.o: asm/app/%.s $(wildcard asm/include/*.inc)
 	@mkdir -p $(@D)
 	$(AS) $(AFLAGS) -o $@ $<
 
@@ -60,17 +64,17 @@ $(BUILD)/kimdos-$(ORG).ptp: $(BUILD)/kimdos-$(ORG).bin
 
 clib: $(CBUILD)/libkimdos.a $(CBUILD)/kdtest.bin
 
-$(CBUILD)/%.o: $(C)/src/%.s
+$(CBUILD)/%.o: $(C)/src/%.s $(C)/include/kim1.inc
 	@mkdir -p $(@D)
-	$(MOS_CC) -c -o $@ $<
+	$(MOS_CC) -I $(C)/include -c -o $@ $<
 
 $(CBUILD)/%.o: $(C)/src/%.c $(C)/src/kdint.h $(C)/include/kimdos.h
 	@mkdir -p $(@D)
 	$(MOS_CC) $(MOS_CFLAGS) -c -o $@ $<
 
-$(CBUILD)/crt.o: $(C)/kim1/crt.s
+$(CBUILD)/crt.o: $(C)/kim1/crt.s $(C)/include/kim1.inc
 	@mkdir -p $(@D)
-	$(MOS_CC) -c -o $@ $<
+	$(MOS_CC) -I $(C)/include -c -o $@ $<
 
 $(CBUILD)/libkimdos.a: $(CLIBOBJ)
 	rm -f $@
@@ -79,6 +83,11 @@ $(CBUILD)/libkimdos.a: $(CLIBOBJ)
 $(CBUILD)/kdtest.bin: $(C)/test/kdtest.c $(CBUILD)/crt.o $(CBUILD)/libkimdos.a $(C)/kim1/link.ld
 	$(MOS_CC) $(MOS_CFLAGS) -T $(C)/kim1/link.ld -o $(@:.bin=) $< $(CBUILD)/crt.o $(CBUILD)/libkimdos.a
 	mv $(@:.bin=) $@
+
+kim1:
+	$(KIM1_EXPORT) SAL SAH EAL EAH ID POINTL POINTH $(KIM1_C) $(KIM1_ARGS) \
+		--output asm/include/kim1.inc
+	$(KIM1_EXPORT) $(KIM1_C) --format gas $(KIM1_ARGS) --output $(C)/include/kim1.inc
 
 # The shell images packaged in the wheel.
 images:

@@ -6,8 +6,10 @@
 ;   PA6 <- CLK, PA7 <- DATA               (read 1 when released)
 ; PA0-PA2 are left as found.  Arguments and results in A; X and Y preserved.
 
-PORT    = 0x1700
-DDR     = 0x1701
+        .include "kim1.inc"
+
+PORT    = KIM_USER_PAD
+DDR     = KIM_USER_PADD
 ATN     = 0x08
 CLK     = 0x10
 DAT     = 0x20

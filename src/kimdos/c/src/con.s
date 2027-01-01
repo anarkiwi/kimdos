@@ -2,18 +2,17 @@
 ; A, X, Y and the monitor's zero page ($EF-$FF), none of which the llvm-mos
 ; calling convention asks a callee to preserve.
 
-OUTCH   = 0x1EA0
-GETCH   = 0x1E5A
+        .include "kim1.inc"
 
         .globl kd_putc, kd_getc, kd_puts
 
         .section .text.kd_putc,"ax",@progbits
 kd_putc:
-        jmp OUTCH
+        jmp KIM_OUTCH
 
         .section .text.kd_getc,"ax",@progbits
 kd_getc:
-        jsr GETCH
+        jsr KIM_GETCH
         and #0x7F
         rts
 
@@ -24,7 +23,7 @@ kd_puts:
 1:      lda (__rc2),y
         beq 2f
         sty savy
-        jsr OUTCH
+        jsr KIM_OUTCH
         ldy savy
         iny
         bne 1b
