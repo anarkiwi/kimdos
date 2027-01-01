@@ -27,6 +27,7 @@ the C directory):
 | `src/dos.c` | files, commands, status, load and save (needs `iec.s`) |
 | `src/dir.c` | directory reader (needs `dos.c`) |
 | `src/con.s` | console over the monitor's TTY |
+| `include/kim1.inc` | the KIM-1's addresses, which the assembly sources include |
 | `kim1/crt.s` | start-up and `_Exit` for the KIM-1 platform |
 
 ```sh

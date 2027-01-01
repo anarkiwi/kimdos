@@ -8,8 +8,8 @@
         .setcpu "6502"
         .include "kimdos.inc"
 
-PORT    = $1700
-DDR     = $1701
+PORT    = KIM_USER_PAD
+DDR     = KIM_USER_PADD
 ATN     = $08
 CLK     = $10
 DAT     = $20

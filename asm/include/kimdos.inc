@@ -49,14 +49,6 @@ ST_VER  = $10                   ; verify mismatch
 ST_EOI  = $40                   ; last byte received
 ST_DNP  = $80                   ; device not present
 
-; KIM-1 monitor
-KIM_SAL    = $17F5              ; tape start address
-KIM_SAH    = $17F6
-KIM_EAL    = $17F7              ; tape end address, exclusive
-KIM_EAH    = $17F8
-KIM_ID     = $17F9              ; tape ID
-KIM_POINTL = $FA                ; displayed / opened address
-KIM_POINTH = $FB
-KIM_START  = $1C4F
-KIM_GETCH  = $1E5A
-KIM_OUTCH  = $1EA0
+; KIM-1 monitor: KIM_SAL/SAH is the tape start address, KIM_EAL/EAH its end,
+; exclusive, KIM_ID the tape ID, KIM_POINTL/H the displayed or opened address
+.include "kim1.inc"

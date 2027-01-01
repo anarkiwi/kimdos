@@ -8,6 +8,7 @@ from pathlib import Path
 DATA = [
     "c/Dockerfile",
     "c/include/kimdos.h",
+    "c/include/kim1.inc",
     "c/src/kdint.h",
     "c/src/iec.s",
     "c/src/dos.c",

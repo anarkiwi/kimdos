@@ -23,6 +23,7 @@ pylint --disable=import-error hw     # skidl and pcbnew are in the hw image
 | `asm/app/shell.s` | the resident image: jump table, keypad entries, shell |
 | `asm/app/remote.s` | remote mode's server ([remote.md](remote.md)) |
 | `asm/include/kimdos.inc` | the library interface |
+| `asm/include/kim1.inc`, `src/kimdos/c/include/kim1.inc` | the KIM-1's addresses, written by `make kim1` |
 | `asm/cfg/ram.cfg` | ld65 layout for a RAM image at `__ORG__` |
 | `src/kimdos/c/include/kimdos.h` | the C library interface |
 | `src/kimdos/c/src/` | the C library: `iec.s` bus, `dos.c` files, `dir.c` directory, `con.s` TTY |
